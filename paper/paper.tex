@@ -1,0 +1,1212 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=27mm]{geometry}
+\setlength{\emergencystretch}{2em}
+\usepackage{amsmath,amssymb,amsthm,mathtools,booktabs,microtype,xcolor}
+\usepackage[colorlinks=true,linkcolor=blue!50!black,citecolor=blue!50!black,urlcolor=blue!50!black]{hyperref}
+\numberwithin{equation}{section}
+\newtheorem{maintheorem}{Theorem}
+\renewcommand{\themaintheorem}{\Alph{maintheorem}}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem*{conditions}{Conditions (R)}
+\newcommand{\R}{\mathbb R}
+\newcommand{\T}{\mathcal T}
+\newcommand{\A}{\mathcal A}
+\newcommand{\Co}{C}
+\newcommand{\Sm}{\mathcal S}
+\newcommand{\Wt}{\mathcal W}
+\newcommand{\G}{\mathcal G}
+\newcommand{\Pb}{\bar P}
+\newcommand{\Ab}{\bar A}
+\newcommand{\av}[1]{\langle #1\rangle}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\abs}[1]{\lvert #1\rvert}
+\newcommand{\eps}{\varepsilon}
+\DeclareMathOperator{\im}{Im}
+\DeclareMathOperator{\re}{Re}
+% Depth range, bracket and computed bounds: Sections 1, 10 and the appendix use only these.
+\newcommand{\kmin}{1.5}
+\newcommand{\kmax}{2.5}
+\newcommand{\krange}{\kmin\le k\le\kmax}
+\newcommand{\kmain}{2.75}
+\newcommand{\krangemain}{0<k\le\kmain}
+\newcommand{\kdeep}{6}
+\newcommand{\klo}{2.03}
+\newcommand{\khi}{2.07}
+\newcommand{\umax}{3}
+\newcommand{\Nslabs}{128}
+\newcommand{\Ngroups}{17}
+\newcommand{\Nperiod}{2048}
+\newcommand{\Nboxes}{14\,289\,656}
+\newcommand{\Nlow}{11\,530}
+\newcommand{\Nmid}{78\,848}
+\newcommand{\Bone}{0.994}
+\newcommand{\Bcross}{0.966}
+\newcommand{\crossrange}{1.8984375\le k\le2.203125}
+\newcommand{\Blow}{0.962157}
+\newcommand{\Bmid}{0.970060}
+\newcommand{\Btail}{0.827458}
+\newcommand{\Xmin}{40}
+\newcommand{\Xmax}{46}
+% Bounds of (N6)-(N8) and counts for the depths outside [\kmin,\kmax].
+\newcommand{\Bfirst}{1.0045}
+\newcommand{\Bsecond}{0.953}
+\newcommand{\Bnorm}{0.995}
+\newcommand{\Bwide}{0.976}
+\newcommand{\Nwidelow}{16\,490}
+\newcommand{\Nwidemid}{107\,776}
+\DeclareMathOperator{\Ker}{ker}
+\title{When a star cluster stops ringing:\\ a sharp transition in King's models}
+\author{Anonymous}
+\date{29 December 2026\\[2pt] {\small Version 0.1.0-candidate, unrefereed. \href{https://doi.org/10.5281/zenodo.25741038}{doi:10.5281/zenodo.25741038}}}
+\begin{document}
+\maketitle
+\begin{abstract}
+A star cluster in equilibrium is slightly disturbed. Does it ring for ever, or does it settle? We answer this for King's models, the standard truncated models of star clusters. The answer holds in the linearised collisionless equations, for spherical perturbations of an isolated cluster that are supported on the occupied phase space and have finite weighted norm. Let $k=W_0$ be the depth of the central potential below the energy cutoff, in units of the squared velocity scale of the model. We prove that for $\krangemain$ there is one critical depth $k_*$, and that $\klo<k_*<\khi$. Throughout this range the alternative is sharp. Below $k_*$, in every shallower model, exactly one persistent collective oscillation is possible, with a single positive angular frequency. Whether it is excited depends on the disturbance. From $k_*$ up to $k=\kmain$ there is none. After the stationary part and the oscillation have been subtracted, the remaining gravitational force tends to zero in spatial $L^2$. The remaining density tends to zero weakly: its integral against any fixed square-integrable weight in space tends to zero. These are limits in time, not only limits of averages.
+
+Let $\omega$ be the lower edge of the radial orbital angular frequencies. For $k<k_*$ let $\sqrt\lambda$ be the angular frequency of the collective oscillation, and put $\delta=1-\lambda/\omega^2$. As $k$ rises to $k_*$ the collective frequency approaches $\omega$ from below, and $\delta\log(1/\delta)$ is asymptotically proportional to $k_*-k$. At $k=k_*$ no collective mode of finite norm exists at the frequency $\omega$.
+
+We also prove a general theorem for isotropic spherical models whose phase-space density vanishes at the cutoff with an exponent $p>\frac12$. It assumes regular dependence on the depth, that the longest radial period occurs only in the limit of a radial orbit at the energy cutoff, that the period falls to first order with the energy deficit and with the squared angular momentum, and that a measure of the collective response passes through one with negative slope in depth. The exponent $p$ then decides between three laws of merging. For exponents close to King's, and nearby smooth cutoff factors, the transition of the mode below the orbital frequencies persists; at the edge itself the outcome depends on the exponent.
+
+For such families with a density that vanishes linearly at the cutoff, King's included, we predict the first variation of the kinetic energy after a uniform inward velocity kick. In a time window short compared with the time of observation, take its sine coefficient at a frequency tuned to the model. As $k\to k_*$ at a fixed scaled time $\tau>0$, this coefficient tends to zero on both sides. Multiplied by a logarithmic factor, it tends to a constant $A_*>0$ from below and to $A_*e^{-\tau}$ from above. This is a joint limit in depth and time, not a rate of decay at a fixed depth. We state how accurately the frequency must be known for it to be seen. 
+
+For $\kmain<k\le\kdeep$ we still exclude a persistent oscillation that is slower than the radial motion of every star, but not one among the orbital frequencies. The proof combines analysis with interval arithmetic, and the programs are supplied.
+\end{abstract}
+
+\section{Introduction}\label{sec:intro}
+\subsection{The question}
+We consider a star cluster on times short compared with its two-body relaxation time, and approximate the gravitational field of the stars by a smooth mean field. The cluster is then described by the Vlasov--Poisson equations. Limits of infinite time below are limits in this idealised equation. Radial periods vary across the orbits. So orbital phases can spread, and the density and the force of one part of a disturbance can fade although nothing is dissipated, while another part continues to pulsate as a whole at a single frequency. A steady change may remain as well. In simulations, over the times covered, both fading signals and apparently persistent ones are seen, in different equilibria \cite{LouisGerhard1988,SellwoodPryor1998,Straub2024}.
+
+King's models \cite{King1966} are the standard equilibria with an \emph{energy cutoff} $E_0<0$: it is the supremum of the occupied energies per unit mass, and no star attains it. With the potential set to zero at infinity, the escape threshold is $0$. Up to units the models depend on one number, the central depth $k$: the difference between $E_0$ and the potential at the centre, in units of the velocity scale squared. This is the dimensionless central potential usually called $W_0$. Straub \cite[Observation~4.3]{Straub2024} observed persistent pulsations for the simulated kicks at least for $1/2\le k\le3/2$, and decay at least for $5/2\le k\le4$. The simulations could not settle what happens between. The dominant frequencies inferred there were too close to the lower edge of the orbital frequencies to distinguish a discrete oscillation from a response in the continuum. Straub \cite[p.~27]{Straub2024} suggested that the presence of undamped oscillations is monotone along such families, so that an increase of the depth would not remove and then restore them, and asked for a proof.
+
+This paper proves that for $\krangemain$ there is a single transition, and says what happens on each side of it, at it and near it. The range contains all depths at which Straub saw persistent pulsations, and the shallow models down to $k\to0$. Theorem~\ref{thm:A} gives the full alternative for King's models. Theorem~\ref{thm:B} explains the transition for general laws, under conditions on the period and on the crossing. Theorem~\ref{thm:C} shows that the transition of the mode below the orbital frequencies does not depend on the exact form of King's distribution. For laws that vanish linearly at the cutoff and for one specified kick, Theorem~\ref{thm:D} turns the transition into a statement about the kinetic energy.
+
+\subsection{King's models and the linearised problem}
+The equilibrium density of stars in phase space is
+\begin{equation}\label{eq:king}
+f_0=F(u),\qquad u=E_0-E,\qquad E=\tfrac12\abs v^2+\Phi(r),\qquad F(u)=(e^u-1)_+,
+\end{equation}
+where $r=\abs x$, $\Delta\Phi=4\pi\rho$, $\rho=\int f_0\,dv$, $\Phi(\infty)=0$ and $E_0<0$ is the energy cutoff. The gravitational constant is $1$, $f_0$ is a density of mass, and \eqref{eq:king} fixes the units of velocity and of phase-space density. The central depth is $k=E_0-\Phi(0)$. In these units there is one such cluster for every $k>0$, of finite radius, without a central mass (Section~\ref{sec:orbits}). Let $f$ be a spherical first variation of $f_0$, that is, one which is invariant when $x$ and $v$ are rotated together; it may depend on the direction of $v$ relative to $x$. It may have either sign, and it vanishes outside the occupied region $u>0$. Let $\Phi_f$ be its potential. Write $w=x\cdot v/r$ for the radial velocity and $\T=v\cdot\nabla_x-\nabla\Phi\cdot\nabla_v$ for differentiation along the equilibrium orbits. With $\Phi_f'=d\Phi_f/dr$ the linearised equation is
+\begin{equation}\label{eq:lin}
+\partial_tf+\T f+F'(u)\,w\,\Phi_f'=0,\qquad \Delta\Phi_f=4\pi\int f\,dv .
+\end{equation}
+Put $L=\abs{x\times v}^2$. This is the \emph{square} of the angular momentum per unit mass. We work in the Hilbert space with the norm
+\begin{equation}\label{eq:norm}
+\norm f^2=\iint\frac{\abs f^2}{F'(u)}\,dx\,dv ,\qquad dx\,dv=4\pi^2\,dr\,dw\,dL
+\end{equation}
+over the region $u>0$. Write $o$ and $e$ for the parts of $f$ that are odd and even in $v$. The odd part satisfies $\ddot o=-\A o$, for data of finite norm in the mild sense of Section~\ref{sec:data}, where $\A$ is the \emph{Antonov operator} on the spherical odd functions (Section~\ref{sec:setup}). An eigenvalue $\lambda>0$ of $\A$ permits an undamped pulsation of angular frequency $\sqrt\lambda$. Let $T(E,L)$ be the radial period of an orbit and $T_0$ its maximum over the closed set of orbits, limiting orbits included. Put
+\begin{equation}
+\Sigma=(2\pi/T_0)^2 .
+\end{equation}
+The essential spectrum of $\A$ begins at $\Sigma$. The interval $(0,\Sigma)$ is called the \emph{principal gap}. It is an interval of \emph{squared} angular frequencies: for $\lambda$ in it, $\sqrt\lambda$ lies below every radial orbital angular frequency and all positive harmonics of these.
+
+\begin{maintheorem}\label{thm:A}
+Consider King's models with $\krangemain$. There is a number $k_*$ with
+\[\klo<k_*<\khi\]
+such that the following hold.
+\begin{enumerate}
+\item[(a)] For $0<k<k_*$ the operator $\A$ has exactly one eigenvalue. It is simple and lies in the principal gap $(0,\Sigma)$. For $k_*\le k\le\kmain$ it has no eigenvalue. In both cases the essential spectrum is $[\Sigma,\infty)$, and the spectrum there is purely absolutely continuous: it contains no eigenvalue and no singular continuous part.
+\item[(b)] Let the initial data have finite norm \eqref{eq:norm}, and extend them by zero outside $u>0$. The solution of \eqref{eq:lin} in this Hilbert space is the sum of a stationary solution, an oscillation at the one frequency of \textup{(a)} if $k<k_*$, and a remainder. As $\abs t\to\infty$ the force of the remainder tends to zero strongly in $L^2(\R^3)$ and its density tends to zero weakly in $L^2(\R^3)$.
+\item[(c)] Let $\lambda=(1-\delta)\Sigma$ be the eigenvalue for $k<k_*$. Then $\delta\to0$ as $k\uparrow k_*$, and
+\begin{equation}\label{eq:loglaw}
+\delta\log\frac1\delta\ \sim\ C_0\,(k_*-k)
+\end{equation}
+with a constant $0<C_0<\infty$, given in \eqref{eq:C0}. At $k=k_*$ the limiting frequency carries no eigenfunction.
+\end{enumerate}
+\end{maintheorem}
+
+For $0<k\le1$, and for the limit $k\to0$, the \emph{existence} of an eigenvalue in the principal gap is claimed, with a computer-assisted proof, in Flanagan's unrefereed draft \cite[theorem on polynomial trial functions]{Flanagan2026}. What is added below $k_*$ is that there is only one, that it is simple, that no eigenvalue is embedded in the continuum, and existence for $1<k<k_*$.
+
+For deeper models we have a partial result. For $\kmax\le k\le\kdeep$ there is no eigenvalue in $(0,\Sigma]$, but for $k>\kmain$ eigenvalues above $\Sigma$ are not excluded (Proposition~\ref{prop:deep}). The crossing itself is located inside $\krange$, and only there do we follow the operator as a function of the depth.
+
+By \eqref{eq:loglaw} the gap closes slightly faster than linearly, $\delta\approx C_0(k_*-k)/\log(1/(k_*-k))$. Whether a particular disturbance contains the oscillation in (b) depends on two coefficients, the amplitudes of the two phases of the oscillation. One is determined by the odd part of the initial data and one by the even part (Section~\ref{sec:data}). If both vanish, it settles below $k_*$ as well.
+
+\subsection{What decides the transition}
+The next theorem concerns a general law
+\begin{equation}\label{eq:law}
+F(u)=\int_0^{u_+}s^{p-1}\varphi(s)\,ds,\qquad p>0,
+\end{equation}
+where $\varphi$ is continuous and positive on the range of $u\ge0$, including $u=0$. So $F'(u)=u^{p-1}\varphi(u)$ for $u>0$, and $F$ has no jump at the cutoff. King's law is $p=1$, $\varphi=e^u$. Two orbits play special roles. A \emph{cutoff orbit} has the highest energy, $u=0$. A \emph{plunging orbit} has $L=0$ and passes through the centre. The \emph{cutoff plunge} has both.
+
+The transition is read off a compact operator $M=M(1)$ acting on radial force fields (Section~\ref{sec:setup}). It is the response of the freely moving stars to an oscillating field at the edge frequency $\sqrt\Sigma$. Let $\mu(k)=\norm{M}$. A mode exists in the principal gap exactly when $\mu>1$. The criterion goes back to Mathur \cite{Mathur1990}. Had\v zi\'c, Rein and Straub \cite[Theorem~8.11(a)]{HRS2022} prove it in the form that the norm is at least $1$ at some interior spectral parameter, and Kunze \cite[Theorem~10.3]{KunzeNotes} gives the strict form in the limit at the edge, in his setting. Lemma~\ref{lem:M} proves what is needed here. The hypotheses (R) below, stated in Section~\ref{sec:edge}, ask for regular dependence on $k$ and for the cutoff plunge to be the unique slowest orbit, with the period falling at first order in both $u$ and $L$.
+
+\begin{maintheorem}\label{thm:B}
+Let a family of models satisfy Conditions \textup{(R)} with a fixed exponent $p>1/2$. Suppose $\mu(k_*)=1$ and $\mu'(k_*)<0$ at an interior depth $k_*$. Then, for $k$ near $k_*$:
+\begin{enumerate}
+\item[(a)] The principal gap contains one simple eigenvalue for $k<k_*$ and none for $k\ge k_*$. In an interval $(\Sigma,(1+\eps)\Sigma)$, with $\eps>0$ independent of $k$, the spectrum of $\A$ is purely absolutely continuous. At $k_*$ the number $\Sigma$ is an eigenvalue if and only if $p>1$, and it is then simple.
+\item[(b)] The eigenvalue $(1-\delta)\Sigma$ satisfies, as $k\uparrow k_*$,
+\begin{equation}\label{eq:threelaws}
+-\mu'(k_*)(k_*-k)\ \sim\
+\begin{cases}
+c_*\,\dfrac{\pi}{\sin\pi p}\,\delta^{p},&\tfrac12<p<1,\\[1.2ex]
+c_*\,\delta\log(1/\delta),&p=1,\\[.6ex]
+d_*\,\delta,&p>1,
+\end{cases}
+\end{equation}
+with $0<c_*<\infty$ and, for $p>1$, $0<d_*<\infty$, given in \eqref{eq:cdef} and \eqref{eq:ddef}.
+\end{enumerate}
+\end{maintheorem}
+
+King's law is the borderline case. The density entering the linear response vanishes linearly at the edge. The two small coordinates $u$ and $L$ supply one power in the density, and King's $F'(0+)$ is nonzero. For a linearly vanishing density the squared norm of the only candidate for an eigenfunction at the edge diverges logarithmically.
+
+\begin{maintheorem}\label{thm:C}
+There is an open neighbourhood of $(1,\exp)$ in $\R\times C^6([0,\umax])$ such that for every $(p,\varphi)$ in it the models \eqref{eq:law} with $\krange$ have exactly one critical depth $k_*(p,\varphi)\in(\klo,\khi)$. It is a $C^1$ function of the law. There is exactly one eigenvalue in the principal gap, a simple one, for $k<k_*$ and none for $k\ge k_*$, and Theorem~\textup{\ref{thm:B}} applies at $k_*$.
+\end{maintheorem}
+
+The family $F_p(u)=e^u\gamma(p,u)/\Gamma(p)$, with $\gamma$ the lower incomplete gamma function, is used in practice to vary the truncation of cluster models \cite{GielesZocchi2015}. It equals King's law at $p=1$. For $p$ close to $1$, on either side, it lies in the neighbourhood, and it therefore shows all three laws \eqref{eq:threelaws}. The models use only the values $\varphi(u)$ with $0\le u\le k$. The proof gives no size for the neighbourhood. If $p>1$, the edge $\Sigma$ is an eigenvalue at $k=k_*$, by Theorem~\ref{thm:B}(a). The theorem makes no claim about eigenvalues inside the continuum for distributions other than King's, except immediately above the edge.
+
+\subsection{A prediction for the kinetic energy}
+Straub's simulations start from the kick $f(0)=-wF'(u)$, that is, a small uniform inward displacement of the radial velocity, and follow the first variation of the kinetic energy,
+\[H_k(t)=\tfrac12\iint\abs v^2f(t)\,dx\,dv ;\]
+see \cite[(4.8)--(4.11)]{Straub2024}. We measure its component at a frequency $\Omega$ in a window of length $D$,
+\begin{equation}\label{eq:window}
+\mathcal B_k(t,D,\Omega)=\frac2D\int_t^{t+D}H_k(s)\sin(\Omega s)\,ds .
+\end{equation}
+Write $\omega(k)=\sqrt{\Sigma(k)}$, $a=1-\mu(k)$ and $\Lambda=\log(1/\abs a)$. Let $b=b(k)$ be the finite constant defined in \eqref{eq:bdef}, let $c=c(k)$ be the value of \eqref{eq:cdef} at depth $k$, and let $r>0$ be the small solution of
+\begin{equation}\label{eq:root}
+\abs a=r\,\bigl(c\log(1/r)+b\bigr).
+\end{equation}
+
+\begin{maintheorem}\label{thm:D}
+In the situation of Theorem~\textup{\ref{thm:B}} with $p=1$, in particular for King's models, there is a constant $A_*>0$, given in \eqref{eq:Astar}, such that the following hold.
+\begin{enumerate}
+\item[(a)] At $k=k_*$, with $\Lambda_t=\log(t\,\omega_*)$ and $D=\Lambda_t^2/\omega_*$, one has $\Lambda_t\,\mathcal B_{k_*}(t,D,\omega_*)\to A_*$ as $t\to\infty$.
+\item[(b)] Fix $\tau>0$ and set
+\begin{equation}\label{eq:clock}
+t_k=\frac{2c_*\Lambda^2}{\pi\,\omega_*\abs a}\,\tau,\qquad D=\frac{\Lambda^2}{\omega(k)},\qquad
+\Omega_k=\omega(k)\sqrt{1\pm r},
+\end{equation}
+with the minus sign for $k<k_*$ and the plus sign for $k>k_*$. Then, as $k\to k_*$,
+\begin{equation}\label{eq:kinetic}
+\Lambda\,\mathcal B_k(t_k,D,\Omega_k)\ \longrightarrow\ A_*\times
+\begin{cases}1,&k\uparrow k_*,\\ e^{-\tau},&k\downarrow k_*.\end{cases}
+\end{equation}
+\item[(c)] The limits in \textup{(b)} are unchanged if $\Omega_k$ is replaced by a frequency with error $o(\omega\abs a/\Lambda^2)$. They are changed in general by an error of exactly this order. An error $\Delta\Omega$ with $t_k\Delta\Omega\to\phi$ multiplies the limit by $\cos\phi$.
+\end{enumerate}
+\end{maintheorem}
+
+Part (c) limits any practical test. The clock $t_k$ needs only relative errors tending to zero, but the frequency must be known far better than the resolution $1/D$ of the window. For instance, an error in $a$ by the factor $1+\pi/(2\Lambda)$, which tends to one, multiplies the limit by $\cos(\tau/2)$. The leading approximation $r\approx\abs a/(c\Lambda)$ is not sufficient; Proposition~\ref{prop:track} gives one that is, and the accuracy needed for each constant. The bracket $\klo<k_*<\khi$ alone does not supply this accuracy. Parts (b) and (c) concern a joint limit in depth and time. The unscaled coefficients $\mathcal B_k$ tend to zero on both sides. Part (a) gives the size of one observable at the critical depth. The theorem gives no rate of decay at any other fixed depth.
+
+\subsection{Limits of the results}
+\begin{itemize}
+\item The equations are linearised and the disturbances spherical. Nothing is proved about the nonlinear equations or about non-spherical disturbances.
+\item The cluster is isolated and has no collisions, no central mass and no tidal field.
+\item Theorem~\ref{thm:A} covers one family in the range $\krangemain$, and Theorem~\ref{thm:C} families close to it with $\krange$. Observed clusters are often fitted with larger depths. The argument needs the cutoff plunge to be the slowest orbit. This holds for $k\le\kdeep$, but not at $k=7.25$, $7.3125$, $7.5$, $8$ and $9$ (Remark~\ref{rem:beyond}).
+\item No general decay rate is proved for the remainder in Theorem~\ref{thm:A}(b). The decay there is of the force and of the density, not of the phase-space density in norm, which cannot decay.
+\item The proof of Theorems~\ref{thm:A} and \ref{thm:C} and of Proposition~\ref{prop:deep} depends on the computed inequalities of Proposition~\ref{prop:numbers}. Theorems~\ref{thm:B} and \ref{thm:D} depend on no computation when their hypotheses are given.
+\end{itemize}
+
+\subsection{Relation to earlier work}
+\emph{The criterion and the numerical question.} Antonov \cite{Antonov1961} introduced the operator $\A$. Mathur \cite{Mathur1990} reduced the search for pulsations below the orbital frequencies to a compact operator on fields. Had\v zi\'c, Rein and Straub \cite{HRS2022} made this a theorem for the Vlasov--Poisson system and determined the essential spectrum; see also Kunze \cite{Kunze2021}. Kunze also studied when the edge $\Sigma$ is itself an eigenvalue \cite[Chapter~4]{Kunze2021}, as summarised in \cite[Remark~5.2.16]{StraubThesis}. We do not claim the criterion for this in Theorem~\ref{thm:B}(a) as new. Moreno, Rioseco and Van Den Bosch \cite[Theorems~1.1 and 1.2]{MRV2026} showed that $\A$ and the free operator have the same absolutely continuous part and gave a conditional bound on the number of modes in the gap; they leave singular continuous spectrum open. Straub's thesis \cite{StraubThesis} and paper \cite{Straub2024} contain the numerical picture and the question described above. The method of excluding a gap mode by a norm bound is standard in this setting.
+
+\emph{Damping with a central mass, or in plane symmetry.} For small shells around a point mass, Had\v zi\'c, Rein, Schrecker and Straub \cite{HRSS2025} proved that the cutoff exponent decides between damping and oscillation. They excluded embedded eigenvalues there and obtained averaged decay. For their shells of fixed angular momentum with a central point mass, \cite[Corollary~4.7]{HRSS2025} excludes sufficiently high embedded eigenvalues for the power law of exponent $k>1$ at unit amplitude, assuming $T'_{\min}>0$ for the least derivative of the period in the energy. Their Remark~4.8 discusses extensions, isotropic equilibria without a point mass included, when the period is strictly monotone and a weighted bound on the first two derivatives of the distribution, $M_\varphi<\infty$, holds. Had\v zi\'c and Schrecker \cite{HadzicSchrecker2025} obtained quantitative decay. Weder \cite{Weder2026} treats plane symmetry. Straub's thesis derives from the absence of eigenvalues that the time average of the squared field tends to zero, forward in time and for the second-order equation with data in the domain of the generator \cite[Lemma~C.0.7]{StraubThesis}.
+
+\emph{Damping without a central mass.} Flanagan has made public a series of unrefereed, computer-assisted drafts. For the polytrope of exponent $3/2$ they claim the absence of all eigenvalues with averaged decay \cite{Flanagan2026}, and then a purely absolutely continuous spectrum with decay that is pointwise in time \cite{FlanaganPointwise}. Decay pointwise in time after removal of the stationary part and of the modes, without singular continuous spectrum, is claimed for exponents between $1$ and $7/2$ \cite{FlanaganRigidity}, and the absence of radial modes for the exponents $3/2$ and $2$ \cite{FlanaganRadial}. For King's models the first draft claims a gap mode for depths up to $1$ and averaged decay at every depth on the assumption that there is no eigenvalue. It gives a numerical, non-rigorous estimate that the gap mode disappears near depth $2$. That estimate is a probe by lower bounds of the norm that decides on a mode, and a lower bound below $1$ at a larger depth excludes nothing. The draft lists the exclusion of gap modes and of embedded eigenvalues for deep King models as open. A further draft locates a gap mode of polytropes in a short interval of exponents near $1$, and the place of twice its frequency among the orbital frequencies \cite{FlanaganCrossing}. It does not concern the disappearance of a mode of King's models in depth.
+
+\emph{What is taken over and what is added.} Four parts of our argument follow Flanagan's drafts.
+\begin{itemize}
+\item The description of orbits by squared turning radii, the monotonicity of the period in both of them, and the reduction to a cutoff orbit with the same inner turning point \cite{Flanagan2026}. They enter Lemma~\ref{lem:period}.
+\item The positivity and subtraction test: an eigenfield has zero pairing with every resonant orbit, so multiples of the resonant vectors can be subtracted in a quadratic form that would otherwise be too large \cite[Criterion~B]{Flanagan2026}. Lemma~\ref{lem:necessary} is its adaptation to King's models.
+\item The comparison of orbits with a common inner turning point, the ordering of their phases, a bound on differences of sines that is linear in the phase, the resulting cancellation of the resonant denominator, and the separate treatment of the first harmonic above resonance \cite[Lemma ``Moving the outer radius'' and the sections around it]{FlanaganRadial}.
+\item The route from exclusion to absolute continuity: integration over frequency levels at a fixed inner turning point, trace-class densities that vanish at the ends of each band, boundary values of the resolvent, and the argument from the imaginary part \cite{FlanaganPointwise}. That draft also lifts the dynamics of the odd part to physical perturbations with a stationary projection.
+\end{itemize}
+What is added here is the following: the verification of the period maximum for King's models, by two curvature tests for $\krange$ and by a direct bound at the other depths up to $\kdeep$; the treatment of these models uniformly in depth; an estimate for the orbits that miss the resonance when the energy weight does not vanish at the cutoff, a case in which the corresponding estimate of \cite{FlanaganRadial}, whose surface cost is integrable only for exponents above $1$, would diverge; and the count of modes on both sides of the critical depth. We give proofs of the versions we use.
+
+\emph{Priority.} To our knowledge this is the first proof of absence of undamped spherical modes for an isotropic King model without a central mass. For $\krangemain$ we locate the unique change from one such frequency to none and determine the limiting response at contact. For isotropic polytropes without a central mass, absence of radial modes (exponents $3/2$ and $2$) and decay pointwise in time have been claimed in unrefereed drafts by Flanagan (December 2026), who also estimated, without proof, that the gap mode of King's models disappears near depth $2$.
+
+\emph{Periods.} The curvature test in Lemma~\ref{lem:period} goes back to Schaaf \cite{Schaaf1990}.
+
+\emph{Threshold laws.} That an eigenvalue may approach a continuum by a power, a logarithmic or a linear law, according to the density of states, is well known for Schr\"odinger operators \cite{KlausSimon1980} and rank-one lattice models \cite{KKP2022}. Decay like $1/\log t$ at a threshold occurs in few-level models \cite{Miyamoto2006} and for the Schr\"odinger equation in four dimensions \cite{EGG2014}. Logarithmically narrow resonances occur for impurities in graphene \cite{SkrypnykLoktev2006}. The singularity produced by an extremal frequency at a corner of the space of orbits was derived for self-gravitating systems by Barr\'e and Yamaguchi \cite{BarreYamaguchi2013}. Weakly damped modes of King's models were studied by Weinberg \cite{Weinberg1994}. We do not claim these mechanisms as new. What we add is their proof for a self-consistent stellar system with the singular radial fields that occur there, joined to a located transition, to the exclusion of all other modes and to the linear spherical dynamics in this depth interval.
+
+\subsection{Plan of the proof}
+Section~\ref{sec:setup} reduces the problem to fields. Section~\ref{sec:orbits} describes the orbits by two numbers in a fixed triangle, and finds the slowest one. Section~\ref{sec:gap} counts the modes in the gap: the essential point is a bound on $M+2\partial_kM$ which allows every level of $M$ to cross $1$ only downwards. Section~\ref{sec:edge} proves Theorem~\ref{thm:B}. Section~\ref{sec:exclusion} excludes eigenvalues in $[\Sigma,\infty)$, and Section~\ref{sec:ac} deduces absolute continuity and the behaviour of all solutions, completing Theorem~\ref{thm:A}. Section~\ref{sec:deep} treats deeper models and the limit $k\to0$. Sections~\ref{sec:persist} and \ref{sec:kinetic} prove Theorems~\ref{thm:C} and \ref{thm:D}. Section~\ref{sec:computation} explains how the numerical inequalities are proved, and Appendix~\ref{app:obligations} lists, program by program, what each computed test has to establish. Appendix~\ref{app:energy} proves, without computation, that at every depth the period of the orbits up to the energy cutoff increases with the energy at fixed angular momentum; this is not used elsewhere. The computed inequalities are collected here. (N1)--(N5) concern $\krange$, where the crossing takes place, and (N6)--(N9) the other depths.
+
+\begin{proposition}[computed inequalities]\label{prop:numbers}
+The following hold for King's models. The notation is that of Sections~\textup{\ref{sec:orbits}}--\textup{\ref{sec:exclusion}}, and $\norm{\cdot}_2$ is the Hilbert--Schmidt norm.
+\begin{enumerate}
+\item[(N1)] For $\krange$ the profile satisfies the two curvature tests of Lemma~\textup{\ref{lem:period}}.
+\item[(N2)] At $k=\kmin$: $\norm M>1.039$ and $\norm M_2^2<1.62$.
+\item[(N3)] At $k=\klo$: $\norm M>1.00173$. At $k=\khi$: $\norm M<0.999$.
+\item[(N4)] $\norm{M+2\partial_kM}<\Bone$ for $\krange$, and $<\Bcross$ for $\crossrange$. Here $M$ acts on the fixed space $L^2(dt)$, by the unitary identification of Lemma~\textup{\ref{lem:analytic}}, and the derivative is taken there.
+\item[(N5)] Let $\krange$, $x\ge1$, and let $g$ be a unit vector in the space $\mathcal Z_x$ defined after Lemma~\textup{\ref{lem:necessary}}. Then the right side of \eqref{eq:necessary} is at most $\Blow$ if $x\le6$, at most $\Bmid$ if $6\le x\le X$ and at most $\Btail$ if $x\ge X$. Here $\Xmin\le X\le\Xmax$, depending on $k$.
+\item[(N6)] For $0<k\le\kmin$: there is $\kappa_0>0$ such that $1-Q\ge\kappa_0(1-b+a)$ on the whole triangle of orbits $(a,b)$ of Section~\textup{\ref{ssec:triangle}}. Moreover $\norm M>\Bfirst$ and $\norm M_2^2-\norm M^2<\Bsecond$.
+\item[(N7)] For $\kmax\le k\le\kdeep$: $1-Q\ge\kappa_0(1-b+a)$ with some $\kappa_0>0$, and $\norm M<\Bnorm$.
+\item[(N8)] For $0<k\le\kmin$ and for $\kmax\le k\le\kmain$: \eqref{eq:C1} holds with some $C_1>0$, and for $x\ge1$ and every unit vector $g\in\mathcal Z_x$ the right side of \eqref{eq:necessary} is less than $\Bwide$.
+\item[(N9)] At $k=7.25$, $7.3125$, $7.5$, $8$, $9$ the orbit at the energy cutoff with $a=j/4096$, $j=6$, $12$, $25$, $46$, $57$ respectively, has a longer period than the cutoff plunge. The relative excess is more than $7.3\cdot10^{-7}$, $8.3\cdot10^{-6}$, $8.1\cdot10^{-5}$, $3.6\cdot10^{-4}$ and $1.0\cdot10^{-3}$, respectively.
+\end{enumerate}
+\end{proposition}
+
+\section{From stars to fields}\label{sec:setup}
+In this section the law is \eqref{eq:law} with $p>1/2$, and the cluster is regular: it has finite radius, $\rho$ is decreasing, and the integrals written below are finite. This holds for King's models and under Conditions (R) of Section~\ref{sec:edge}. Let $\G=L^2(r^2dr)$ on the occupied radii. Define on odd functions
+\begin{equation}
+(\Co f)(r)=\frac{4\pi^2}{r^2}\int wf\,dw\,dL,\qquad (\Co^*G)=F'(u)\,w\,G .
+\end{equation}
+$\Co f/(4\pi)$ is the radial flux of stars. The operators are adjoint for the norms \eqref{eq:norm} and $\G$. Integration by parts in velocity gives $\Co\Co^*=4\pi\rho$, without a boundary term as $F(0)=0$, so $\Co$ is bounded. Let $H_0=-\T^2$ on odd functions and
+\begin{equation}
+\A=H_0-\Co^*\Co .
+\end{equation}
+
+\begin{lemma}\label{lem:form}
+$\Co^*\Co\le\frac34H_0$ and hence $\A\ge\frac14H_0\ge\frac14\Sigma$.
+\end{lemma}
+\begin{proof}
+On an outgoing half orbit put $y=rw>0$. Newton's equation $\dot w=L/r^3-\Phi'$ and $\Phi''+2\Phi'/r=4\pi\rho$ give $-\ddot y=(4\pi\rho+\Phi'/r)y$. A function in the form domain of $H_0$ belongs to $H^1_0$ of the time interval on almost every outgoing half orbit. For a smooth function $y\eta$ with compact support in the open interval, integration by parts gives
+\[\int\abs{(y\eta)^{\textstyle\cdot}}^2dt=\int\bigl(4\pi\rho+\Phi'/r\bigr)\abs{y\eta}^2dt+\int y^2\abs{\dot\eta}^2dt .\]
+Such functions are dense in $H^1_0$, so $H_0\ge4\pi\rho+\Phi'/r$ as forms. As $\rho$ decreases, $\Phi'/r\ge4\pi\rho/3$. The Cauchy--Schwarz inequality in velocity gives $\Co^*\Co\le4\pi\rho$. On each orbit $H_0$ has the lowest eigenvalue $(2\pi/T)^2\ge\Sigma$.
+\end{proof}
+
+\paragraph{The response of the free stars.} For $\zeta\notin[1,\infty)$ let
+\begin{equation}
+M(\zeta)=\Co(H_0-\zeta\Sigma)^{-1}\Co^* ,\qquad\text{on }\G .
+\end{equation}
+Let $\theta\in[0,\pi]$ be the elapsed time on the outgoing half orbit times $2\pi/T$, extended by $0$ inside the inner and by $\pi$ outside the outer turning point, and let $\sigma_j=\sin j\theta$. Put $Q=T/T_0\in(0,1]$. In the variables $(E,L,\theta)$ an odd function is a sine series on each orbit. As $dr\,dw=dE\,dt$ and $w\,dt=dr$, the function $\sin j\theta$ has squared norm $2\pi^2T/F'$ per $dE\,dL$, and its product with $\Co^*G$ is $8\pi^2\int G\sigma_jdr$. Hence
+\begin{equation}\label{eq:M}
+\av{G,M(\zeta)G}=8\iint F'(u)\,T\sum_{j\ge1}\frac{\abs{\int G\,\sigma_j\,dr}^2}{j^2-\zeta Q^2}\,du\,dL .
+\end{equation}
+
+\paragraph{Counting.} Let $0\le\zeta<1$. If $\A f=\zeta\Sigma f$ with $f\ne0$ then $g=\Co f\neq0$, since $H_0\ge\Sigma$, and $f=(H_0-\zeta\Sigma)^{-1}\Co^*g$, so $M(\zeta)g=g$. Conversely each such $g$ gives an eigenfunction. Eigenspaces correspond with their dimensions. By Lemma~\ref{lem:form}, $\norm{M(0)}\le3/4$.
+
+\paragraph{The full equation.} Let $D=\T$ from odd to even functions, a closed operator, so that $H_0=D^*D$. Let $\Sm e=\Phi_e'$ be the potential derivative of an even function. It is bounded, and it is compact as a map to $L^2(\R^3)$: its squared Hilbert--Schmidt norm is at most a constant times $\iint F'(u)r^{-1}dx\,dv<\infty$. The continuity equation gives $\Sm D=\Co$. Equation \eqref{eq:lin} becomes
+\begin{equation}\label{eq:first}
+\dot o=D^*e-\Co^*\Sm e,\qquad\dot e=-Do ,
+\end{equation}
+and therefore $\ddot o=-\A o$. We return to \eqref{eq:first} in Section~\ref{sec:data}.
+
+\section{The orbits}\label{sec:orbits}
+\subsection{The profile}
+Let $\ell^2=k/(4\pi\rho(0))$, $z=(r/\ell)^2$, $Y=(E_0-\Phi)/k$ and
+\begin{equation}
+h(z)=zY,\qquad q=-h'' .
+\end{equation}
+Let $\mathsf f(Y)$ be the density at potential $Y$ divided by $\rho(0)$ and $\mathsf A(z)=\int_0^1\mathsf f(Y(zt^2))\,t^2dt$. Poisson's equation is $Y_z=-\mathsf A/2$, $Y(0)=1$, and gives
+\begin{equation}\label{eq:q}
+q=\tfrac14(\mathsf A+\mathsf f)>0,\qquad q'<0
+\end{equation}
+on the closed occupied interval $[0,z_1]$, where $Y(z_1)=0$. For King's law, with $B(s)=\sum_ib_is^i$, $b_0=1$, $b_i=b_{i-1}/(i+\frac52)$,
+\begin{equation}
+\rho(0)=\frac{8\pi2^{3/2}}{15}k^{5/2}B(k),\qquad \mathsf f(Y)=Y_+^{5/2}\,\frac{B(kY_+)}{B(k)} .
+\end{equation}
+The profile does reach zero, for every $k>0$. Write $m(x)=\int_0^xs^2\mathsf f(Y(s^2))ds$, so that $dY/dx=-m(x)/x^2$ with $x=\sqrt z$. If $Y$ stayed positive, it would decrease to $0$, and $Y(x^2)=\int_x^\infty ms^{-2}ds\ge m(x)/x$. As $\mathsf f(Y)\ge Y^{5/2}/B(k)$, this would give $m'\ge x^{-1/2}m^{5/2}/B(k)$, which has no solution on an infinite interval. The local solution at the centre is unique: with $y(x)=Y(x^2)$ the equation is $y(x)=1-\int_0^xt^{-2}\int_0^ts^2\mathsf f(y(s))\,ds\,dt$, and on $[0,r]$ the right side has Lipschitz constant at most $r^2/6$ times that of $\mathsf f$. It continues as long as $y>0$, since $y\le1$ and $\abs{y'}\le x/3$. The zero is simple, as $m>0$. Outside, the potential is $-M_{\rm tot}/r$, and matching at the surface fixes $E_0$. So there is one cluster for each $k$.
+
+The function $h$ is strictly concave, with a single maximum $H=h(C)$. An orbit with $e=u/k$ and $l=L/(2k\ell^2)$ occupies the part of the graph of $h$ above the chord $ez+l$, and
+\begin{equation}\label{eq:T}
+T=\frac{\ell}{\sqrt{2k}}\int_{z_-}^{z_+}\frac{dz}{\sqrt{h(z)-ez-l}} .
+\end{equation}
+
+\begin{lemma}\label{lem:period}
+At every depth $T$ is strictly increasing in each of the turning points $z_-,z_+$. Let $V=H-h$ and $N=V/V'^2$, with its continuous value at $C$. Suppose there is $z_0\in(C,z_1]$ with
+\[5q'^2-3qq''>0\ \text{ on }[0,z_0],\qquad N'(z)>N'(C)=-\frac{q'(C)}{3q(C)^2}\ \text{ on }[z_0,z_1].\]
+Then $T$ has a unique maximum $T_0$, at the cutoff plunge, and
+\begin{equation}\label{eq:slopes}
+\varpi:=Q^{-2}-1=\alpha u+\beta L+O\bigl((u+L)^2\bigr),\qquad\alpha,\beta>0 .
+\end{equation}
+\end{lemma}
+\begin{proof}
+Square brackets denote divided differences. The height above the chord is $(z-z_-)(z_+-z)(-h[z_-,z,z_+])$. With $z=z_-+(z_+-z_-)\sin^2(\eta/2)$,
+\begin{equation}\label{eq:Tdd}
+T=\frac{\ell}{\sqrt{2k}}\int_0^\pi(-h[z_-,z,z_+])^{-1/2}d\eta .
+\end{equation}
+The divided difference is an integral of $q$ over a simplex. As $q'<0$, it decreases when either end increases, with derivatives bounded away from zero. This proves the first claim.
+
+As $e\ge0$, one has $h(z_+)\ge h(z_-)$, so $z_+$ is at most the outer turning point of the cutoff orbit with the same $z_-$. Thus $T$ is at most the period of that cutoff orbit, with equality only for $u=0$. On cutoff orbits put $w=\operatorname{sgn}(z-C)\sqrt{2V}$ and let $Z(w)$ be the inverse function. Then
+\begin{equation}
+T=\frac{\ell}{\sqrt k}\int_0^1\frac{Z'(\mathsf pv)+Z'(-\mathsf pv)}{\sqrt{1-v^2}}\,dv,\qquad\mathsf p=\sqrt{2(H-l)} .
+\end{equation}
+From $V(Z)=w^2/2$ one finds $Z'^2=2N(Z)$ and $Z''=N'(Z)$. At $w=0$, $Z'''=(5q'^2-3qq'')/(12q^{7/2})>0$. At a zero of $Z'''$ with $w\ne0$, two further differentiations give
+\[Z''=-\frac{q'Z'^2}{3q},\qquad V'(Z)\,Z''''=\frac{Z'^4(5q'^2-3qq'')}{3q} .\]
+On $[0,z_0]$ the sign of $Z''''$ at such a zero is that of $w$. A first zero of $Z'''$ met when moving away from $w=0$ would require the opposite sign. So $Z'''>0$ there. With the second test, $Z''(w)>Z''(0)>Z''(-w)$ for all $w>0$. Thus $T$ increases strictly in $\mathsf p$, and is largest at $l=0$. The expansion \eqref{eq:slopes} holds because the two turning points are simple at the cutoff plunge and $T$ is twice differentiable in them (Section~\ref{ssec:triangle}). The coefficient $\beta$ is positive by the last argument, since $\mathsf p$ falls linearly in $L$. For $L=0$ the inner end stays at $0$ and the outer end moves strictly inwards as $u$ increases, so $\alpha>0$.
+\end{proof}
+
+The use of squared turning radii, the monotonicity of the period in both of them and the reduction to a cutoff orbit with the same inner turning point are in Flanagan's first draft \cite[section ``The period function'']{Flanagan2026}. Curvature tests of this type go back to Schaaf \cite{Schaaf1990}. The pair of tests, and its verification for King's models in (N1), are separate. By (N1) the whole lemma applies for $\krange$. At the other depths up to $\kdeep$ we do not use the curvature tests; see \eqref{eq:direct}.
+
+\subsection{A fixed triangle}\label{ssec:triangle}
+Define the increasing function $P$ on $[0,1]$ by
+\begin{equation}\label{eq:P}
+h(P(t))=4Ht(1-t),\qquad P(0)=0,\quad P(\tfrac12)=C,\quad P(1)=z_1 .
+\end{equation}
+The turning points are $P(a),P(b)$ with $(a,b)$ in the triangle $0\le a\le b$, $a+b\le1$, for every depth and every law. The sides are the plunging orbits ($a=0$), the cutoff orbits ($a+b=1$) and the circular orbits ($a=b$). Put
+\begin{equation}
+c=1-a-b,\qquad S=P[a,b],\qquad J_t=P[a,t,b],\qquad F_t=1+cJ_t/S .
+\end{equation}
+Subtraction of the chord gives
+\begin{equation}\label{eq:chord}
+e=\frac{4Hc}S,\qquad h(P(t))-eP(t)-l=4H(t-a)(b-t)F_t,\qquad
+\Bigl|\frac{\partial(e,l)}{\partial(a,b)}\Bigr|=\frac{16H^2(b-a)F_aF_b}{S} .
+\end{equation}
+For the Jacobian, differentiate the two equations at the turning points. The height above the chord has $t$-derivatives $4H(b-a)F_a$ at $a$ and $-4H(b-a)F_b$ at $b$. All of $S,F_t$ are bounded above and away from zero, by \eqref{eq:q}.
+
+Let $t=a+(b-a)\sin^2(\eta/2)$, let $\av\cdot$ be the mean over $0<\eta<\pi$, and put $K=P'(t)/\sqrt{F_t}$ and $\Pb=\av{P'(\sin^2(\eta/2))}$. Then
+\begin{equation}\label{eq:Q}
+T_0=\frac{\ell\pi\Pb}{2\sqrt{2kH}},\qquad Q=\frac{\av K}{\Pb},\qquad\theta=\frac1{\Pb Q}\int_0^\eta K\,d\eta .
+\end{equation}
+Here $T_0$ is computed as the period of the cutoff plunge. For $\krange$ it is the largest period by Lemma~\ref{lem:period}. For $0<k\le\kmin$ and $\kmax\le k\le\kdeep$ this follows from (N6) and (N7), which give
+\begin{equation}\label{eq:direct}
+1-Q\ge\kappa_0\,(1-b+a),\qquad\kappa_0>0 ,
+\end{equation}
+because $1-b+a=2a+c$ vanishes only at the cutoff plunge. The expansion \eqref{eq:slopes} follows too: $Q$ is twice continuously differentiable (Lemma~\ref{lem:sines}); along $a=0$ one has $L=0$, and $u$ is proportional to $c$ to first order, so $\alpha>0$; along $c=0$ one has $u=0$, and $L$ is proportional to $a$ to first order, so $\beta>0$. Thus for all $0<k\le\kdeep$ the cutoff plunge is the unique slowest orbit and \eqref{eq:slopes} holds.
+
+On fields use the radius $R=\sqrt{P(t)}$ and the measure $d\nu=dR/R^2$. The map $g=\ell^{3/2}R^2G$ is unitary from $\G$ to $L^2(\nu)$, and $\int G\sigma_jdr=\ell^{-1/2}\av{\sigma_j,g}$. Inserting \eqref{eq:chord} and \eqref{eq:Q} in \eqref{eq:M} gives, for King's law,
+\begin{equation}\label{eq:master}
+\av{g,M(\zeta)g}=\iint\Wt\sum_{j\ge1}\frac{\abs{\av{g,\sigma_j}}^2}{j^2-\zeta Q^2}\,da\,db,\qquad
+\Wt=\frac{15H^{3/2}\Pb}{\pi B(k)}\,Q\,\frac{(b-a)F_aF_b}{S}\,e^{4kHc/S}.
+\end{equation}
+For the general law, $\Wt$ is $c^{p-1}$ times a positive factor which is bounded above, and bounded below apart from the factor $b-a$.
+
+\begin{lemma}\label{lem:sines}
+Let $P\in C^4$ and $P'>0$, with the geometry above, so that $S$ and $F_t$ are bounded away from zero. Then $Q$ is twice continuously differentiable in $(a,b)$, and as a vector in $L^2(\nu)$ each $\sqrt{b-a}\,\sigma_j$ is H\"older continuous of order $1/4$ in $(a,b)$ on the closed triangle. On compact parts of the triangle without the diagonal $a=b$, in particular near the cutoff plunge, this holds for $\sigma_j$ itself. Moreover $\norm{\sigma_j}^2\le C/\sqrt a$ with $C$ independent of $j$.
+\end{lemma}
+\begin{proof}
+The first claim follows from \eqref{eq:Q} because a second divided difference loses two derivatives. The bound on the norm follows from $\nu([a,1])\le C a^{-1/2}$. The angle is $\theta=\int\kappa(v)\,dv/\sqrt{v(1-v)}$ with $v=(t-a)/(b-a)$ clamped to $[0,1]$ and $\kappa$ a positive weight that is Lipschitz in the endpoints. If an endpoint moves by $\epsilon\le(b-a)/2$, then $v$ moves by at most $C\epsilon/(b-a)$ and $\theta$ by at most $C(\epsilon/(b-a))^{1/2}$, so $\sqrt{b-a}\,\sigma_j$ changes by $O_j(\sqrt\epsilon)$ at each $t$. If $\epsilon>(b-a)/2$, the two vectors are themselves $O(\sqrt\epsilon)$. At each $t$ they are also $O_j(\sqrt t)$, since $\theta\le C\sqrt{(t-a)_+/(b-a)}$. As $d\nu\le Ct^{-3/2}dt$, the squared distance is at most $C_j\int_0^1\min(\epsilon,t)\,t^{-3/2}dt\le C_j\sqrt\epsilon$.
+\end{proof}
+
+The factor $\sqrt{b-a}$ cannot be omitted at the centre of the orbit domain: for $a=0$ and $b\downarrow0$ the squared norm of $\sigma_j$ grows like $b^{-1/2}$. No statement about $\sigma_j$ itself at $a=b=0$ is made or needed.
+
+For King's models $P\in C^4$. Away from the ends of $[0,1]$ and from $t=\frac12$ this follows from \eqref{eq:P} and the smoothness of $Y$ for $0<Y\le1$. At $t=\frac12$ use the signed square root of $H-h$, a smooth function with nonzero derivative. At $t=1$ take $s=\sqrt Y$ as the independent variable:
+\begin{equation}\label{eq:surface}
+z_s=-\frac{4s}{\mathsf A},\qquad\mathsf A_s=-\frac{2s\,\bigl(s^5B(ks^2)/B(k)-3\mathsf A\bigr)}{z\mathsf A} .
+\end{equation}
+The solution is analytic in $s$ through $0$. Odd powers of $s$ appear in $\mathsf A$ only from $s^7$, and in $z$ only from $s^9$. Inverting $s\sqrt z=2\sqrt{Ht}\sqrt{1-t}$ shows that $P$ is an analytic function of $\sqrt{1-t}$ near $t=1$ without odd powers below the ninth.
+
+\section{Modes in the principal gap}\label{sec:gap}
+\subsection{The operator at the edge}
+Let $\beta_\theta=Q\theta$ and $\gamma_\theta=\pi Q-\beta_\theta$. The Green function of $-d^2/d\theta^2-Q^2$ on $(0,\pi)$ gives, for $\theta\le\theta'$,
+\begin{equation}\label{eq:green}
+\sum_{j\ge1}\frac{\sin j\theta\,\sin j\theta'}{j^2-Q^2}=\frac{\pi\,\sin\beta_\theta\,\sin\gamma_{\theta'}}{2Q\sin\pi Q},
+\end{equation}
+which is positive for $0<Q<1$. So $M=M(1)$ is the integral over the triangle of the kernels
+\begin{equation}\label{eq:kernel}
+\frac{\pi\Wt}{2Q\sin\pi Q}\,\sin\beta_\theta(t)\,\sin\gamma_\theta(t')\qquad(a<t\le t'<b),
+\end{equation}
+continued symmetrically.
+
+\begin{lemma}\label{lem:M}
+Let $P\in C^4$ and $P'>0$, let $Q<1$ except at the cutoff plunge, and let \eqref{eq:slopes} hold. Let $\Wt$ be $c^{p-1}$, $p>1/2$, times a positive factor which is bounded above, and bounded below apart from the factor $b-a$. Then $M$ is a positive compact operator, $M(\zeta)\to M$ in norm as $\zeta\uparrow1$, and the largest eigenvalue $\mu$ of $M$ is simple, with an eigenfunction that is positive almost everywhere. The number of eigenvalues of $\A$ in $(0,\Sigma)$, with multiplicity, equals the number of eigenvalues of $M$ that are strictly greater than $1$.
+\end{lemma}
+\begin{proof}
+Near the cutoff plunge let $d=1-b+a=2a+c$. By \eqref{eq:slopes}, $1-Q\ge d/C$, and elsewhere $Q$ is bounded away from $1$. The Hilbert--Schmidt norm of \eqref{eq:kernel} in $L^2(\nu)$ is at most $C c^{p-1}/(d\sqrt a)$. With $a=dv/2$ and $c=d(1-v)$ its integral is at most $C\int d^{\,p-3/2}dd\int(1-v)^{p-1}v^{-1/2}dv<\infty$. The same bound holds for $\zeta<1$ and gives the limit. Every pair of interior radii lies inside a set of orbits of positive measure, so the kernel of $M$ is strictly positive. This gives the statement on $\mu$. By \eqref{eq:M}, $M(\zeta)$ increases strictly with $\zeta$ on nonzero fields, since $\Co^*$ is injective. Its ordered positive eigenvalues therefore increase strictly and continuously to those of $M$, starting below $1$ at $\zeta=0$. Each one that ends above $1$ passes $1$ exactly once, and none of the others reaches $1$ for $\zeta<1$. The counting argument of Section~\ref{sec:setup} completes the proof.
+\end{proof}
+
+\begin{lemma}\label{lem:analytic}
+For King's models, $M$ is a real-analytic function of $k\in[\kmin,\kmax]$ with values in the Hilbert--Schmidt operators on $L^2(dt)$, after the unitary change $g\mapsto(d\nu/dt)^{1/2}g$.
+\end{lemma}
+\begin{proof}
+First, $P$ is an analytic function of $k$ with values in $C^3[0,1]$. Near the centre $Y$ solves an integral equation with a small Lipschitz constant, uniformly for complex $k$ near a given real value, so the iteration converges to an analytic function. On compact intervals of positive $Y$ one continues the solution of a regular differential equation. The maximum is simple and the signed square root of $H-h$ is regular. Near the surface use \eqref{eq:surface}, whose denominators do not vanish. The expansion in $\sqrt{1-t}$ has no odd powers below the ninth, uniformly for $k$ near a real value.
+
+In \eqref{eq:kernel} the endpoints $a,b$ and the range of $t$ do not depend on $k$, and $(d\nu/dt)^{1/2}=O(t^{-3/4})$. The only small denominator is $\sin\pi Q$. The quotient $(1-Q)/d$ is an analytic function of $k$, bounded away from zero, uniformly near the plunge: write $a=dv/2$, $c=d(1-v)$ and integrate the derivative of $Q$ in $d$ from the plunge, where $Q=1$ for all $k$. So for complex $k$ in a small disc the bound $C/(d\sqrt a)$ of Lemma~\ref{lem:M} remains valid. Cauchy's formula and dominated convergence prove the claim.
+\end{proof}
+
+\subsection{Every level crosses downwards}
+Write $\dot M=\partial_kM$ on the fixed space of Lemma~\ref{lem:analytic}.
+
+\begin{lemma}\label{lem:oneway}
+Let $M(k)$ be a $C^1$ family of positive compact operators on a compact interval of depths and suppose $\norm{M+\tau\dot M}<1$ on it for some $\tau>0$. Then the number of eigenvalues above $1$ never increases with $k$. There are finitely many depths at which $1$ is an eigenvalue, and at such an interior depth the number of eigenvalues above $1$ drops by its multiplicity, from the value just to the left to the value at the depth, which is also the value just to the right.
+\end{lemma}
+\begin{proof}
+If $Mu=u$ and $\norm u=1$ then $1+\tau\av{u,\dot Mu}\le\norm{M+\tau\dot M}<1$. Hence $\av{u,\dot Mu}<0$ on the whole eigenspace of $1$. Let $\Pi_k$ be the spectral projection for a small circle about $1$, identified with the eigenspace at contact by the polar part of the restricted projection. In the resulting finite matrix the zeroth-order term is the identity, so the first derivative is the compression of $\dot M$, which is negative definite. All its eigenvalues are above $1$ just to the left and below $1$ just to the right. The other levels stay away from $1$. Contacts are therefore isolated, and they form a closed set in a compact interval.
+\end{proof}
+
+\begin{proposition}\label{prop:gapcount}
+For King's models with $\krangemain$ there is one $k_*$ with $\mu(k_*)=1$, and $\klo<k_*<\khi$. For $0<k<k_*$ there is exactly one eigenvalue of $\A$ in $(0,\Sigma)$, and it is simple. For $k_*\le k\le\kmain$ there is none. Moreover $\mu'(k_*)<-0.017$.
+\end{proposition}
+\begin{proof}
+First let $\krange$. At $k=\kmin$, by (N2), the largest eigenvalue exceeds $1.039$ and the sum of the squares of the others is less than $1.62-1.039^2<1$. So exactly one eigenvalue is above $1$ and none equals $1$. By (N4) and Lemma~\ref{lem:oneway} with $\tau=2$ the number can only fall, from one to zero, at a single contact. By (N3) it is one at $\klo$ and zero at $\khi$. After it has fallen no eigenvalue can equal $1$, since then the number would have to fall again. The interval in (N4) with the bound $\Bcross$ contains $k_*$, so $2\mu'(k_*)<\Bcross-1$. For $0<k\le\kmin$ the largest eigenvalue exceeds $1$ and the squares of the others sum to less than $1$, by (N6), so again exactly one eigenvalue is above $1$ and none equals $1$. For $\kmax\le k\le\kmain$ all are below $1$, by (N7). Lemma~\ref{lem:M} translates the count. Its hypotheses hold at all these depths by Section~\ref{ssec:triangle}.
+\end{proof}
+
+\section{The laws at the edge}\label{sec:edge}
+\begin{conditions}
+For $k$ in an open interval, $F$ is as in \eqref{eq:law} with a fixed $p>1/2$ and $\varphi\in C^1$. The cluster has finite radius and $h\in C^4$ up to the ends, with six derivatives near its maximum; $q>0$ and $q'<0$ on the closed interval $[0,z_1]$. The period has a unique maximum on the closed set of orbits, at the cutoff plunge, and \eqref{eq:slopes} holds. These quantities depend continuously on $k$ in the stated norms, and $M=M(1)$ is a $C^1$ function of $k$ in operator norm on a fixed space.
+\end{conditions}
+
+They hold for King's models with $\krange$ by Lemmas~\ref{lem:period} and \ref{lem:analytic}. In this section all statements are for $k$ near $k_*$, constants are uniform in $k$, and spectral parameters are in units of $\Sigma$. We write $\zeta=1\pm(\cdot)$ for points near the edge.
+
+\subsection{The density of orbits at the edge}
+Let $\mathsf J$ be the vector in $\G$ that represents $G\mapsto\int G\sigma_1dr$ on the cutoff plunge. It is positive in the interior.
+
+\begin{lemma}\label{lem:density}
+There is $b_0>0$ such that for $\zeta$ near $1$, $\zeta\notin[1,\infty)$,
+\begin{equation}\label{eq:decomp}
+M(\zeta)=\int_0^{b_0}\frac{y^p\,\mathsf K(y)}{1+y-\zeta}\,dy+\mathsf N(\zeta),
+\end{equation}
+where $\mathsf N$ is analytic near $\zeta=1$, and $\mathsf K$ is a H\"older continuous function of order $1/4$ on $[0,b_0]$ with values in the positive trace-class operators, with
+\begin{equation}\label{eq:K0}
+\mathsf K(0)=\frac{8T_0\,\varphi(0)}{p\,\alpha^p\beta}\;\mathsf J\,\mathsf J^* .
+\end{equation}
+\end{lemma}
+\begin{proof}
+In \eqref{eq:M} divide numerator and denominator of the term $j=1$ by $Q^2=1/(1+\varpi)$. It becomes $8F'(u)T(1+\varpi)\,\mathsf J_{u,L}\mathsf J_{u,L}^*/(1+\varpi-\zeta)$. Near the cutoff plunge use $y=\varpi$ and $\tau=u/y$ in place of $(u,L)$. As $\varpi$ is a $C^2$ function of the endpoints, and these of $(u,L)$ near the plunge, the relation $\varpi(y\tau,L)=y$ gives $L=y\lambda(\tau,y)$ with $\lambda=(1-\alpha\tau)/\beta+O(y)$ of class $C^1$, for $0\le\tau\le\tau_1(y)=1/\alpha+O(y)$. Hence
+\[
+\mathsf K(y)=\int_0^{\tau_1(y)}\tau^{p-1}\,\frac{8\,\varphi(y\tau)\,T\,(1+y)}{\partial_L\varpi}\,\mathsf J_{u,L}\mathsf J_{u,L}^*\,d\tau .
+\]
+Put $\tau=\tau_1(y)v$ with $0<v<1$. Then $\tau^{p-1}d\tau$ becomes $\tau_1(y)^pv^{p-1}dv$ on a fixed interval, which is integrable since $p>0$. At fixed $v$ the turning points move by $O(\abs{y-y'})$ when $y$ changes. Lemma~\ref{lem:sines} gives the modulus of $\mathsf J_{u,L}$, the trace norm of $\xi\xi^*-\eta\eta^*$ is at most $(\norm\xi+\norm\eta)\norm{\xi-\eta}$, and the other factors are $C^1$. At $y=0$ the integral is $\int_0^{1/\alpha}\tau^{p-1}d\tau$ times the value of the remaining factors, which is \eqref{eq:K0}. For small $b_0$ all orbits with $\varpi<b_0$ are near the plunge and have been included. The rest of the term $j=1$ comes from orbits with $\varpi\ge b_0$, so for complex $\zeta$ with $\abs{\zeta-1}<\min(1,b_0/2)$ its denominator is at least $b_0/2$ in absolute value. In the terms $j\ge2$ it is $j^2-\zeta Q^2$, with $\abs{j^2-\zeta Q^2}\ge j^2-\abs\zeta>j^2-2\ge\frac12j^2$. The trace norm of these terms is at most $C\sum_jj^{-2}\iint c^{p-1}a^{-1/2}da\,db<\infty$. They are analytic near $\zeta=1$.
+\end{proof}
+
+Let $e=e(k)$ be the positive unit eigenvector of $M$ for the eigenvalue $\mu$, and let $G_e$ be the same field as a function of the physical radius. Define
+\begin{gather}
+c=\av{e,\mathsf K(0)e}=\frac{8T_0\,\varphi(0)}{p\,\alpha^p\beta}\Bigl(\int G_e\,\sigma_1\,dr\Bigr)^2>0 ,\label{eq:cdef}\\
+d=\av{e,M'(1)e}\quad(p>1),\qquad M'(1)=\int_0^{b_0}y^{p-2}\mathsf K(y)\,dy+\mathsf N'(1).\label{eq:ddef}
+\end{gather}
+The integral over the cutoff plunge in \eqref{eq:cdef} is positive as both factors are. A star marks values at $k_*$.
+
+\subsection{Proof of Theorem~\ref{thm:B}}
+\emph{Below the edge.} By Lemma~\ref{lem:M} the count is that of the eigenvalues of $M$ above $1$. At $k_*$ all levels except $\mu$ are below $1$, so near $k_*$ there is one mode if $\mu>1$, that is $k<k_*$, and none otherwise. The gap $\delta$ of this mode tends to $0$ as $k\uparrow k_*$: for a fixed $\eta\in(0,1)$ the strict increase in Lemma~\ref{lem:M} gives $\norm{M(1-\eta)}<1$ at $k_*$, hence also near $k_*$ by continuity, and so $\delta<\eta$ there. By \eqref{eq:decomp},
+\begin{equation}\label{eq:loss}
+M(1)-M(1-\delta)=\delta\int_0^{b_0}\frac{y^{p-1}\mathsf K(y)}{y+\delta}\,dy+\delta\,\mathsf N'(1)+O(\delta^2).
+\end{equation}
+For $p<1$ substitute $y=\delta v$ and use $\int_0^\infty v^{p-1}(1+v)^{-1}dv=\pi/\sin\pi p$: the right side is $\delta^p(\pi/\sin\pi p)\mathsf K(0)+o(\delta^p)$. For $p=1$ it is $\delta\log(1/\delta)\mathsf K(0)+O(\delta)$. For $p>1$ it is $\delta M'(1)+o(\delta)$ by dominated convergence. At the eigenvalue $1-\delta$ the largest eigenvalue of $M(1-\delta)$ is $1$. The largest eigenvalue is simple and isolated, so $\mu-1$ equals the form of \eqref{eq:loss} on $e$ up to the square of its norm. Now $\mu-1\sim-\mu'(k_*)(k_*-k)$, $c\to c_*$ and, for $p>1$, $d\to d_*$, which proves \eqref{eq:threelaws}.
+
+\emph{At the edge.} Suppose $\A f=\Sigma f$, $f\ne0$. The free operator has no eigenvalue at $\Sigma$, since only one orbit has the period $T_0$. So $g=\Co f\ne0$. For $\zeta<1$, $M(\zeta)g=\Co(H_0-\zeta\Sigma)^{-1}(H_0-\Sigma)f\to\Co f$, so $Mg=g$. Moreover $\norm{(H_0-\zeta\Sigma)^{-1}\Co^*g}\le\norm f$. The square of the left side is $\av{g,M'(\zeta)g}/\Sigma$, where the prime is the derivative in $\zeta$, and it tends to
+\begin{equation}\label{eq:edge-int}
+\frac1\Sigma\Bigl(\int_0^{b_0}y^{p-2}\av{g,\mathsf K(y)g}dy+\av{g,\mathsf N'(1)g}\Bigr).
+\end{equation}
+If $\mu<1$ there is no such $g$. At $k_*$, $g$ is a multiple of $e$, for which $\av{e,\mathsf K(0)e}=c>0$. The integral is infinite if $p\le1$, and then $\Sigma$ is not an eigenvalue. If $p>1$ it is finite and $(H_0-\Sigma)^{-1}\Co^*e$ is an eigenfunction. It is unique up to a factor.
+
+\emph{Above the edge.} The density $y^p\mathsf K(y)$, extended by zero to $y<0$, is H\"older continuous. So $M(1+\xi+i0)=:M^+(1+\xi)$ exists in norm for small $\xi\geq0$, is continuous, equals $M(1)$ at $\xi=0$, and
+\begin{equation}
+\im M^+(1+\xi)=\pi\xi^p\,\mathsf K(\xi).
+\end{equation}
+For $0<\xi<\eps$, if $M^+(1+\xi)v=v$ with $\norm v=1$, then $\av{v,\mathsf K(\xi)v}=0$. But for small $\xi$ and $k$ near $k_*$ all levels except $\mu$ are away from $1$, so $v$ is within $o(1)$ of a multiple of $e$, and $\av{v,\mathsf K(\xi)v}=c+o(1)>0$. Hence $I-M^+(1+\xi)$ is invertible for $0<\xi<\eps$, with $\eps$ independent of $k$. The resolvent identity
+\begin{equation}\label{eq:resid}
+\Co(\A-\zeta\Sigma)^{-1}\Co^*=(I-M(\zeta))^{-1}-I
+\end{equation}
+shows that the left side has boundary values that are locally bounded on the open interval $1<\zeta<1+\eps$. At $k_*$ they are unbounded near its left end. So the spectral measures of vectors in the range of $\Co^*$ are absolutely continuous on $(\Sigma,(1+\eps)\Sigma)$. The same is true on the closed reducing subspace they generate. Its complement is contained in the kernel of $\Co$, reduces $H_0$ as well, and $\A=H_0$ there. The spectrum of $H_0$ in this interval is absolutely continuous, because the gradient of $\varpi$ does not vanish near the plunge.\qed
+
+\subsection{The logarithmic law for King's models}
+For King's law $p=1$ and $\varphi(0)=1$. By Proposition~\ref{prop:gapcount} the hypotheses of Theorem~\ref{thm:B} hold at $k_*$. This proves Theorem~\ref{thm:A}(c), with
+\begin{equation}\label{eq:C0}
+C_0=-\frac{\mu'(k_*)\,\alpha_*\beta_*}{8T_0}\Bigl(\int G_{e_*}\,\sigma_1\,dr\Bigr)^{-2},
+\end{equation}
+all quantities being taken at $k_*$ and the integral over the cutoff plunge.
+
+\section{No eigenvalues in the continuum}\label{sec:exclusion}
+In this section the models are King's and $\krangemain$.
+
+\subsection{A necessary condition}
+\begin{lemma}\label{lem:necessary}
+Let $\lambda=x^2\Sigma$ with $x\ge1$ be an eigenvalue of $\A$. Then there is a unit vector $g\in L^2(\nu)$ such that
+\begin{equation}\label{eq:necessary}
+1\le\sum_{j\ge1}\ \iint_{xQ<j}\Wt\,\frac{\abs{\av{g,\sigma_j}}^2}{j^2-x^2Q^2}\,da\,db ,
+\end{equation}
+and $\av{g,\sigma_j}=0$ on every orbit with $xQ=j$ which is in the interior of the triangle, or a limit of such orbits, or, if $x=j$, the cutoff plunge.
+\end{lemma}
+\begin{proof}
+Let $\A f=\lambda f$, $f\neq0$. The free operator has no eigenvalues, since $Q_b>0$ makes each set $\{Q=\text{const}\}$ a null set. So $\Co f\ne0$; normalise its image $g$ in $L^2(\nu)$. In the sine representation of $(H_0-\lambda)f=\Co^*\Co f$ each coefficient of $f$ is the coefficient of $\Co^*\Co f$ divided by the free eigenvalue minus $\lambda$. Pairing with $f$ gives
+\[1=\sum_j\iint\Wt\,\frac{\abs{\av{g,\sigma_j}}^2}{j^2-x^2Q^2}\,da\,db .\]
+The sum converges absolutely, by the Cauchy--Schwarz inequality for $f$ and $\Co^*\Co f$. Dropping the negative terms gives \eqref{eq:necessary}. As $f$ is square integrable, $\iint\Wt\abs{\av{g,\sigma_j}}^2(j^2-x^2Q^2)^{-2}da\,db<\infty$. The pairing is continuous in $(a,b)$ off the diagonal by Lemma~\ref{lem:sines}, and at points of the diagonal with $a=b>0$ it tends to zero, as the support of $\sigma_j$ shrinks. Also $Q_b>0$. If it were nonzero at an interior orbit with $xQ=j$, the integral would diverge. The statement for limits follows by continuity. The centre $a=b=0$ is not such a limit, since $Q$ has its strict minimum there, and nothing is claimed about it. At the cutoff plunge with $x=j$ the denominator is at most $C(a+c)^2$ in the two independent coordinates $a,c\ge0$ and $\Wt$ is bounded below, so the integral would again diverge.
+\end{proof}
+
+This is the adaptation to King's models of Flanagan's Criterion~B \cite{Flanagan2026}, stated there for the polytrope of exponent $3/2$. The zero pairing at the cutoff plunge for integer $x$ uses that King's weight does not vanish there. The lemma is used as follows. Let $\mathcal Z_x$ be the closed space of all $g\in L^2(\nu)$ with the zero pairings of the lemma. For $g\in\mathcal Z_x$, any resonant orbit with vector $\sigma_j^*$ and any real number $m$, both depending on the orbit $(a,b)$,
+\begin{equation}\label{eq:subtract}
+\av{g,\sigma_j}=\av{g,\sigma_j-m\,\sigma_j^*} .
+\end{equation}
+This is an identity for the whole field $g$, not for a part of it. After it has been inserted in \eqref{eq:necessary}, the right side is a new positive form, which may be bounded on all of $L^2(\nu)$. We show that with suitable choices this bound is less than $1$. Projections of $g$ on parts of the radial range, and changes of the measure, are made only after the subtraction, because the parts of $g$ need not have zero pairings.
+
+Put $y=j/x$, so that the denominator is $j^2(1-Q^2/y^2)$. Use $s=\sqrt{2a}\in[0,1]$ in place of $a$, so $da\,db=s\,ds\,db$. Let $Q_t(s)=Q(a,1-a)$ be the period of the cutoff orbit. It decreases from $1$, by \eqref{eq:C1} below. For fixed $s$, $Q$ increases with $b$ up to $Q_t(s)$. Only orbits with $Q(a,b)<y$ contribute to \eqref{eq:necessary}. If $y\le Q_t(s)$, such an orbit has exactly one resonant partner with the same $s$, and the partner has a larger $b$: we say the orbit is \emph{matched}. If $y>Q_t(s)$ it \emph{misses}. For a missed orbit with $Q_t(1)\le y\le1$ one can still subtract the vector of the cutoff orbit at $s_0$, where $Q_t(s_0)=y$. If $0<s_0<1$ this orbit is a limit of resonant orbits in the interior, reached from smaller $s$. If $y=1$ it is the cutoff plunge, whose zero pairing Lemma~\ref{lem:necessary} proves separately. If $s_0=1$ its vector is zero. If $y>1$ there is no resonant orbit, and nothing is subtracted.
+
+\subsection{Matched orbits}
+The next lemma follows Flanagan's lemma ``Moving the outer radius'' \cite{FlanaganRadial}: the inner turning point is kept, the phases are ordered, and the small denominator cancels. We give a proof in the present variables.
+
+\begin{lemma}\label{lem:phase}
+At fixed $a$ and fixed $t$, the angle $\theta$ decreases as $b$ increases. For $s>0$ let
+\begin{equation}\label{eq:Aab}
+A(a,b)=\frac{\pi}{\Pb Q}\Bigl\langle K\,s\Bigl(\frac1{R(t)}-\frac1{R(b)}\Bigr)\Bigl(\frac1Q+\frac{F_b\,P[a,t]}{2SF_t(b-t)\,Q_b}\Bigr)\Bigr\rangle ,\qquad
+\Ab(a,b)=\sup_{b\le b'\le1-a}A(a,b').
+\end{equation}
+If $Q(a,b)<y=Q(a,b_*)$ then
+\begin{equation}\label{eq:matched}
+\frac{s\,\Wt\,\norm{\sigma_j(a,b)-\sigma_j(a,b_*)}^2}{1-Q^2/y^2}\le1.46\,j\,\Wt\,\Ab\,\frac{y}{1+Q/y} .
+\end{equation}
+\end{lemma}
+\begin{proof}
+The time spent in $dt$ is proportional to $P'(t)\,dt$ divided by the square root of the height above the chord. When $b$ moves, the chord turns about its inner end, and by \eqref{eq:chord} its slope has the derivative $-4HF_b/S$. So the logarithmic derivative in $b$ of the time element is
+\[-\frac{F_b\,P[a,t]}{2SF_t(b-t)}<0 .\]
+As $\theta$ is $\pi$ times the time to $t$ divided by the time to $b$, and the latter is proportional to $Q$,
+\begin{equation}\label{eq:phase}
+-\theta_b(t)=\theta(t)\frac{Q_b}Q+\int_a^t\frac{F_bP[a,v]}{2SF_v(b-v)}\,d\theta(v)\ge0 .
+\end{equation}
+There is no jump at the moving end, and the singularity there is integrable in $b$. Integrating \eqref{eq:phase} against $d\nu$ and exchanging the order of integration gives $s\int(-\theta_b)\,d\nu=Q_bA(a,b)$. For real $v,w$ one has $\abs{\sin v-\sin w}^2\le1.46\abs{v-w}$. To see this put $\vartheta=\abs{v-w}$. The left side is at most $2(1-\cos\vartheta)$ and at most $4$. For $0<\vartheta\le\frac{11}4$ the alternating series of the cosine gives
+\[
+\frac{2(1-\cos\vartheta)}{\vartheta}\le p(\vartheta)=\vartheta-\frac{\vartheta^3}{12}+\frac{\vartheta^5}{360}-\frac{\vartheta^7}{20160}+\frac{\vartheta^9}{1814400} .
+\]
+Here $p''(\vartheta)/\vartheta\le-\frac12+\vartheta^2/18+\vartheta^6/25200<0$, so $p$ lies below its tangent at $\vartheta=\frac73$. This tangent has negative slope and the value $1851737293/1275458400<1.452$ at $\vartheta=0$. For $\vartheta>\frac{11}4$ use $4/\vartheta<\frac{16}{11}<1.46$. Hence
+\[s\norm{\sigma_j(a,b)-\sigma_j(a,b_*)}^2\le1.46\,j\int_b^{b_*}Q_{b'}A(a,b')\,db'\le1.46\,j\,\Ab\,(y-Q).\]
+Divide by $1-Q^2/y^2=(y-Q)(y+Q)/y^2$.
+\end{proof}
+
+The factor $y-Q$ has cancelled. A bound on the square of a derivative of $\sigma_j$ would not achieve this, as $\theta_b$ is not square integrable at the outer end.
+
+\subsection{Orbits that miss}
+For a polytrope of exponent $\mathsf k>1$ the weight vanishes at the cutoff like $u^{\mathsf k-1}$, and this makes the contribution of the missed lines integrable \cite{FlanaganRadial}. For King's law the weight is positive at the cutoff and that estimate diverges. We use the shape of the period along the cutoff orbits instead.
+
+Suppose that for some $C_1>0$
+\begin{equation}\label{eq:C1}
+-\frac{d}{da}Q(a,1-a)\ge C_1(1-2a)\qquad(0\le a\le\tfrac12).
+\end{equation}
+On cutoff orbits $c=0$ and $Q=\av{P'(\frac12+(\frac12-a)\cos\eta)}/\Pb$. If $P''(\frac12+v)-P''(\frac12-v)\ge2c_1v$ for $0\le v\le\frac12$, then pairing $\eta$ with $\pi-\eta$ gives \eqref{eq:C1} with $C_1=c_1/(4\Pb)$. The computation proves such a bound with an explicit constant, for $\krange$ and in (N8). For $\krange$ the existence of some $C_1>0$ follows already from Lemma~\ref{lem:period}: on cutoff orbits $\mathsf p=\sqrt{2H}(1-2a)$, and $\mathsf p^{-1}\partial_{\mathsf p}T$ is positive and continuous up to $\mathsf p=0$, where $Z'''(0)>0$.
+
+If $y\ge Q_t(1)$ let $s_0$ be the solution of $Q_t(s_0)=y$ when $y\le1$, and put $s_0=0$ when $y>1$. For $s>s_0$ and $a_0=s_0^2/2$,
+\begin{equation}\label{eq:quad}
+y-Q_t(s)\ge C_1(a-a_0)(1-a-a_0)\ge\tfrac14C_1(s-s_0)^2 .
+\end{equation}
+The second inequality is $(s+s_0)(2-s^2-s_0^2)\ge s-s_0$. The difference of the two sides is concave in $s_0$ and nonnegative at $s_0=0$ and $s_0=s$.
+
+Consider a cell of width $\varDelta_s$ in $s$ and $\varDelta_v$ in $v=(b-a)/(1-2a)$. On it let $y^2/(y+Q)\le B_1$, $0<q_1\le Q_b$ and $1-2a\le L_1$; let $\int Q_bdv\ge r_1$ from the right end of the cell to $v=1$, and let $y-Q_t\ge G_1\geq0$ on its missed part $s>s_0$. Then the integral of $(1-Q^2/y^2)^{-1}$ in $ds\,db$ over the missed part, divided by $\varDelta_s$, is at most
+\begin{equation}\label{eq:miss1}
+\frac{B_1}{q_1}\log\Bigl(1+\frac{L_1\varDelta_vq_1}{G_1+r_1L_1}\Bigr) .
+\end{equation}
+If this is infinite, \eqref{eq:quad} gives instead
+\begin{equation}\label{eq:miss2}
+\frac{B_1}{q_1}\Bigl[2+\log\Bigl(1+\frac{4L_1\varDelta_vq_1}{C_1\varDelta_s^2}\Bigr)\Bigr],
+\end{equation}
+for the following reason. In the first bound $L/(G_1+r_1L)$ does not decrease with $L$, so $1-2a$ may be replaced by $L_1$. In the second, the integral in $b$ is at most $\frac{B_1}{q_1}\log(1+4L_1\varDelta_vq_1/(C_1(s-s_0)^2))$, which decreases as the distance $s-s_0$ grows. The missed part is an interval of length at most $\varDelta_s$, possibly far from $s_0$. Moving it until it begins at distance $0$ and extending it to length $\varDelta_s$ can only increase the integral. With $v=(s-s_0)/\varDelta_s$ it remains to use $\log(1+X/v^2)\le\log(1+X)-2\log v$ for $0<v\le1$. So the contribution of these orbits, whose weight for King's law does not vanish at the cutoff, is finite up to the resonance.
+
+\subsection{High frequencies}\label{ssec:high}
+Let $x\ge X$, $\mathsf z=xQ$, $j=\lfloor\mathsf z\rfloor+1$ and $\mathsf V=s(1/R(a)-1/R(b))$, so that $s\norm{\sigma_i}^2\le\mathsf V$ for all $i$. The indices above $j$ are at least $\mathsf z+1$. They contribute at most
+\begin{equation}\label{eq:high1}
+\iint\Wt\,\mathsf V\Bigl(\frac1{1+2\mathsf z}+\frac{\log(1+2\mathsf z)}{2\mathsf z}\Bigr)ds\,db ,
+\end{equation}
+since $\sum_{i>j}(i^2-\mathsf z^2)^{-1}$ is at most its first possible term plus an integral. If the index $j$ is matched, \eqref{eq:matched} divided by $j^2$, and $j\le\mathsf z+1$, bound its contribution by
+\begin{equation}\label{eq:high2}
+\iint\frac{1.46\,\Wt\Ab}{x}\,\frac{1+\mathsf z}{1+2\mathsf z}\,ds\,db .
+\end{equation}
+Now let the index $j$ miss. Then $j=\lceil xQ_t(s)\rceil$ except on a null set, and $y-Q\le1/x$. Let $m_1$ be an upper bound for $\Wt\mathsf V/(Q_b(Q+Q_t))$ where $Q_t-Q\le1/X$. Using $Q$ as variable in place of $b$, the integral in $b$ is at most $(m_1/x^2)\log^+\bigl(1/(x(y-Q_t(s)))\bigr)$. There are at most $x+1$ intervals of $s$ on which $j$ is constant. By \eqref{eq:quad} the integral over one of length $l$ is at most $(m_1/x^2)\int_0^l2\log^+(D_x/v)\,dv$ with $D_x=2/\sqrt{C_1x}$. This is increasing and concave in $l$. By Jensen's inequality all missed orbits together contribute at most
+\begin{equation}\label{eq:high3}
+\frac{2m_1}{x^2}\bigl(1+\log^+((x+1)D_x)\bigr) .
+\end{equation}
+The three bounds decrease as $x$ increases. It is enough to evaluate them at $x=X$.
+
+\subsection{A finite test}\label{ssec:finite}
+For $1\le x\le X$ keep the harmonics $j\le J$ with $J+1>x$. The remaining ones contribute at most
+\begin{equation}\label{eq:rest}
+\frac{\norm{\Co\Co^*}}{\Sigma((J+1)^2-x^2)}=\frac{\Pb^2}{32H\,((J+1)^2-x^2)},
+\end{equation}
+by $\Co\Co^*=4\pi\rho\le4\pi\rho(0)=k/\ell^2$ and \eqref{eq:Q}. The triangle is cut into cells and the frequency into intervals. On each cell one uses \eqref{eq:matched}, or \eqref{eq:miss1}--\eqref{eq:miss2} with $\norm{\sigma_j}^2$, or a bound on the vectors $\sigma_j-m\sigma_j^*$ themselves. A cell that may contain both matched and missed orbits is treated in one of two ways. If $Q<y$ on the whole cell with a margin, the direct bound of $(1-Q^2/y^2)^{-1}$ covers all its orbits. If not, the matched part is charged by \eqref{eq:matched} and the missed part, separately, by \eqref{eq:miss1} or \eqref{eq:miss2}.
+
+It remains to bound the norm of a form $\sum_n w_n\abs{\av{g,v_n}}^2$, $w_n\ge0$, where the $v_n$ are real vectors, known up to errors. All vectors $\sigma_j$, all multipliers $m$ and all approximations $v_i$ below are real, and so it is enough to test real $g$. Let the radial range be cut into an inner interval and into blocks of many fine intervals. Let $\pi_i$ be the projection on the normalised constant function in block $i$. For each vector $v$ let its coefficient in block $i$ be within $e_i$ of $v_i$, let the rest of $v$ in this block have norm at most $r_i$, and let its part in the inner interval have norm at most $r_0$. Take two symmetric matrices with nonnegative entries and a number which are \emph{at least}, entry by entry, the three expressions
+\begin{equation}\label{eq:blocks}
+\Bigl|\sum wv_iv_{i'}\Bigr|+\sum w(\abs{v_i}e_{i'}+e_i\abs{v_{i'}}+e_ie_{i'}),\qquad\sum wr_ir_{i'},\qquad\sum wr_0^2 ,
+\end{equation}
+the sums being over all cells. The absolute value in the first expression stands outside the signed sum. \emph{Then the norm of the form is at most the sum of the norms $\mathsf b_1,\mathsf b_2$ of the two matrices and of the number $\mathsf b_3$.} To see this put $\mathsf Tg=(\sqrt{w_n}\av{g,v_n})_n$, so that the form is $\norm{\mathsf Tg}^2$. Write a unit vector as $g=g_1+g_2+g_3$, where $g_1=\sum_i\pi_ig$ is constant on blocks, $g_2$ is orthogonal to the constants in each block, and $g_3$ lives on the inner interval. The three parts are orthogonal. The exact coefficient of $v$ in block $i$ is $v_i+\epsilon_i$ with $\abs{\epsilon_i}\le e_i$. So the entries of the Gram matrix that gives $\norm{\mathsf Tg_1}^2$ are at most the first expression in absolute value, and $\norm{\mathsf Tg_1}^2\le\mathsf b_1\norm{g_1}^2$. By the Cauchy--Schwarz inequality in each block, $\norm{\mathsf Tg_2}^2\le\sum w(\sum_ir_i\norm{\pi_i'g_2})^2\le\mathsf b_2\norm{g_2}^2$, where $\pi_i'$ is the restriction to block $i$. Likewise $\norm{\mathsf Tg_3}^2\le\mathsf b_3\norm{g_3}^2$. Hence
+\[\norm{\mathsf Tg}\le\sum_{i=1}^3\sqrt{\mathsf b_i}\,\norm{g_i}\le(\mathsf b_1+\mathsf b_2+\mathsf b_3)^{1/2} .\]
+The same proof applies when the sums are integrals over cells of orbits. The norm of a symmetric matrix with nonnegative entries $t_{ii'}$ is at most $\max_i\sum_{i'}t_{ii'}u_{i'}/u_i$ for any positive vector $u$. Two enlargements are used, both after the subtraction \eqref{eq:subtract}. Replacing a weight by a larger one only increases the form. Replacing $\nu$ by a larger measure $\nu'$ with prescribed masses on the fine intervals also only increases the norm: the field $g\,d\nu/d\nu'$ has norm at most $\norm g$ in $L^2(\nu')$ and the same pairings.
+
+\begin{proposition}\label{prop:exclusion}
+For $\krangemain$ the operator $\A$ has no eigenvalue in $[\Sigma,\infty)$. More precisely, no unit vector $g$ satisfies both \eqref{eq:necessary} and $\av{g,\sigma_j}=0$ on the resonant orbits listed in Lemma~\textup{\ref{lem:necessary}}, for any $x\ge1$.
+\end{proposition}
+\begin{proof}
+Such a $g$ lies in $\mathcal Z_x$, and by (N5) and (N8) the right side of \eqref{eq:necessary} would be less than $1$. The estimates cover all $x\ge1$, including the integers.
+\end{proof}
+
+\begin{remark}
+The zero pairings alone do not force $g=0$. If $x$ is not an integer, all resonant orbits stay inside a smaller ball, and any field supported outside it has zero pairings. The inequality \eqref{eq:necessary} is needed as well.
+\end{remark}
+
+\section{All solutions}\label{sec:ac}
+\subsection{Absolute continuity}
+\begin{proposition}\label{prop:ac}
+For King's models with $\krangemain$ the spectrum of $\A$ is absolutely continuous on the orthogonal complement of the eigenfunction in the gap, if there is one, and on the whole space otherwise.
+\end{proposition}
+\begin{proof}
+We follow the route of Flanagan's draft for the polytrope of exponent $3/2$ \cite{FlanaganPointwise}: integration over frequency levels at a fixed inner turning point, trace-class densities that vanish at the ends of the bands, boundary values, and the argument from the imaginary part. Fix $j$ and take $q=Q$ as a coordinate in place of $b$. The contribution of the $j$th harmonic to $M(\zeta)$ is $\int\mathsf U_j(q)(j^2-\zeta q^2)^{-1}dq$, where $\mathsf U_j(q)$ is the integral over $a$ of $(\Wt/Q_b)\,\sigma_j\sigma_j^*$. The weight is $b-a$ times a Lipschitz function of $(a,b)$. At fixed $q$, $a$ runs from $0$ to the point where the level curve of $Q$ meets the circular or the cutoff orbits. This point is a Lipschitz function of $q$ in the first case and H\"older continuous of order $\frac12$ in the second, by \eqref{eq:quad}. By Lemma~\ref{lem:sines}, $\mathsf U_j$ is H\"older continuous of order $\frac14$ in trace norm on the closed range of $Q$, and it vanishes at both ends, where the interval of $a$ collapses. So the boundary values $M^+(\zeta)$, $\zeta>1$, exist in norm for each harmonic and are continuous for $\zeta\neq j^2$; for bounded $\zeta$ the sum of the high harmonics is analytic and converges in norm as in \eqref{eq:rest}. They are compact.
+
+Let $\zeta=x^2>1$ with $x$ not an integer, and suppose $M^+(\zeta)v=v$, $\norm v=1$. The imaginary part of $\av{v,M^+(\zeta)v}$ is a sum of nonnegative terms, one for each harmonic with a resonant orbit, and it vanishes. Hence $\av{v,\sigma_j}=0$ almost everywhere on the curve $xQ=j$. By continuity it vanishes at the orbits of this curve in the interior of the triangle and at their limits, as listed in Lemma~\ref{lem:necessary}. If $j/x$ is the least value of $Q$, the curve is the single orbit $a=b=0$; then $\mathsf U_j$ vanishes at the resonance, and no condition arises or is needed. The function $\av{v,\mathsf U_j(q)v}$ vanishes at the resonance and is H\"older continuous, so the integral that defines the real part converges absolutely. Therefore $1=\av{v,M^+(\zeta)v}$ is the sum of the signed integrals in the proof of Lemma~\ref{lem:necessary}, and dropping the negative terms gives \eqref{eq:necessary} for $v$. This contradicts Proposition~\ref{prop:exclusion}. So $I-M^+(\zeta)$ is invertible, by compactness, and its inverse is locally bounded on each open interval between consecutive points $j^2$. By \eqref{eq:resid} and the argument at the end of the proof of Theorem~\ref{thm:B}, the spectrum of $\A$ in $(\Sigma,\infty)$ outside the points $j^2\Sigma$ is absolutely continuous; the free spectrum is absolutely continuous since $Q_b>0$. The countable set of points $j^2\Sigma$ carries no continuous singular measure, and by Proposition~\ref{prop:exclusion} it contains no eigenvalue. Below $\Sigma$ the spectrum is discrete and is described by Proposition~\ref{prop:gapcount}.
+\end{proof}
+
+The essential spectrum of $\A$ is that of $H_0$, by compactness of $M(\zeta)$ for $\zeta<0$; compare \cite[Theorem~5.9]{HRS2022}. It is the closure of the union of the ranges of $j^2/Q^2$, $j\ge1$, in units of $\Sigma$, where now $Q=T/T_0$ with the largest period $T_0$ of the model, whichever orbit has it. Let $Q_{\min}$ be the least value of $Q$. By Lemma~\ref{lem:period} it belongs to the centre $a=b=0$, at every depth.
+
+\begin{lemma}\label{lem:bands}
+For King's models at every depth $k>0$ one has $Q_{\min}^2<0.218$. So the intervals $[j^2,j^2/Q_{\min}^2]$, $j\ge1$, cover $[1,\infty)$, and the essential spectrum of $\A$ is $[\Sigma,\infty)$, without a further gap.
+\end{lemma}
+\begin{proof}
+Let $R_1=\sqrt{z_1}$, $U(t)=Y(R_1^2t^2)$ and $m(t)=\int_0^ts^2\mathsf f(U(s))\,ds$ for $0\le t\le1$. Poisson's equation gives $U'(t)=-R_1^2m(t)/t^2$, so
+\[U(t)=R_1^2\int_t^1\frac{m(s)}{s^2}\,ds,\qquad U(0)=1 .\]
+As $Y_z=-\mathsf A/2$ increases, $Y$ is convex in $z$, and as $Y(z_1)=0$ the quotient $U(t)/(1-t^2)$ does not increase. Since $\mathsf f(U)=U^2\cdot U^{1/2}B(kU)/B(k)$, the quotient of $\mathsf f(U(t))$ and $\mathsf f_0(t)=(1-t^2)^2$ does not increase either. Let $m_0(t)=\int_0^ts^2\mathsf f_0ds$. Then $m/m_0$ is a mean of that quotient over $[0,t]$ and does not increase. Now $U(t)$ is $\int_t^1ms^{-2}ds$ divided by its value at $t=0$. Comparing with the same expression for $m_0$,
+\[U(t)\le\mathsf W(t)=\frac{\int_t^1m_0s^{-2}ds}{\int_0^1m_0s^{-2}ds}=\frac{19-35t^2+21t^4-5t^6}{19} .\]
+As $\mathsf f(U)\le U^{5/2}$ and $\mathsf W^{5/2}\le\frac12(\mathsf W^2+\mathsf W^3)$,
+\[m(1)\le\frac12\int_0^1t^2(\mathsf W^2+\mathsf W^3)\,dt=\frac{109798144}{3024098805}<0.03631 .\]
+Also $U(t)\le R_1^2m(1)(1-t)/t$. The integral in \eqref{eq:T} for the cutoff plunge is therefore
+\[\int_0^{z_1}\frac{dz}{\sqrt{zY}}=2R_1\int_0^1\frac{dt}{\sqrt{U(t)}}\ge\frac2{\sqrt{m(1)}}\int_0^1\sqrt{\frac t{1-t}}\,dt=\frac\pi{\sqrt{m(1)}} .\]
+At the centre it is $\pi\sqrt6$, by \eqref{eq:Tdd}, as $-h''(0)=q(0)=\frac13$. The largest period is at least that of the cutoff plunge. So $Q_{\min}^2\le6m(1)<0.218$. This is less than $\frac14\le j^2/(j+1)^2$, so consecutive intervals overlap.
+\end{proof}
+
+With Propositions~\ref{prop:gapcount}, \ref{prop:exclusion} and \ref{prop:ac} this proves Theorem~\ref{thm:A}(a).
+
+\subsection{Which disturbances ring}\label{sec:data}
+We solve \eqref{eq:first}. By Lemma~\ref{lem:form} the operators
+\[\mathsf J_{\A}=D\A^{-1/2},\qquad\mathsf Q=\mathsf J_{\A}^*-\A^{-1/2}\Co^*\Sm\]
+are bounded. From $\Sm D=\Co$ and $D^*D-\Co^*\Co=\A$ one obtains $\mathsf Q\mathsf J_{\A}=I$. So $(o,e)\mapsto(o,\mathsf Qe,\,e-\mathsf J_{\A}\mathsf Qe)$ is a boundedly invertible map onto the pairs of odd functions together with the kernel of $\mathsf Q$. For initial data $(o_0,e_0)$ put
+\[v_0=\mathsf Qe_0,\qquad e_{\rm stat}=e_0-\mathsf J_{\A}v_0 .\]
+Then $v=\mathsf Qe$ satisfies
+\begin{equation}\label{eq:rotation}
+\dot o=\sqrt{\A}\,v,\qquad\dot v=-\sqrt{\A}\,o,\qquad e=e_{\rm stat}+\mathsf J_{\A}v ,
+\end{equation}
+first for data in the domain of $\T$, then for all data by continuity. For general data \eqref{eq:first} is meant in this mild sense. The function $e_{\rm stat}$ lies in the kernel of $\mathsf Q$, and every $e$ in this kernel is a stationary solution. To see this pair $\mathsf Qe=0$ with $\A^{1/2}h$ for $h$ in the domain of $D$, which is the form domain of $\A$. The result is $\av{e,Dh}=\av{\Co^*\Sm e,h}$. So $e$ is in the domain of $D^*$ and $D^*e=\Co^*\Sm e$.
+
+Let $k<k_*$, let $f_1$ be the real unit eigenfunction of $\A$ and $\omega_1^2$ its eigenvalue. For real data the corresponding part of the potential derivative is
+\begin{equation}\label{eq:ring}
+\frac{\Co f_1}{\omega_1}\Bigl(\av{v_0,f_1}\cos\omega_1t-\av{o_0,f_1}\sin\omega_1t\Bigr),
+\end{equation}
+since $\Sm\mathsf J_{\A}=\Co\A^{-1/2}$. As $\Co f_1\neq0$, the disturbance contains an undamped oscillation exactly when one of the two coefficients is nonzero. Remove these components of $o$ and $v$. By \eqref{eq:rotation}, the spectral theorem, Proposition~\ref{prop:ac} and the Riemann--Lebesgue lemma, what remains of $o$ and $v$ tends weakly to zero as $\abs t\to\infty$, and so does $\mathsf J_{\A}v$. The map $\Sm$ is compact, so the force tends to zero strongly. The density of the remainder is its integral over $v$. This integral is bounded as a map to $L^2(\R^3)$ by the Cauchy--Schwarz inequality, so the density tends to zero weakly. This proves Theorem~\ref{thm:A}(b), and with it Theorem~\ref{thm:A}.\qed
+
+\section{Deeper models and the shallow limit}\label{sec:deep}
+\begin{proposition}\label{prop:deep}
+For King's models with $\kmax\le k\le\kdeep$ the cutoff plunge is the unique slowest orbit, and $\A$ has no eigenvalue in $(0,\Sigma]$.
+\end{proposition}
+\begin{proof}
+The first claim is \eqref{eq:direct}. By (N7) no eigenvalue of $M$ is as large as $1$, so by Lemma~\ref{lem:M} there is no eigenvalue of $\A$ in $(0,\Sigma)$. If $\Sigma$ were one, the paragraph ``At the edge'' in the proof of Theorem~\ref{thm:B} would give a field $g\ne0$ with $Mg=g$. That paragraph uses only that a single orbit has the period $T_0$ and that $M(\zeta)\to M$ as $\zeta\uparrow1$. This contradicts $\norm M<1$.
+\end{proof}
+
+The proposition says nothing about $(\Sigma,\infty)$. For $\kmain<k\le\kdeep$ eigenvalues embedded there are not excluded, because the right side of \eqref{eq:necessary} has not been bounded at these depths. So decay, which Straub's simulations show for $5/2\le k\le4$, is proved here only for $k_*\le k\le\kmain$.
+
+For $k>\kmain$ the proof does not use that the period decreases with the angular momentum. The bound \eqref{eq:direct} is verified directly on all orbits. This is necessary, since at $k=5265/1024\approx5.14$ the period at fixed energy increases with $L$ in one place and decreases in another (Section~\ref{ssec:second}).
+
+\begin{remark}[larger depths]\label{rem:beyond}
+By (N9) the cutoff plunge is not the slowest orbit at $k=7.25$, $7.3125$, $7.5$, $8$ and $9$: an orbit at the energy cutoff with $L>0$ is slower. Our arguments start from the cutoff plunge as the slowest orbit and do not extend to these depths. There $\Sigma$ has to be defined by the true maximum of the period.
+
+This differs from a numerical observation of Straub \cite[Observation~8.2.6]{StraubThesis}. From more than $100$ values of the depth in $(0,7.5]$ he reports that the maximum is always attained at the cutoff plunge. We confirm this for $0<k\le\kdeep$. At $k=7.25$, $7.3125$ and $7.5$ we find a different result. The effect is small. The proved lower bounds of the relative excess are those in (N9). An ordinary numerical evaluation for the same five orbits gives $4.9\cdot10^{-6}$, $1.8\cdot10^{-5}$, $9.7\cdot10^{-5}$, $4.4\cdot10^{-4}$ and $1.1\cdot10^{-3}$, so at $k=7.5$ it is about one part in ten thousand. We make no statement for the depths between $\kdeep$ and $7.25$. Another part of the same observation, that the period increases with the energy at fixed angular momentum, is proved for every depth, on the closed set of orbits up to the cutoff, in Proposition~\ref{prop:energy}.
+\end{remark}
+
+\begin{remark}[the limit $k\to0$]\label{rem:shallow}
+Divide the distribution \eqref{eq:king} by $k$ and measure energies in units of $k$. It becomes $(e^{ku}-1)/k$ with $0\le u\le1$, which tends to $u$ as $k\to0$. The limit is the polytrope with exponent $1$, whose density is proportional to $Y^{5/2}$. It is not a King model of depth zero, but in the variables of Section~\ref{sec:orbits} its equations are those of King's models with $k=0$ and $B\equiv1$. They depend continuously on $k$ up to this point, and the first interval of depths in (N6) and (N8) is $0\le k\le1/64$. So the inequalities hold for the limit too, and with them the statements of Theorem~\ref{thm:A}(a),(b) for $k<k_*$: for the polytrope with exponent $1$, $\A$ has exactly one eigenvalue, a simple one in the principal gap, and the rest of the spectrum is absolutely continuous. Existence is again claimed in \cite{Flanagan2026}.
+\end{remark}
+
+\section{Distributions close to King's}\label{sec:persist}
+We prove Theorem~\ref{thm:C}. It uses (N1)--(N4) only. Let $p$ be close to $1$ and $\varphi$ close to $\exp$ in $C^6[0,\umax]$.
+
+\emph{The profile.} The density at potential $\psi$ is
+\[\frac{8\pi\sqrt2}3\,\psi^{p+3/2}\int_0^1t^{p-1}(1-t)^{3/2}\varphi(\psi t)\,dt .\]
+After division by the value at $\psi=k$ and extension by zero to negative potentials, it is a function $\mathsf f(Y)$ which depends on $(k,p,\varphi)$ continuously in $C^2$, with one continuous parameter derivative in $C^2$. The derivative in $p$ produces terms such as $Y^{p-1/2}\log Y$ in the second derivative, which vanish at $Y=0$. On compact intervals of positive $Y$ there are six derivatives. The integral equation for $Y$ is a contraction near the centre, uniformly in the parameters. Away from it $4zY_{zz}+6Y_z=-\mathsf f(Y)$ is a regular equation with a forcing defined past the surface. So near every King model with $\krange$ the profile exists up to and beyond its surface, and it depends on the parameters continuously in $C^4$ with one continuous parameter derivative in $C^3$; inside the surface there are two more derivatives. The surface is a simple zero of $Y$ and the maximum of $h$ is a simple zero of $h'$. Both vary in a $C^1$ way. Inverting \eqref{eq:P} at the ends and through the signed square root at the maximum gives the same regularity for $P$. The inequalities \eqref{eq:q} persist, and so does the conclusion of Lemma~\ref{lem:period}: the two slopes at the plunge are positive for King's models, uniformly in $k$, hence near them; away from the plunge the period of every King model is less than $T_0$ by a positive amount.
+
+\emph{The operator at the edge.} Consider \eqref{eq:kernel} on the fixed triangle. Its parameter derivative is again an integral over fixed orbits. The value $Q=1$ at the plunge is the same for all parameters, so $\partial Q=O(d)$ with $d=1-b+a$, and differentiating $1/\sin\pi Q$ costs a factor $O(1/d)\cdot O(d)=O(1)$ relative to $1/d$. The derivative in $p$ of $u^{p-1}$, $u=4kHc/S$, costs a logarithm. The angles and their derivatives are bounded, and $(d\nu/dt)^{1/2}$ and its derivative are $O(t^{-3/4})$, since $P(0)=0$ for all parameters. Hence the Hilbert--Schmidt norms of the kernels and of their parameter derivatives are at most
+\[C\,\frac{c^{\,p-1}(1+\abs{\log c})}{d\sqrt a} .\]
+For $p$ near $1$ it is dominated by the same expression with a fixed exponent between $\frac12$ and $p$ and without the logarithm. This is integrable, as in Lemma~\ref{lem:M}, and dominated convergence shows that $M$ is a $C^1$ function of $(k,p,\varphi)$ in operator norm. In particular Conditions (R) hold.
+
+\emph{The count.} The inequalities (N2)--(N4) are strict and the interval of depths is compact, so they persist in a neighbourhood of $(1,\exp)$. The proof of Proposition~\ref{prop:gapcount} then applies without change. As $\mu'(k_*)<0$, the implicit function theorem shows that $k_*$ is a $C^1$ function of the law, and Theorem~\ref{thm:B} applies.
+
+\emph{The gamma family.} For $F_p(u)=e^u\gamma(p,u)/\Gamma(p)$ one finds $F_p'(u)=u^{p-1}\varphi_p(u)$ with $\varphi_p(u)=\Gamma(p)^{-1}\bigl(1+u\int_0^1e^{u(1-t)}t^{p-1}dt\bigr)$, and $\varphi_p\to e^u$ in $C^6[0,\umax]$ as $p\to1$.\qed
+
+\section{The kinetic energy near the transition}\label{sec:kinetic}
+In this section Conditions (R) hold with $p=1$, $\mu(k_*)=1$ and $\mu'(k_*)<0$. We use $V=\Co/\sqrt\Sigma$, $\mathsf B=\A/\Sigma$, $\omega=\sqrt\Sigma$, $a=1-\mu(k)$. (The letter $a$ no longer denotes a turning point.)
+
+\subsection{The response just above the edge}
+\begin{lemma}\label{lem:boundary}
+For small $\xi>0$,
+\begin{equation}\label{eq:Mplus}
+M^+(1+\xi)=M(1)+\xi\bigl\{(\log(1/\xi)+i\pi)\,\mathsf K(0)+\mathsf D\bigr\}+\mathsf E(\xi),
+\end{equation}
+where $\mathsf D=\mathsf N'(1)+\mathsf K(0)\log b_0+\int_0^{b_0}(\mathsf K(y)-\mathsf K(0))\,y^{-1}dy$ is self-adjoint and continuous in $k$, and
+\begin{equation}\label{eq:Mminus}
+M(1-\delta)=M(1)-\delta\bigl\{\log(1/\delta)\,\mathsf K(0)+\mathsf D\bigr\}+O(\delta^{5/4}).
+\end{equation}
+The error satisfies $\norm{\mathsf E(rv)}_{C^{1/4}(1\le v\le2)}=O(r^{5/4})$ as $r\to0$, uniformly in $k$.
+\end{lemma}
+\begin{proof}
+By \eqref{eq:decomp}, $M(1+\xi+i0)-M(1)=\xi\int_0^{b_0}\mathsf K(y)(y-\xi-i0)^{-1}dy+\xi\mathsf N'(1)+O(\xi^2)$. For the constant part of $\mathsf K$ the integral is $\log((b_0-\xi)/\xi)+i\pi$. The function $\mathsf K(y)-\mathsf K(0)$, extended by zero to $y<0$, is H\"older continuous of order $\frac14$ near $0$. So is its Cauchy integral, by Privalov's theorem, and its value at $0$ is the integral in $\mathsf D$. The second formula follows in the same way from \eqref{eq:loss}, where replacing $1/(y+\delta)$ by $1/y$ on $\mathsf K(y)-\mathsf K(0)=O(y^{1/4})$ costs $O(\delta^{1/4})$.
+\end{proof}
+
+Define
+\begin{equation}\label{eq:bdef}
+b=\av{e,\mathsf De} .
+\end{equation}
+Write $\Lambda_\xi=\log(1/\xi)$. The Schur complement of $I-M^+(1+\xi)$ on $e$ is
+\begin{equation}\label{eq:S}
+S(\xi)=a-c\,\xi(\Lambda_\xi+i\pi)-b\,\xi+O(\xi^{5/4}),
+\end{equation}
+as the off-diagonal blocks contribute $O(\xi^2\Lambda_\xi^2)$. With $\mathsf R=(I-M^+)^{-1}$ one has $S\mathsf R=ee^*+O(\abs a+\xi\Lambda_\xi)$. By \eqref{eq:resid} the density in $\xi$ of the measure $VE_{\mathsf B}V^*$ is
+\begin{equation}\label{eq:dens}
+\mathsf D_k(\xi)=\tfrac1\pi\im\mathsf R=\xi\,\mathsf R^*\mathsf K(\xi)\mathsf R=\frac{\xi}{\abs{S(\xi)}^2}\bigl(c\,ee^*+O(\abs a+\xi^{1/4})\bigr).
+\end{equation}
+The errors have the corresponding H\"older bounds on dyadic intervals.
+
+Let $\chi$ be a fixed smooth function of $\xi$, equal to $1$ near $0$ and supported in a small neighbourhood of $0$, and
+\begin{equation}
+\mathcal F_k(t)=V\mathsf B^{-1/2}e^{it\sqrt{\A}}\,\chi(\mathsf B-1)\,V^* .
+\end{equation}
+
+\begin{proposition}\label{prop:signal}
+In operator norm:
+\begin{enumerate}
+\item[(a)] At $k_*$, $\displaystyle e^{-it\omega_*}\mathcal F_{k_*}(t)=\frac{e_*e_*^*}{c_*\log(t\omega_*)}+O\bigl(\log^{-2}(t\omega_*)\bigr)$ as $t\to\infty$.
+\item[(b)] Let $k\downarrow k_*$, let $r$ be the root of \eqref{eq:root}, $\Lambda_0=\log(1/r)$ and
+\begin{equation}\label{eq:width}
+w_0=\frac{\pi c\,r}{c(\Lambda_0-1)+b},\qquad\gamma_0=\frac{\omega w_0}{2\sqrt{1+r}} .
+\end{equation}
+Then $c\Lambda_0\,e^{-it\omega\sqrt{1+r}}\mathcal F_k(t)\to e^{-\tau}e_*e_*^*$ if $t\gamma_0\to\tau$, uniformly for $\tau$ in compact subsets of $(0,\infty)$.
+\item[(c)] Let $k\uparrow k_*$, and let $\delta$ be the fractional gap. Then $\Lambda\,e^{-it\omega\sqrt{1-\delta}}\mathcal F_k(t)\to c_*^{-1}e_*e_*^*$ if $t\omega\abs a/\Lambda^2$ stays in a compact subset of $(0,\infty)$.
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+\emph{(a)} At $k_*$, $a=0$ and \eqref{eq:dens} gives $\mathsf D_{k_*}(\xi)=e_*e_*^*/(c_*\xi\Lambda_\xi^2)+O(\xi^{-1}\Lambda_\xi^{-3})$. By Theorem~\ref{thm:B} there is no atom. Put $T=t\omega_*$. On $0<\xi<1/T$ replace the phase $T\sqrt{1+\xi}$ by $T$. This costs $O(T\int_0^{1/T}\Lambda_\xi^{-2}d\xi)=O(\log^{-2}T)$. The remaining integral is $e_*e_*^*/(c_*\log T)+O(\log^{-2}T)$. On $r'<\xi<2r'$ with $r'\ge1/T$ the function $r'\mathsf D_{k_*}(r'v)$ has norm $O(\Lambda_{r'}^{-2})$ in $C^{1/4}(1\le v\le2)$. Translating by half a period of the phase shows that the oscillating integral is $O((Tr')^{-1/4}\Lambda_{r'}^{-2})$. The sum over dyadic $r'\le T^{-1/2}$ is $O(\log^{-2}T)$, and over larger $r'$ it is $O(T^{-1/8})$.
+
+\emph{(b)} The derivative of $\xi(c\Lambda_\xi+b)$ at $r$ is $c(\Lambda_0-1)+b$. By \eqref{eq:S}, $S(r+w_0v)/(\pi cr)\to-v-i$ locally uniformly in $v$, because $w_0\sim\pi r/\Lambda_0$, the quadratic error is $O(w_0^2/r)$ and the remainder is $o(r)$. Hence
+\begin{equation}\label{eq:lorentz}
+c\Lambda_0w_0\,\mathsf D_k(r+w_0v)\longrightarrow\frac{e_*e_*^*}{\pi(1+v^2)} .
+\end{equation}
+On $r/2\le\xi\le2r$ the derivative of $\xi(c\Lambda_\xi+b)$ is comparable to $\Lambda_0$ and $\abs{\im S}\ge r/C$. So $\abs S\ge(r+\Lambda_0\abs{\xi-r})/C$, and the left side of \eqref{eq:lorentz} is dominated by $C/(1+v^2)$. As $t\omega(\sqrt{1+r+w_0v}-\sqrt{1+r})\to\tau v$, dominated convergence and $\int e^{i\tau v}\frac{dv}{\pi(1+v^2)}=e^{-\tau}$ give the stated limit from this interval. For $\xi<r/2$, $\abs S\ge a/C$, and the contribution is $O(r^2/a^2)=O(\Lambda_0^{-2})$. For $\xi>2r$, $\abs S\ge\xi\Lambda_\xi/C$, and the dyadic estimate of (a) applies with $t\omega r\ge\Lambda_0/C$. It gives $O(\Lambda_0^{-9/4})+O(r^{1/8})$. Both are $o(1/\Lambda_0)$. All steps are uniform in $\tau$ as stated.
+
+\emph{(c)} Let $e_\delta$ be the unit eigenvector of $M(1-\delta)$ for the eigenvalue $1$. The eigenvalue $1-\delta$ of $\mathsf B$ contributes the atom $e_\delta e_\delta^*/\av{e_\delta,M'(1-\delta)e_\delta}$ to $VE_{\mathsf B}V^*$, since the denominator is the squared norm of $(\mathsf B_0-1+\delta)^{-1}V^*e_\delta$, $\mathsf B_0=H_0/\Sigma$. From \eqref{eq:decomp} the denominator is $\int_0^{b_0}y\av{e_\delta,\mathsf K(y)e_\delta}(y+\delta)^{-2}dy+O(1)\sim c_*\log(1/\delta)\sim c_*\Lambda$. The continuum is of lower order. Now $a<0$ and $\abs S\ge(\abs a+\xi\Lambda_\xi)/C$. On $\xi<\delta$ its contribution is $O(\delta^2/a^2)=O(\Lambda^{-2})$, and on $\xi>\delta$ the dyadic estimate applies with $t\omega\delta\ge\Lambda/C$ and gives $O(\Lambda^{-9/4})+O(\delta^{1/8})$.
+\end{proof}
+
+\subsection{Proof of Theorem~\ref{thm:D}(a),(b)}
+\emph{The kinetic energy as a force.} The kick is $f(0)=-\Co^*1$, an odd function. Along \eqref{eq:lin} the integral $\iint Ef$ is constant, since $E$ is constant on orbits and $F'(u)wE\Phi_f'$ is odd in $v$. It vanishes initially. So does the total mass of $f$. Hence
+\begin{equation}\label{eq:H}
+H_k(t)=-\int\Phi\rho_f\,dx=\frac1{4\pi}\int\nabla\Phi\cdot\nabla\Phi_f\,dx=\av{\Phi',\Phi_f'}_{\G} ,
+\end{equation}
+without a contribution from outside the cluster, where $\Phi_f'=0$. By \eqref{eq:rotation} with $o_0=-\Co^*1$ and $e_0=0$ one has $v(t)=\sin(t\sqrt{\A})\Co^*1$ and therefore
+\begin{equation}\label{eq:Hsin}
+H_k(t)=\av{\Phi',\,\Co\A^{-1/2}\sin(t\sqrt{\A})\,\Co^*1}=\omega\,\av{\Phi',\,V\mathsf B^{-1/2}\sin(t\omega\sqrt{\mathsf B})V^*1} .
+\end{equation}
+Define
+\begin{equation}\label{eq:Astar}
+A_*=\frac{\omega_*}{c_*}\av{\Phi_*',e_*}_{\G}\av{e_*,1}_{\G}>0 ,
+\end{equation}
+which is positive because $\Phi_*'$ and $e_*$ are positive.
+
+\emph{The window.} On the support of $1-\chi(\mathsf B-1)$ the frequencies $\omega\sqrt{\mathsf B}$ differ from the frequency $\Omega$ of the window by a fixed amount, and $\mathsf B\ge\frac14$. Integrating the product of the two sines shows that this part of the spectrum contributes $O(1/(\omega D))$ to $\mathcal B_k$, uniformly in $t$. This is $O(\Lambda^{-2})$ in (b) and $O(\Lambda_t^{-2})$ in (a). It is a bound for the integral over the window, not for $H_k(s)$ at each time. For the rest apply Proposition~\ref{prop:signal} at the times $s\in[t,t+D]$. The window is short compared with the time scale: $D\gamma_0\to0$ and $D\omega\abs a/\Lambda^2\to0$. For $k>k_*$ we have $\Lambda_0\sim\Lambda$ and $r\sim\abs a/(c_*\Lambda)$, so $\gamma_0\sim\pi\omega_*\abs a/(2c_*\Lambda^2)$ and $t_k\gamma_0\to\tau$. Finally $\frac2D\int\sin^2(\Omega s)ds=1+O(1/(D\Omega))$. This gives (a), (b) for $k>k_*$, and (b) for $k<k_*$ with $\Omega=\omega\sqrt{1-\delta}$. In the last case $\delta$ may be replaced by $r$. By \eqref{eq:Mminus} and the simplicity of the top level, $\abs a=\delta(c\log(1/\delta)+b)+O(\delta^{5/4})$, so $r-\delta=O(\delta^{5/4}/\Lambda)$, and $t_k\omega\abs{r-\delta}=O(\Lambda^2\delta^{5/4}/(\abs a\Lambda))\to0$.\qed
+
+\subsection{How accurately the frequency must be known}
+\begin{proposition}\label{prop:track}
+Theorem~\textup{\ref{thm:D}(c)} holds. The frequency $\Omega_k$ may be computed from
+\begin{equation}\label{eq:rexp}
+r=\frac{\abs a}{c\,\bigl[\Lambda+\log\Lambda+\log c+b/c\bigr]}+o\Bigl(\frac{\abs a}{\Lambda^2}\Bigr)
+\end{equation}
+without the last term. It suffices that the errors of the computed values satisfy
+\begin{equation}\label{eq:budget}
+\abs{\Delta\mu}=o(\abs a/\Lambda),\qquad\abs{\Delta c}=o(1/\Lambda),\qquad\abs{\Delta b}=o(1),\qquad\abs{\Delta\omega}=o(\omega\abs a/\Lambda^2).
+\end{equation}
+If $a$ is replaced by $a(1+\kappa/\Lambda)$ with a constant $\kappa$, the limits in \eqref{eq:kinetic} are multiplied by $\cos(\kappa\tau/\pi)$.
+\end{proposition}
+\begin{proof}
+Let $\Delta=\Delta\Omega$ and $t_k\Delta\to\phi$. Since $D/t_k\to0$, also $D\Delta\to0$. Insert $\chi(\mathsf B-1)$ and $1-\chi(\mathsf B-1)$ in \eqref{eq:Hsin}. On the support of $1-\chi$ the frequencies still differ by a fixed amount from the perturbed frequency $\Omega_k+\Delta$. So, as before, this part contributes $O(1/(\omega D))=o(1/\Lambda)$ to the integral over the window. The part with $\chi$ is $A\sin(\Omega_ks)+o(1/\Lambda)$ for $s\in[t_k,t_k+D]$, by Proposition~\ref{prop:signal}, where $\Lambda A$ tends to the limit in \eqref{eq:kinetic}. Its contribution is $o(1/\Lambda)$ plus $A$ times
+\[\frac2D\int_{t_k}^{t_k+D}\sin(\Omega_ks)\sin((\Omega_k+\Delta)s)\,ds=\frac1D\int_{t_k}^{t_k+D}\cos(\Delta s)\,ds+O\Bigl(\frac1{\omega D}\Bigr)\longrightarrow\cos\phi .\]
+As $t_k$ is of order $\Lambda^2/(\omega\abs a)$, this is Theorem~\ref{thm:D}(c). Put $n=\abs a/(cr)$. The root equation is $n=\log(1/r)+b/c=\Lambda+\log c+\log n+b/c$, so $n\sim\Lambda$ and $\log n=\log\Lambda+O(\log\Lambda/\Lambda)$, which gives \eqref{eq:rexp}. The derivative of the right side of \eqref{eq:root} in $r$ is $c(n-1)$. So errors in $\abs a,c,b$ change $r$ by about $\Delta\abs a/(c\Lambda)$, $r\Delta c/c$ and $r\Delta b/(c\Lambda)$ respectively, and each is $o(\abs a/\Lambda^2)$ under \eqref{eq:budget}. For the last claim, $\Delta r\sim\abs a\kappa/(c\Lambda^2)$ and $t_k\omega\Delta r/2\to\kappa\tau/\pi$ up to sign.
+\end{proof}
+
+For King's models $\mu$ and $\omega$ are analytic in $k$ near $k_*$, by Lemma~\ref{lem:analytic} and \eqref{eq:Q}. Also $c$ is continuously differentiable and $b$ is continuous. So \eqref{eq:budget} holds if one uses the exact linear approximations of $\mu$ and $\omega$ at $k_*$ and the values $c_*,b_*$. A numerical value of $k_*$ that is used to compute $a$ needs an error $o(\abs{k-k_*}/\log(1/\abs{k-k_*}))$. An independent error in $\omega$ must still satisfy the last condition in \eqref{eq:budget}.
+
+\begin{remark}
+The kick is an element of the Hilbert space. On the occupied region it is the limit, as $\varepsilon\downarrow0$, of the difference quotients of $f_0(x,v+\varepsilon x/r)$. For $p=1$ these quotients are bounded and converge in the norm \eqref{eq:norm} by dominated convergence. The kick is not a nonnegative distribution of stars, and we make no statement about kicks of finite size.
+\end{remark}
+
+\section{How the inequalities are proved}\label{sec:computation}
+The programs check the bounds stated in Proposition~\ref{prop:numbers}. Most quantities are computed in interval arithmetic in double precision, where the result of each basic operation is enclosed by moving the computed end points outwards by one representable number. Sums over many cells, the block test and some table look-ups use ordinary arithmetic with an explicit allowance. Appendix~\ref{app:rounding} separates the kinds of arithmetic and gives the error budget, underflow included. The inputs that come from ordinary numerical work (polynomials that approximate profiles, trial fields, test vectors, choices between two bounds) are not trusted. They either affect only the quality of a bound, or their error is itself enclosed. The programs assume IEEE arithmetic with rounding to nearest and no reordering of operations by the compiler. This section describes the computations. Appendix~\ref{app:obligations} states what each test in the source has to prove, and why it proves it.
+
+\subsection{The profile and the period: (N1)}
+Put $\mathsf w=xY$ with $x=\sqrt z$. It solves $\mathsf w''=-x\mathsf f(\mathsf w/x)$. The interval of depths is cut into $\Nperiod$ slabs, and $x$ into steps of $1/1024$. At the centre of a slab the equation is integrated by Taylor steps with an enclosed fourth derivative. The change within a slab is bounded by an energy estimate for the difference of two solutions. It is linear in the width of the slab, since $\mathsf f$ is increasing and convex in $Y$. The functions $\mathsf A,\mathsf f$ and their first two derivatives in $z$ are monotone, which gives two-sided bounds from accumulated moments. On each of the $\Nboxes$ boxes one of the tests of Lemma~\ref{lem:period} is verified. The first holds with $(5q'^2-3qq'')/q'^2\ge0.02$, the second with $N'(z)/N'(C)-1\ge0.038$.
+
+\subsection{Norms at fixed depths: (N2), (N3)}
+At a fixed depth $P'$ is approximated by a polynomial of degree ten in $2t-1$, and the errors of $P'$ and $P''$ are enclosed over the whole interval. All quantities of Section~\ref{ssec:triangle} are then evaluated on cells of the triangle in the variables $\sqrt d$, $\sqrt{2a/d}$, $d=1-b+a$, which remove the singularity at the plunge. The difference $1-Q$ is computed as $d$ times a divided difference, so that $1/\sin\pi Q$ is bounded with a relative error even at the corner.
+
+An upper bound for a norm is obtained by dividing the radius into groups of intervals. The integral over orbits of the Hilbert--Schmidt norm of each block gives a nonnegative matrix, and the norm of $M$ is at most that of the matrix. The squared norm $\norm M_2^2$ is at most the sum of the squares of its entries. Integrating the smallest value of the kernel against a positive trial field gives a lower bound for $\mu$. At $\klo$ and $\khi$ a more accurate trial field is used, and first-order terms in the cell variables are kept. The upper bound at $\khi$ uses the residual. Let $g$ be a unit vector with quotient $\varrho=\av{g,Mg}$. The computation proves
+\begin{equation}\label{eq:resnum}
+0.99541<\varrho<0.99790,\qquad\norm M_2^2<1.30628,\qquad\norm{(M-1)g}^2<0.0003733 .
+\end{equation}
+On the complement of $g$ the norm of $M$ is at most $(1.30628-0.99541^2)^{1/2}<0.58$, and the off-diagonal part has norm at most $\norm{(M-1)g}$. By the Schur complement at the level $0.999$, $\norm M<0.999$ follows from
+\[0.99790+\frac{0.0003733}{0.999-0.58}<0.999 .\]
+
+\subsection{The derivative in depth: (N4)}
+The interval $[\kmin,\kmax]$ is divided into $\Nslabs$ closed slabs of width $1/128$, and each into $32$ pieces. On a piece the equation is solved together with its first derivative in $k$. The second derivative bounds the variation inside the piece. The derivative of the inverse function is
+\[\partial_kP=\frac{\partial_kh-(\partial_kH/H)\,h}{-h'}\ \text{ at }z=P ,\]
+in which numerator and denominator vanish at the maximum. Near it both are divided by $z-C$ as averages of derivatives. It is convenient to divide $P$ and $H$ by $\exp(\sigma(k-k_c))$, where $k_c$ is the centre of the slab and $\sigma$ a constant. This leaves $Q$, $F_t$, $\theta$ and $c/S\cdot H$ unchanged, and it changes \eqref{eq:master} by a power that is restored exactly. For the profile rescaled in this way one assumes that $P'$ and $P''$ differ from their values at $k_c$ by at most $3/256$ and $8/256$. Under this assumption the derivatives in $k$ of $P'$ and $P''$ are found to be strictly less than $3$ and $8$ in absolute value. A first depth at which the assumption fails can therefore not exist.
+
+On the fixed space $L^2(dt)$ of Lemma~\ref{lem:analytic} the kernel \eqref{eq:kernel} is multiplied by the values of $(d\nu/dt)^{1/2}$ at $t$ and at $t'$. Write it as $\mathsf F\,\mathsf L(t)\mathsf R(t')$, $t\le t'$, with $\mathsf L=(d\nu/dt)^{1/2}\sin\beta_\theta$ and $\mathsf R=(d\nu/dt)^{1/2}\sin\gamma_\theta$. In these two factors $\nu$ is the measure of the rescaled profile, and the powers of the dilation are collected in $\mathsf F$ (Appendix~\ref{app:N4}). The remaining derivatives of the two square roots are part of $\dot{\mathsf L}$ and $\dot{\mathsf R}$. For $\tau=2$ the kernel of $M+\tau\dot M$ is bounded in absolute value by the integral over orbits of
+\[\tfrac12\,\mathsf F\Bigl(\bigl|\mathsf L+2\tau(\dot{\mathsf L}+\tfrac{\dot{\mathsf F}}{2\mathsf F}\mathsf L)\bigr|(t)\,\mathsf R(t')+\mathsf L(t)\,\bigl|\mathsf R+2\tau(\dot{\mathsf R}+\tfrac{\dot{\mathsf F}}{2\mathsf F}\mathsf R)\bigr|(t')\Bigr).\]
+This is a sum of two nonnegative kernels. Its norm is at most the largest quotient $(\mathsf M\mathsf u)_i/\mathsf u_i$ of the corresponding matrix $\mathsf M$ on radial intervals and a positive test vector $\mathsf u$. The largest bounds obtained are listed in Table~\ref{tab:numbers}.
+
+\subsection{The exclusion: (N5)}
+The $\Nslabs$ slabs are combined in $\Ngroups$ groups. In each group one polynomial represents all profiles, after rescaling, with enclosed errors for $P'$ and $P''$. The constant $C_1$ of \eqref{eq:C1} comes from \eqref{eq:P}. Differentiating $V(P(t))=H(2t-1)^2$ four times, with $V=H-h$, gives
+\[V'P''''+4qP'P'''=-3qP''^2+6(-q')P'^2P''-q''P'^4,\qquad q',q''\text{ at }z=P(t),\]
+so that $P'''$ is a weighted mean of the right side divided by $4qP'$ along the path from the maximum.
+
+For $1\le x\le6$ the programs use $\Nlow$ parameter cells, counted over all groups of depths. For $n\le x\le n+1$ they are cells in $y=n/x$ when $y\le Q_t(1)$, and cells in the cutoff parameter $s_0$, with $x=n/Q_t(s_0)$, otherwise. The enclosures of $x$ on neighbouring cells may overlap. On each cell the harmonics $j\le J$ are combined in one test \eqref{eq:blocks}, with $160$ to $192$ cells in $s$, $240$ to $288$ in $v$ and $52$ to $56$ radial blocks, and \eqref{eq:rest} is added for the harmonics $j>J$. For $6\le x\le X$ there are $\Nmid$ intervals of width $1/128$. There a separate bound is computed for each harmonic, and the least value over admissible $J$ of the sum of the first $J$ bounds and \eqref{eq:rest} is used. For $x\ge X$ the three bounds of Section~\ref{ssec:high} are evaluated. The partner of an orbit on a line that misses is the cutoff orbit at $s_0$. It is used only when it exists, that is when $y\le1$. For harmonics $j>x$ nothing is subtracted.
+
+\subsection{The other depths: (N6)--(N9)}\label{ssec:wide}
+A second set of programs treats the depths outside $(\kmin,\kmax)$ in five ranges: $[0,1.5]$, $[2.5,3]$, $[3,4]$, $[4,5]$ and $[5,6]$, divided into $96$, $64$, $64$, $128$ and $128$ closed slabs. The profile on a slab is enclosed as for (N4), from the centre of the slab, with a bound for the derivative in depth and the argument of the first exit. In the first range the formulas are arranged without a division by $k$, so the first slab includes $k=0$.
+
+Here the count of modes does not use the derivative of $M$ in depth, nor the curvature tests of Lemma~\ref{lem:period}. The slabs are combined in $69$ groups. For a whole group at once the lower bound of $(1-Q)/(1-b+a)$ is verified on every cell of the triangle, which gives \eqref{eq:direct}, and the norms are bounded by blocks as in (N2). In the first range the lower bound of $\norm M$ and the upper bound of $\norm M_2^2$ are combined. In the others the upper bound of $\norm M$ is less than $1$.
+
+(N8) is proved like (N5), with $\Nwidelow$ parameter cells for $x\le6$ and $\Nwidemid$ intervals of width $1/128$ above, and $39\le X\le50$. For (N9) the equation is integrated at the five depths, and the means of $P'$ that give the two periods by \eqref{eq:Q} are enclosed by Riemann sums, since $P'$ increases.
+
+Not every first choice of groups was sufficient. In trial runs the group $2.703125\le k\le2.75$ gave the bound $1.152$ for $6\le x\le X$, which proves nothing. Divided into two groups of three slabs it gives the bounds that are used. Likewise a single group for $1.421875\le k\le1.5$ gave only $\norm M>0.9915$, and it was divided into two.
+
+\begin{table}[p]
+\centering
+\begin{tabular}{@{}llll@{}}
+\toprule
+Statement & Depths & Bound used & Computed\\
+\midrule
+(N2) lower bound of $\norm M$ & $\kmin$ & $>1.039$ & $1.0393985$\\
+(N2) $\norm M_2^2$ & $\kmin$ & $<1.62$ & $1.6156244$\\
+(N3) lower bound of $\norm M$ & $\klo$ & $>1.00173$ & $1.0017352$\\
+(N3) see \eqref{eq:resnum} & $\khi$ & $<0.999$ & from \eqref{eq:resnum}\\
+(N4) $\norm{M+2\dot M}$ & $[\kmin,1.8984375]$ & $<\Bone$ & $0.9939016$\\
+ & $[1.8984375,2.203125]$ & $<\Bcross$ & $0.9654549$\\
+ & $[2.203125,\kmax]$ & $<0.975$ & $0.9742203$\\
+(N5) $1\le x\le6$ & $[\kmin,\kmax]$ & $\le\Blow$ & $0.9621561$\\
+(N5) $6\le x\le X$ & $[\kmin,\kmax]$ & $\le\Bmid$ & $0.9700599$\\
+(N5) $x\ge X$ & $[\kmin,\kmax]$ & $\le\Btail$ & $0.8274575$\\
+(N5) $x\ge1$ & $[2.0234375,2.0703125]$ & $\le0.920714$ & $0.9207132$\\
+\midrule
+(N6) lower bound of $\norm M$ & $[0,\kmin]$ & $>1.0045$ & $1.0045371$\\
+(N6) $\norm M_2^2-\norm M^2$ & $[0,\kmin]$ & $<0.9523$ & $0.9522063$\\
+(N7) $\norm M$ & $[2.5,3]$ & $<0.99443$ & $0.9944279$\\
+(N7) $\norm M$ & $[3,4]$ & $<0.96971$ & $0.9697024$\\
+(N7) $\norm M$ & $[4,5]$ & $<0.85661$ & $0.8566036$\\
+(N7) $\norm M$ & $[5,6]$ & $<0.98505$ & $0.9850412$\\
+(N8) $1\le x\le6$ & $[0,\kmin]$ & $\le0.9752$ & $0.9751524$\\
+(N8) $6\le x\le X$ & $[0,\kmin]$ & $\le0.8986$ & $0.8985010$\\
+(N8) $x\ge X$ & $[0,\kmin]$ & $\le0.7274$ & $0.7273912$\\
+(N8) $1\le x\le6$ & $[\kmax,\kmain]$ & $\le0.8590$ & $0.8589614$\\
+(N8) $6\le x\le X$ & $[\kmax,\kmain]$ & $\le0.9591$ & $0.9590175$\\
+(N8) $x\ge X$ & $[\kmax,\kmain]$ & $\le0.7872$ & $0.7871555$\\
+(N9) excess of the period & five depths & as stated & see caption\\
+\bottomrule
+\end{tabular}
+\caption{The computed bounds. The programs test the third column, on values printed exactly, in hexadecimal. The last column is for orientation: it gives the least favourable value over the depths in one complete computation, rounded to the nearest seventh decimal, and it is not tested. The row for $[2.0234375,2.0703125]$ covers the whole interval $(\klo,\khi)$ that contains $k_*$. It is not needed for the theorems. For (N9) the lower ends of the computed excesses, rounded down, are $7.30\cdot10^{-7}$, $8.36\cdot10^{-6}$, $8.13\cdot10^{-5}$, $3.61\cdot10^{-4}$ and $1.03\cdot10^{-3}$. In every row for (N6) and (N7) the programs also test that the lower bound of $(1-Q)/(1-b+a)$ is positive.}\label{tab:numbers}
+\end{table}
+
+\subsection{The programs}
+The programs are written in C++ and Python and are supplied with this paper, in one archive: \href{https://doi.org/10.5281/zenodo.25741038}{doi:10.5281/zenodo.25741038}, also at \url{https://github.com/ipitchford/king-cluster-oscillation-threshold}. One command compares the files with a list of digests, compiles the programs, runs every computation behind Proposition~\ref{prop:numbers} and compares each result with the third column of Table~\ref{tab:numbers}. It fails if a listed file is missing or altered, if a file is present that is not listed, or if a bound is weaker than stated. The list does not cover itself. Also left out of the search for unlisted files is every path, relative to the folder of the package, that begins with \texttt{work/} or \texttt{.git} or contains \texttt{\_\_pycache\_\_}. The command also checks coverage from the records written by the programs: the slabs and their pieces, the exact end points of consecutive parameter cells, which must agree and must reach both ends of the range, and one line for each of the $\Nmid$ intervals above $x=6$, and the same for the slabs, cells and intervals of (N6)--(N8). The digest of each executable is taken when it is built and stored with its results.
+
+A separate command checks stored records without repeating the computation, and says so in its output. It tests that the set of records is complete, that headers and digests agree with one another and with the source files, that every line has the form printed by its program, in the right number and order, that every number in hexadecimal is exactly a binary number, that for (N1)--(N8) depths, grids and counts agree with the parameters of the run, and that coverage and the stated bounds hold. For (N9) it verifies that the reported interval of depths strictly contains the requested depth, it checks the turning parameter and the ratio of the periods, and it checks only the form of the line on the nodes. It cannot show that a record was produced by these programs. In particular it reads the enclosure of $x$ on a cell in $s_0$, and the enclosure of $Q_t(1)$, and does not derive them again. It tests only what must follow from them: $x=n$ at $s_0=0$, common points of neighbouring cells, a common point of the last cell with the enclosure of $n/Q_t(1)$, and a union that covers $[n,n+1]$. Most other diagnostic output is tested for its form only. Only a new run establishes the values. Each run also applies a number of damaged inputs that must be rejected, among them a bound weaker than stated, a duplicated or missing interval, a parameter cell with a negative end point, and an altered digest. These are examples of errors that are caught, not a proof that every error would be. The README lists the commands, the compilers used and the running times.
+
+\subsection{A second calculation}\label{ssec:second}
+The author has recalculated what the proofs take from (N1)--(N5) with separately written programs, for the whole range $\krange$. The profile was computed by a Taylor method of order twelve in $z$ on $1024$ intervals of depth in one calculation, and separately on $32\,768$ intervals of depth in another. Meshes, polynomials and trial fields were different. The curvature tests of Lemma~\ref{lem:period} hold. At $k=\kmin$ the largest eigenvalue of $M$ exceeds $1.084$ and the second is below $0.779$. The largest eigenvalue exceeds $1.0024$ at $k=\klo$ and is below $0.99972$ at $k=\khi$. The norm of $M+2\partial_kM$ is below $0.97666$ for $\krange$, and below $0.95155$ on four intervals of width $1/64$ whose union contains $[\klo,\khi]$. The right side of \eqref{eq:necessary}, after subtraction, is below $0.97633$ for all $x\ge1$. These bounds are not the same numbers as in Proposition~\ref{prop:numbers}, some being sharper and some weaker, but each of them is sufficient for the use made of (N1)--(N5) in the proof of Theorem~\ref{thm:A}. 
+
+An extension of these separate programs confirms what the proofs take from (N6)--(N8). It gives $\norm M>1.038$ and a second eigenvalue below $0.978$ for $0\le k\le\kmin$; $\norm M<0.989$ and $1-Q\ge0.030\,(1-b+a)$ for $\kmax\le k\le\kdeep$; and a right side of \eqref{eq:necessary} below $0.978$ for $0\le k\le\kmin$ and below $0.963$ for $\kmax\le k\le\kmain$. It also shows that at $k=5265/1024$ the derivative of the period in $L$ at fixed energy takes both signs, at two different energies near circular orbits. (N9) was not part of it; the five excesses were compared only with ordinary numerical values.
+
+These are recalculations by the producer of the paper, not reproductions by others, and they rely on the same analytic reductions. The package contains only the computation described in the preceding parts of this section.
+
+\appendix
+\section{What the computed tests have to prove}\label{app:obligations}
+This appendix lists the statements that connect the source of the programs with (N1)--(N9). File and function names refer to the folder \texttt{src} of the package, and in Appendix~\ref{app:wide} to the folder \texttt{wide}; \texttt{checks.py} and \texttt{wide.py} are in the folder above them. Each statement is either proved here or is a formula to be compared with the named function. An \emph{upper} test must enclose the exact quantity from above on every cell, a \emph{lower} test from below. As in the text, $\Pb$ is the constant in \eqref{eq:Q}, $S=P[a,b]$, $J_t=P[a,t,b]$, $F_t=1+cJ_t/S$, $c=1-a-b$. In Appendices~\ref{app:N23} and \ref{app:N4}
+\begin{gather*}
+d=1-b+a=2a+c,\qquad \mathsf r=\sqrt d,\qquad \mathsf s=\sqrt{2a/d},\\
+a=\tfrac12\mathsf r^2\mathsf s^2,\qquad c=\mathsf r^2(1-\mathsf s^2),\qquad da\,db=2\mathsf r^3\mathsf s\,d\mathsf r\,d\mathsf s .
+\end{gather*}
+The unit square in $(\mathsf r,\mathsf s)$ is the whole triangle. Appendix~\ref{app:N5} uses other coordinates, defined there. Polynomials are in the variable $2t-1\in[-1,1]$.
+
+\subsection{Elementary functions and one step of the equation}\label{app:elementary}
+Items 1--3: \texttt{interval.h}.
+\begin{enumerate}
+\item \emph{The series $B$.} For $0\le s\le3$ the terms of $B(s)$ are nonnegative, and term $i$ is $s/(i+\frac52)\le3/27.5$ times term $i-1$ for $i\ge25$. So multiplying the term of degree $24$ by $[1,1.125]$ encloses the whole tail, as $1/(1-3/27.5)<1.125$ (\texttt{series}).
+\item \emph{Derivatives of the density.} With $\mathsf G=\partial_Y\mathsf f$, $\mathsf j=\partial_Y^2\mathsf f$ and $Y\ge0$,
+\[\mathsf G=k\mathsf f+\frac{5Y^{3/2}}{2B(k)},\qquad\mathsf j=k\mathsf G+\frac{15Y^{1/2}}{4B(k)},\]
+and all three are $0$ for $Y\le0$ (\texttt{Density::eval}). They are nonnegative and increase with $Y$, and $\mathsf f$ is of class $C^2$ across $Y=0$.
+\item \emph{The Taylor step.} $\mathsf w=xY$ solves $\mathsf w''=-x\mathsf f$, and $\mathsf w'''=-\mathsf f-x\mathsf GY_x$. From $Y_{xx}=-\mathsf f-2Y_x/x$ the terms $2\mathsf GY_x$ cancel in the next derivative, which is $\mathsf w''''=x(\mathsf G\mathsf f-\mathsf jY_x^2)$. It is continuous at the centre and at the surface. The function \texttt{step} uses Taylor's formula to third order in $\mathsf w$ and second order in $\mathsf w'$, with this derivative enclosed on the step. The enclosure uses $Y_x=-x\mathsf A$, $0\le\mathsf A\le\frac13$ and $0\le-\mathsf A_z\le\mathsf G(1)/30$. The last bound follows from $-\mathsf A_z(z)=\int_0^1\frac12\mathsf G\mathsf A(zt^2)\,t^4dt$. The grids in $x$ are dyadic, so neighbouring steps share their end points exactly.
+\item \emph{Exponential, sine and cosine} (\texttt{orbits.h}: \texttt{pi}, \texttt{exp0}, \texttt{sin0}, \texttt{cos0}, \texttt{sine}). The exponential is the series to degree $24$, with the last term multiplied by $[1,1.25]$. This encloses the tail for arguments in $[0,4)$, where consecutive terms have ratio at most $4/25$. The exact arguments $4kHc/S$ are nonnegative, and only their enclosures reach below $0$. In \texttt{scalar.cpp} the argument may be negative, and the factor there is $[0.95,1.25]$, enough for arguments in $[-1,4]$ as $1-\frac1{25}=0.96$. Sine and cosine are alternating series on $[-2,2]$, after reduction, with a last factor in $[0,1]$. Where the sine is divided by its argument, the quotient is the series $1-x^2/6+x^4/120-\dots$ with an alternating remainder (\texttt{orbits.h}: \texttt{cell}; \texttt{scalar.cpp}: \texttt{cell}; \texttt{slope.h}: \texttt{finish}).
+\item \emph{Logarithm and constants} (\texttt{geometry.h}: \texttt{logarithm}). The argument is a power of two times $\mathsf m\in[1,2]$. The series of $2\operatorname{artanh}\mathsf z$, $\mathsf z=\frac{\mathsf m-1}{\mathsf m+1}\le\frac13$, is used with $13$ terms. The rest of the bracket is $\mathsf z^{26}$ times a number in $[0,1]$, as $1/(27(1-\mathsf z^2))<1$. The end points used for $\pi$ and $\log2$ are checked with rational arithmetic in \texttt{constants.py}, and the constant $1.46$ in \texttt{theta.py}. The binary number nearest to $1.46$, which the programs use, lies slightly below $1.46$. It exceeds both $1.452$ and $\frac{16}{11}=1.4545\dots$, the two values needed in the proof of Lemma~\ref{lem:phase}.
+\end{enumerate}
+
+\subsection{(N1)}\label{app:N1}
+File \texttt{period.cpp}, function \texttt{attempt}, called for every slab $\abs{k-k_c}\le\epsilon$, $\epsilon=1/4096$.
+\begin{enumerate}
+\item \emph{Variation inside a slab.} Since $B(s)=\frac52\int_0^1(1-t)^{3/2}e^{st}dt$, one has $0\le B'/B\le1$, and therefore $\abs{\partial_k\mathsf f}\le\mathsf f$ at fixed $Y\le1$. Let $\mathsf u$ be the difference of $\mathsf w$ at $k$ and at $k_c$. Then $\mathsf u''+\mathsf a\mathsf u=\mathsf b$, where $\mathsf a\ge0$ is a divided difference of $\mathsf f_k$ between the two profiles and $\abs{\mathsf b}\le\epsilon\,x\sup_{k}\mathsf f_k(Y_{k_c})$. As $\mathsf f_k$ is convex and both profiles decrease, $\mathsf a$ does not increase with $x$. Hence $\frac d{dx}(\mathsf u'^2+\mathsf a\mathsf u^2)\le2\mathsf u'\mathsf b$, and
+\[\abs{\mathsf u'}\le\sqrt{\mathsf u'^2+\mathsf a\mathsf u^2}\le\int_0^x\abs{\mathsf b},\qquad\frac{\abs{\mathsf u}}x\le\int_0^x\abs{\mathsf b} .\]
+(To differentiate the root where it vanishes, add a small constant under it and let this tend to $0$.) The running bound is the variable \texttt{err}. On each step a provisional bound with $\mathsf f\le1$ gives a range of $Y$, hence of $\mathsf f$. The final bound of the step starts again from the old \texttt{err} and uses this range.
+\item \emph{Two-sided bounds of $\mathsf A$, $\mathsf f$ and their derivatives in $z$.} Put $\mathsf d=-\mathsf f_z=\frac12\mathsf G\mathsf A$, $\mathsf D=-\mathsf A_z$, $\mathsf e=\mathsf f_{zz}=\frac14\mathsf j\mathsf A^2+\frac12\mathsf G\mathsf D$ and $\mathsf E=\mathsf A_{zz}$. Then $\mathsf D=x^{-5}\int_0^xr^4\mathsf d\,dr$ and $\mathsf E=x^{-7}\int_0^xr^6\mathsf e\,dr$, with $\mathsf d,\mathsf e$ taken at $r^2$. All four are nonnegative and do not increase. So $\frac15\mathsf d\le\mathsf D\le\mathsf D(0)$ and $\frac17\mathsf e\le\mathsf E\le\mathsf E(0)$. The running integrals up to the right end of the step (\texttt{moment1}, \texttt{moment2}), divided by the power of the right end, are lower bounds on the whole step, by monotonicity. Divided by the power of the left end they are upper bounds. These are intersected with $\mathsf D=(3\mathsf A-\mathsf f)/2z$ and $\mathsf E=(5\mathsf D-\mathsf d)/2z$.
+\item \emph{The two tests.} $q=\frac14(\mathsf A+\mathsf f)$, $-q'=\frac14(\mathsf D+\mathsf d)$, $q''=\frac14(\mathsf E+\mathsf e)$, $h'=\frac12(Y+\mathsf w')$. All boxes that may contain a zero of $h'$ contribute to the enclosures of $H$ and $N'(C)$; as $h$ is concave there is none after the first box with $h'<0$. The first test is applied to consecutive boxes. When it first fails, the box must lie beyond every possible position of $C$, and from there to the surface the test is $N'(z)=(h'^2-2(H-h)q)/(-h')^3>N'(C)$. If the first test lasts to the surface, the second inequality is not needed, since then $Z'''>0$ on the whole outer side. A slab is accepted only after a box with $Y<0$. The record gives the least values found of $(5q'^2-3qq'')/q'^2$ and of $N'(z)/N'(C)-1$. The final comparison, in \texttt{checks.py}, requires at least $0.02$ and $0.038$, and $\Nboxes$ boxes. Both margins are positive, so the strict inequalities of Lemma~\ref{lem:period} follow.
+\end{enumerate}
+
+\subsection{The profile at one depth}\label{app:profile}
+File \texttt{profile.h}, class \texttt{Inv}. Given a polynomial $\mathsf p$ of degree ten, the program has to enclose numbers $e_1,e_2$ with
+\begin{equation}\label{eq:e12}
+\abs{P'(t)-\mathsf p(2t-1)}\le e_1,\qquad\abs{P''(t)-2\mathsf p'(2t-1)}\le e_2\qquad(0\le t\le1).
+\end{equation}
+\begin{enumerate}
+\item $C$ is found from $h'(C)=0$ with $q$ in the hull of its values at two bracketing nodes, which contains $q$ between them as $q$ is monotone, and $H$ from the second-order formula for $h$.
+\item With $\mathsf v=2t-1$ and $V=H-h$ one has $V(P(t))=H\mathsf v^2$, hence $P'=-4H\mathsf v/h'$ and $P'^2=16H\,N(P)$, and so $P''=8H\,N'(P)$. These are used at nodes with $\abs{z-C}>1.25$.
+\item Nearer to $C$ both sides of the quotients vanish. With $\varDelta=z-C$ and the moments
+\[\mathsf a_0=\int_0^1q,\quad\mathsf b_0=\int_0^1(1-\varsigma)q,\quad\mathsf u_0=\int_0^1\varsigma(-q'),\quad\mathsf l_0=\int_0^1\varsigma(1-\varsigma)(-q')\]
+taken at $C+\varsigma\varDelta$ in $d\varsigma$, one has $h'=-\varDelta\mathsf a_0$, $V=\varDelta^2\mathsf b_0$ and $N=\mathsf b_0/\mathsf a_0^2$. Differentiation in $z$ under the integral gives $\mathsf a_0'=-\mathsf u_0$, $\mathsf b_0'=-\mathsf l_0$. So $\mathsf v=\varDelta\sqrt{\mathsf b_0/H}$, $P'=4\sqrt{H\mathsf b_0}/\mathsf a_0$, $P''=8H(2\mathsf b_0\mathsf u_0-\mathsf a_0\mathsf l_0)/\mathsf a_0^3$. The moments are sums over $64$ intervals. On each, a linear function with a freely chosen slope is integrated exactly, and the deviation of $q$ and $q'$ from it is enclosed with their derivatives.
+\item Between nodes $P''$ is monotone on the connected interval around $C$ on which $5q'^2-3qq''>0$ (proof of Lemma~\ref{lem:period}). This is tested again on every interval between nodes until the left node is beyond $C+6$. From there on the change of $N'$ to the nearer node is bounded with $N''=\bigl(V(6q^2+2h'q')-3h'^2q\bigr)/h'^4$. This encloses $e_2$, and $e_1$ follows by integration from a node.
+\item By \eqref{eq:e12} the errors of divided differences of $P$ of first and second order, computed from the polynomial, are at most $e_1$ and $\frac12e_2$, since they are averages of $P'$ and of $\frac12P''$ over a simplex. The polynomial is used through divided differences without division by the distance of the end points (\texttt{Poly::div}, \texttt{pair}, \texttt{mean}). Tests at the start ($\mathsf p>10$, $2\mathsf p'>20$, $e_1<0.03$, $e_2<0.12$) show that $P'$ and $P''$ are positive, which is used for monotonicity below. The groups of (N5) have the corresponding tests with their own errors (\texttt{Geometry}).
+\end{enumerate}
+
+\subsection{(N2) and (N3)}\label{app:N23}
+Files \texttt{orbits.h}, \texttt{grouped.h}, \texttt{scalar.cpp}, \texttt{trialfield.h}, \texttt{residual.h}. We write $\widehat P$ for the fitted function, $\widehat P'(t)=\mathsf p(2t-1)$, and
+\[\widehat J=\widehat P[a,t,b],\qquad\widehat F=1+\frac cS\widehat J,\qquad\widehat K=\frac{\widehat P'}{\sqrt{\widehat F}} ,\]
+where $S$ is always the \emph{true} slope, enclosed by the fitted one and $\pm e_1$. Bounds on third derivatives are available for $\widehat P$ only: nothing is known about a third derivative of the error $P-\widehat P$. So arguments by polynomial degree or by derivatives are applied to $\widehat P',\widehat J,\widehat F,\widehat K$, and the passage to the true functions is paid separately with $e_1,e_2$.
+\begin{enumerate}
+\item \emph{The factor.} With $\eta\in(0,\pi)$ let $\mathsf v=-\cos\eta$. On the orbit $2t-1=(1-d)\mathsf v-c=\mathsf v-d(\mathsf v+1-\mathsf s^2)$. By \eqref{eq:kernel} and \eqref{eq:master} the kernel of $M$ on a cell in $(\mathsf r,\mathsf s)$ is $\sin\beta_\theta(t)\sin\gamma_\theta(t')$ times
+\[\frac{15H^{3/2}\Pb}{2B(k)}\;\frac{(b-a)F_aF_b}{S}\,e^{4kHc/S}\;\frac{2\,\mathsf r\,\mathsf s}{\sin(\pi(1-Q))/d}\,d\mathsf r\,d\mathsf s .\]
+One factor $d$ of the Jacobian $2\mathsf r\mathsf s\,d$ is used to divide the sine.
+\item \emph{The divided deficit.} The quotient $(1-Q)/d$ must be bounded with a relative error up to the corner $d=0$, where its limit depends on $\mathsf s$. From $\Pb-\av K=\av{P'(\frac{1+\mathsf v}2)-P'(t)}+\av{P'(t)-K}$ and $P'-K=P'\cdot\frac{cJ_t}{S\sqrt{F_t}(1+\sqrt{F_t})}$ one has, exactly,
+\begin{equation}\label{eq:deficit}
+\begin{split}
+\mathsf D_Q:=\frac{\Pb(1-Q)}d={}&\bigl\langle(\mathsf v+1-\mathsf s^2)\,\mathsf p_1[\mathsf v,2t-1]\bigr\rangle\\
+&+(1-\mathsf s^2)\Bigl\langle\frac{P'(t)\,J_t}{S\sqrt{F_t}(1+\sqrt{F_t})}\Bigr\rangle,\qquad\mathsf p_1(\mathsf w)=P'\Bigl(\frac{1+\mathsf w}2\Bigr),
+\end{split}
+\end{equation}
+where $\mathsf p_1[\cdot,\cdot]$ is a divided difference. Replace $\mathsf p_1$ by $\mathsf p$ in the first term. The divided difference changes by at most $\frac12e_2$, and $\abs{\mathsf v+1-\mathsf s^2}\le2$, so the error is at most $e_2$. Put $\mathsf U(J)=J/(S\sqrt F(1+\sqrt F))$, $F=1+cJ/S$. Then $\mathsf U'=1/(2SF^{3/2})\in[0,1/2S]$. The error of the second term is therefore at most $\bigl(\sup\mathsf p\cdot\frac12e_2+e_1\sup J\bigr)/2S$, with $\sup J\le\frac12(\sup\widehat P''+e_2)$. Where $d$ is bounded away from zero the program also intersects with $(\Pb-\av K)/d$. It requires the enclosure to be positive on every cell.
+\item \emph{Quadrature in $\eta$.} The $\mathsf q\ge16$ equally spaced midpoints in $\eta$ integrate polynomials in $\mathsf v$ of degree at most $2\mathsf q-1$ exactly. The fitted first term of \eqref{eq:deficit} is such a polynomial. In the fitted second term replace $\mathsf U(\widehat J)$ by its tangent at the value $\widehat J_{\rm mid}$ at the middle of the orbit. The product with $\mathsf p$ has degree at most $19$. As $\mathsf U''=-3c/(4S^2F^{5/2})\le0$, the remainder has one sign and is at most $\frac{3c}{8S^2}(\widehat J-\widehat J_{\rm mid})^2$, with $\abs{\widehat J-\widehat J_{\rm mid}}\le\frac{b-a}{12}\sup\abs{\widehat P'''}$, since $\abs{\partial_t\widehat J}\le\frac16\sup\abs{\widehat P'''}$. So the exact mean and the sum differ from the same number by amounts in the same one-sided interval, and their difference is at most the length of that interval, once. This is the variable \texttt{var}, multiplied by the mean of $\mathsf p>0$. The errors of item 2 are added after it.
+\item \emph{Partial integrals.} $\theta$ needs $\int_0^\eta K$. Let $\mathsf g_i$ bound the $i$th derivative of $\widehat P'$ in $t$. With $\ell_1=c\mathsf g_2/6S$ and $\ell_2=c\mathsf g_3/12S$, which bound the first two derivatives of $\widehat F$, the first and second derivatives of $\widehat K$ in $t$ are at most
+\[\mathsf k_1=\mathsf g_1+\tfrac12\mathsf g_0\ell_1,\qquad\mathsf k_2=\mathsf g_2+\mathsf g_1\ell_1+\mathsf g_0(\tfrac34\ell_1^2+\tfrac12\ell_2).\]
+Hence $\abs{\partial_\eta^2\widehat K}\le\frac12(b-a)\mathsf k_1+\frac14(b-a)^2\mathsf k_2$. The average of $\widehat K$ over one of the $\mathsf q$ intervals differs from the midpoint value by at most $(\pi/\mathsf q)^2/24$ times this (\texttt{miderr}). Moreover
+\[\abs{K-\widehat K}\le\mathsf E_0=e_1+\frac{\mathsf g_0ce_2}{4S}\qquad(\texttt{uniform}).\]
+The computed midpoint value $K_{\rm mid}$ is an enclosure of the \emph{true} $K$ there. To pass from it to $\widehat K$ at the midpoint, and from the average of $\widehat K$ to that of $K$, costs $\mathsf E_0$ twice. So in units in which $\eta$ runs over an interval of length one, a full step is $(K_{\rm mid}\pm\texttt{miderr}\pm2\mathsf E_0)/\mathsf q$. Linear interpolation inside a step adds at most $\pi(b-a)\mathsf k_1/16\mathsf q^2+2\mathsf E_0/\mathsf q$ (\texttt{chord}): the first term is the chord error $\frac18(1/\mathsf q)^2\sup\abs{\partial\widehat K}$ with the derivative $\frac\pi2(b-a)\mathsf k_1$ in the unit variable. After division by $\Pb$ the partial integrals from the two ends enclose $\beta_\theta/\pi$ and $\gamma_\theta/\pi$. Neither is obtained by subtraction.
+\item \emph{Radial intervals.} The end points are binary numbers $t_i$ stored by the program (\texttt{Solve}, \texttt{Radial}): $i/m$ is rounded, the square of the result is rounded and moved down by one representable number, and $t_0=0$, $t_m=1$. So $t_i$ is close to $(i/m)^2$ but need not lie below it. Only this is used: the $t_i$ increase, and every step uses the same numbers. They then partition $[0,1]$. Their masses for $\nu$ are written without cancellation. With $R_i=\sqrt{P(t_i)}$,
+\[\nu([t_i,t_{i+1}])=\frac1{R_i}-\frac1{R_{i+1}}=\frac{(t_{i+1}-t_i)P[t_i,t_{i+1}]}{R_iR_{i+1}(R_i+R_{i+1})} .\]
+The first interval has infinite mass. On an orbit with $a>0$, $\mathsf r\mathsf s\,\nu([a,b])\le\mathsf r\mathsf s/\sqrt{P(a)}\le(\frac12\inf P')^{-1/2}\le\texttt{v0}^2$, because $a=\frac12\mathsf r^2\mathsf s^2$. The constant \texttt{v0} is computed with the lower bound $\inf\mathsf p-e_1$ of $\inf P'$. The orbits with $a=0$ are a null set.
+\item \emph{Upper test in groups} (\texttt{group}, upper direction). For two different groups the Hilbert--Schmidt norm of the block of one orbit is the product of the norms of the two sine factors on the groups. For a diagonal block that product is still an upper bound: $\sin\beta_\theta/\sin\gamma_\theta=\sin(Q\theta)/\sin(Q(\pi-\theta))$ increases with $\theta$, its derivative having the sign of $\sin\pi Q>0$, so the ordered product $\sin\beta_\theta(t)\sin\gamma_\theta(t')$ with $t\le t'$ is the smaller of the two possible products. Integration over an orbit cell uses the triangle inequality for the norm of each block. Let $\mathsf z=\mathsf r\mathsf s$, and let $\bar{\mathsf z}$ be its exact mean over the cell, the product of the midpoints (\texttt{avg}). A block contributes the cell mean of $\mathsf z\,\mathsf L\mathsf R$ times the bound of the other factors, where $\mathsf L,\mathsf R$ are the norms of the two sine factors. By the Cauchy--Schwarz inequality this mean is at most the root of the product of the means of $\mathsf z\mathsf L^2$ and $\mathsf z\mathsf R^2$. In a group that contains the first radial interval, $\mathsf z\mathsf L^2$ is at most $\texttt{v0}^2$ times the squared bound of the sine there, plus $\mathsf z$ times the regular part, whose mean is $\bar{\mathsf z}$ times that part. The program factors out $\bar{\mathsf z}$, which explains the division by \texttt{avg.a}. The result is a nonnegative matrix $\mathsf m$ whose entries dominate the Hilbert--Schmidt norms of the blocks. So $\norm M_2^2\le\sum\mathsf m_{ii'}^2$.
+\item \emph{Lower test in groups} (\texttt{group}, lower direction). The trial functions are the positive functions $1$ on the groups of radial intervals, without the first interval, divided by \emph{upper} bounds of their norms, so their exact norms are at most one. The matrix entries are lower bounds: a radial interval counts only if it lies inside every orbit of the cell. If $\mathsf l_i,\mathsf r_i$ are the lower bounds of the two sine factors times the mass of the interval $i$, the diagonal entry is $\sum_i(2\sum_{i'<i}\mathsf l_{i'}+\mathsf l_i)\mathsf r_i$: both triangles, and the interval with itself once. There the ordered product is at least the product of the two lower bounds. For a nonnegative vector $\mathsf u$, $\mathsf u\cdot\mathsf m\mathsf u/\mathsf u\cdot\mathsf u$ is then a lower bound of $\norm M$.
+
+The grids in $(\mathsf r,\mathsf s)$, the numbers of radial intervals, nodes $\mathsf q$ and groups are: at $k=\kmin$, lower test, $384\times256$, $768$, $32$, $96$; at $k=\kmin$, upper test, $384\times240$, $768$, $16$, $96$; at $k=\khi$, upper test, $640\times448$, $1280$, $32$, $128$.
+\item \emph{The trial field} (\texttt{trialfield.h}). The field $g$ is given by a function $\Omega(t)$ with $\Omega\,dt=g\,d\nu$. Here $\Omega=\varrho_t\,\mathsf p_\Omega(2\varrho_t-1)$ with $\varrho_t=(1-t)/(1+t)$ and a polynomial $\mathsf p_\Omega$ of degree ten. The program tests $\mathsf p_\Omega>0$, so $\Omega>0$ on $[0,1)$ and $\Omega(1)=0$. As $d\nu/dt=P'/2P^{3/2}$, $\norm g^2=\int\Omega^2\,(2P^{3/2}/P')\,dt$, which is enclosed on $262\,144$ intervals. At $k=\khi$ the quotient and the residual concern the same field. The profile is integrated with steps $1/16384$ for the first and $1/8192$ for the second, and both enclose the same functions.
+\item \emph{The quotient} (\texttt{scalar.cpp}). $\av{g,Mg}$ is twice the integral over $t<t'$. All quantities on a cell are represented as $\mathsf c+\mathsf xX+\mathsf yY+\mathsf zZ$ with $X,Y,Z\in[-1,1]$ the scaled positions in $\mathsf r,\mathsf s,\eta$. The coefficients are intervals and may vary with the position inside them. For an increment $\mathsf d$ from the centre $\mathsf c$ the second-order remainders, added to $\mathsf c$, are: for a product the product of the two increments; for the reciprocal $\mathsf d^2/(\mathsf c^2(\mathsf c+\mathsf d))$; for the root $-\mathsf d^2/(8\xi^{3/2})$ and for the exponential $\frac12\mathsf d^2e^\xi$, with $\xi$ in the range; for the sine at most $\frac12\mathsf d^2$, with $\mathsf d$ counted from the expansion point. The integral of $\mathsf zZ$ over a cell in $\eta$ is zero for a constant coefficient. So integration in $\eta$ (\texttt{mean}) drops the midpoint of $\mathsf z$, adds its half-width to $\mathsf c$, and keeps $\mathsf x,\mathsf y$. The final integration over the cell (\texttt{average}) does the same for all three.
+
+A partial integral up to a position $Z$ inside a cell in $\eta$ (\texttt{part}) contains
+\[\tfrac12\int_{-1}^Z\mathsf zZ'\,dZ'=\tfrac14\mathsf z\,(Z^2-1),\qquad\tfrac14(Z^2-1)\in[-\tfrac14,0]\]
+for constant $\mathsf z$, and the opposite sign for the integral from $Z$ to $1$. The variation of $\mathsf z$ is already in the constant term of \texttt{mean}, multiplied by the length covered. The products from two different cells in $\eta$ are, for fixed $(\mathsf r,\mathsf s)$, exact products of integrals; the means in $\mathsf r,\mathsf s$ are taken afterwards. On the same cell the full ranges of both factors are used; the doubled triangle has area one in normalised units. The grids in $(\mathsf r,\mathsf s)$ are $384\times256$ at $k=\klo$ and $448\times304$ at $k=\khi$, with $384$ and $448$ cells in $\eta$.
+\item \emph{The residual} (\texttt{residual.h}). For $t$ in the radial interval $i\ge1$ the program encloses $(Mg)(t)=\int(\text{kernel})\,\Omega\,dt'$ in an interval $\mathsf I_i$. The integrals of $\Omega$ over the radial intervals are enclosed with $16$ subdivisions. Sums from the left and from the right include the interval $i$ itself once. An orbit cell that covers the interval only partly contributes the lower bound $0$. Since $g=\Omega\cdot2P^{3/2}/P'$, the contribution to $\norm{(M-1)g}^2$ is at most $\nu(i)\sup\abs{\mathsf I_i-2\Omega P^{3/2}/P'}^2$. On the first interval the mass is infinite, and no pointwise bound is used. For each orbit the \emph{norm} of the output on this interval is taken first: with $\mathsf z=\mathsf r\mathsf s$ it is at most $\texttt{v0}/\sqrt{\mathsf z}$ times the bound of the sine. Multiplied by the factor $\mathsf z$ of the orbit measure this leaves $\sqrt{\mathsf z}$, whose mean over a cell is at most $\sqrt{\bar{\mathsf z}}$ (\texttt{root(avg)}). To this sum the norm of $g$ on the interval, at most $(t_1\sup\Omega^2\sup2P^{3/2}/P')^{1/2}$, is added, and the result is squared. The whole sum is divided by $\norm g^2$. The grid is $1728\times1152$, with $3456$ radial intervals and $\mathsf q=64$.
+\item \emph{Conclusion at $k=\khi$.} Let $g$ be a unit vector, $\varrho=\av{g,Mg}$ and $\mathsf B\ge\norm M_2^2$. The compression of $M$ to $g^\perp$ has norm at most $\mathsf c_0=(\mathsf B-\varrho^2)^{1/2}$. The off-diagonal part is the component of $(M-1)g$ orthogonal to $g$. If $\mathsf c_0<\ell<1$ and $\varrho+\norm{(M-1)g}^2/(\ell-\mathsf c_0)<\ell$ then $\ell-M>0$. With $\ell=0.999$ and \eqref{eq:resnum}, $1.30628-0.99541^2=0.3154389319<0.58^2$, and the left side is at most $2092467/2095000<0.999$. The check is made in exact fractions (\texttt{checks.py}).
+\end{enumerate}
+
+\subsection{(N4)}\label{app:N4}
+Files \texttt{cover.cpp}, \texttt{slope.h}. A slab $\abs{k-k_c}\le1/256$ is cut into $32$ pieces, so that a piece has half-width $1/8192$.
+\begin{enumerate}
+\item \emph{First variation} (\texttt{Band}). With a dot for $\partial_k$ at fixed $x$, $\dot{\mathsf w}$ solves $\dot{\mathsf w}''=-\mathsf G\dot{\mathsf w}-x\,\partial_k\mathsf f$. With $\mathsf y=\dot{\mathsf w}/x$ and $\mathsf b=B'(k)/B(k)$,
+\begin{gather*}
+\partial_k\mathsf f=\frac{Y\mathsf G-(\frac52+k\mathsf b)\mathsf f}k,\qquad\partial_k\mathsf G=\mathsf f+k\partial_k\mathsf f-\mathsf b(\mathsf G-k\mathsf f),\\
+\partial_k^2\mathsf f=\frac{Y\partial_k\mathsf G-(\mathsf b+k\mathsf b')\mathsf f-(\frac72+k\mathsf b)\partial_k\mathsf f}k .
+\end{gather*}
+The recurrence of the $b_i$ gives $sB'+\frac52B=\frac52+sB$. Hence
+\[\mathsf b=1-\frac5{2k}\Bigl(1-\frac1{B(k)}\Bigr),\qquad\mathsf b'=\frac52\Bigl(\frac{1-1/B(k)}{k^2}-\frac{\mathsf b}{kB(k)}\Bigr).\]
+As $\abs{\partial_k\mathsf f}\le\mathsf f\le1$, the energy argument of Appendix~\ref{app:N1} gives $\abs{\dot{\mathsf w}'}\le x^2/2$, and integration gives $\abs{\dot{\mathsf w}}\le x^3/6$. The Taylor step uses, by differentiation of the equation in $x$,
+\[\dot{\mathsf w}'''=-\mathsf G\dot{\mathsf w}'-Y_x\bigl(\mathsf j\dot{\mathsf w}+x\,\partial_k\mathsf G\bigr)-\partial_k\mathsf f .\]
+Its ranges on the step start from the a priori bounds and are intersected three times with the integrated equation. Each result is an enclosure, whether or not the iteration converges.
+\item \emph{Second variation.} $\ddot{\mathsf w}''+\mathsf G\ddot{\mathsf w}=-x(\mathsf j\mathsf y^2+2\,\partial_k\mathsf G\,\mathsf y+\partial_k^2\mathsf f)$. The energy argument bounds $\abs{\ddot{\mathsf w}'}$ and $\abs{\ddot{\mathsf w}}/x$ by the integral of the absolute value of the right side (\texttt{sec}). This, times the half-width of the piece, bounds the change of $\mathsf y$ and $\dot{\mathsf w}'$ from the centre of the piece. Here too three intersections start from the a priori bounds. The derivative of $\mathsf A$ is a mean: $\dot{\mathsf A}=\int_0^1(\partial_k\mathsf f+\mathsf G\mathsf y)\,t^2dt$ lies in one third of the hull of all values of the integrand found so far (\texttt{daUpper}). Away from the centre this is intersected with $\dot{\mathsf A}=(\mathsf y-\dot{\mathsf w}')/z$, which follows from $\mathsf w'=Y-z\mathsf A$. Higher derivatives in $z$ are formed and used only where $z>1$, which is tested.
+\item \emph{The dilation.} Let $\mathsf D=e^{\sigma(k-k_c)}$, $P=\mathsf DP_n$, $H=\mathsf DH_n$. It is enclosed with $1+\mathsf x\le e^{\mathsf x}\le1/(1-\mathsf x)$ for $\abs{\mathsf x}<0.005$. Then $Q,F_t,\theta,Hc/S$ are the same for $(P_n,H_n)$. The kernel on $L^2(dt)$ has the factor $H^{3/2}\Pb/S$, of degree $\frac32$ in $\mathsf D$, and two factors $(d\nu/dt)^{1/2}=(P'/2P^{3/2})^{1/2}$, each of degree $-\frac14$. The program forms $S,J_t,\Pb,H$ and $\nu$ from $P_n,H_n$. Then one factor $\mathsf D$ remains, and it is restored (\texttt{pp.U*dilation}). So, in the notation of Section~\ref{sec:computation}, $\mathsf L,\mathsf R$ are formed with the measure of $P_n$ and $\mathsf F$ is
+\begin{equation}\label{eq:Feff}
+\mathsf F=\mathsf D\cdot\frac{15H_n^{3/2}\Pb}{2B(k)}\,\frac{(b-a)F_aF_b}{S}\,\frac{e^{4kH_nc/S}}{\sin\pi Q},\qquad S,F_t,\Pb\text{ from }P_n .
+\end{equation}
+This is $\mathsf D^{-1/2}$ times the factor formed with the physical profile.
+\item \emph{The derivative of the inverse function.} Put $\tau_H=\dot H/H$, $\mathsf f_*=\partial_kh-\tau_Hh$ and $\mathsf R=\mathsf f_*/(-h')$, so $\partial_kP=\mathsf R(P)$. As $h'(C)=0$, $\dot H=\partial_kh(C)$, and both $\mathsf f_*$ and $h'$ vanish at $C$. For a function $\mathsf g$ of $z$ let $\mathsf D_j[\mathsf g](z)=(j+1)\int_0^1\varsigma^j\mathsf g(C+\varsigma(z-C))\,d\varsigma$. Dividing by $z-C$ and differentiating under the integral,
+\begin{gather*}
+\mathsf R=\frac{\mathsf D_0[\mathsf f_*']}{\mathsf D_0[q]},\qquad
+\mathsf R_z=\frac{\mathsf D_1[\mathsf f_*'']-\mathsf D_1[q']\mathsf R}{2\mathsf D_0[q]},\\
+\mathsf R_{zz}=\frac{\frac13(\mathsf D_2[\mathsf f_*''']-\mathsf D_2[q'']\mathsf R)-\mathsf D_1[q']\mathsf R_z}{\mathsf D_0[q]},\qquad
+(2t-1)^2=\frac{(z-C)^2}H\bigl(\mathsf D_0[q]-\tfrac12\mathsf D_1[q]\bigr).
+\end{gather*}
+The factors $\frac12$ and $\frac13$ come from $\int_0^1\varsigma^jd\varsigma$. If $\alpha\in[0,1]$ is the ratio of the distances from $C$ of the last cut and of a point beyond it, substitution shows that $\mathsf D_j$ at the new point is $\alpha^{j+1}$ times its old value plus $1-\alpha^{j+1}$ times an average over the new segment (\texttt{Avg::combine}). This is linear in the weight. The hull of the old enclosure and of the one joined with the range over the whole new cell therefore covers all points between two cuts (\texttt{inspect}). Beyond a distance $8$ from $C$ inside, and $24$ outside, the quotients are evaluated directly, with $\mathsf R_z=(\mathsf f_*'-q\mathsf R)/(-h')$ and $\mathsf R_{zz}=(\mathsf f_*''-q'\mathsf R-2q\mathsf R_z)/(-h')$.
+\item \emph{First exit.} $\partial_kP_n'=(\mathsf R_z-\sigma)P_n'$ and $\partial_kP_n''=(\mathsf R_z-\sigma)P_n''+\mathsf R_{zz}\mathsf D(P_n')^2$. Consider the closed box $\sup_t\abs{P_n'-P_n'(k_c)}\le3/256$, $\sup_t\abs{P_n''-P_n''(k_c)}\le8/256$. On these enlarged ranges the program verifies the strict bounds $\abs{\partial_kP_n'}<3$, $\abs{\partial_kP_n''}<8$ in all pieces. Suppose that the box is left inside the slab, and let $k_1$ be the depth nearest to $k_c$ at which its boundary is reached. On the segment from $k_c$ to $k_1$ the strict bounds hold. Integrating them over a length of at most $1/256$ gives values strictly inside the box at $k_1$, a contradiction, also if $k_1$ is an end of the slab. So the box is not left. The same loop encloses the errors $\mathsf e_1',\mathsf e_2'$ of a second polynomial for $\partial_kP_n'$ and of its derivative for $\partial_kP_n''$ (\texttt{ep}, \texttt{ed}).
+\item \emph{The derivative of the divided deficit} (\texttt{Jet::point}, \texttt{finish}). A bound on an error cannot be differentiated. What is differentiated is the exact identity \eqref{eq:deficit} for $P_n$. Let $\mathsf X=\partial_kP_n$, $\xi=\mathsf X[a,b]/S$, $\mathsf H_t=(\mathsf X[a,t,b]-J_t\xi)/S$, so that $\partial_k(J_t/S)=\mathsf H_t$ and $\dot F_t=c\mathsf H_t$; let $\mathsf m_*=\av{\mathsf X'(\sin^2\frac\eta2)}/\Pb$ and $\mathsf x_1(\mathsf w)=\mathsf X'(\frac{1+\mathsf w}2)$. As $\frac{\mathsf j_*}{\sqrt F(1+\sqrt F)}$ with $F=1+c\,\mathsf j_*$ has the derivative $\frac12F^{-3/2}$ in $\mathsf j_*$,
+\begin{equation}\label{eq:deficitdot}
+\begin{split}
+\dot{\mathsf D}_Q={}&\bigl\langle(\mathsf v+1-\mathsf s^2)\,\mathsf x_1[\mathsf v,2t-1]\bigr\rangle\\
+&+(1-\mathsf s^2)\Bigl\langle\frac{\mathsf X'(t)J_t}{S\sqrt{F_t}(1+\sqrt{F_t})}+\frac{P_n'(t)\,\mathsf H_t}{2F_t^{3/2}}\Bigr\rangle,\qquad
+\partial_k\log(1-Q)=\frac{\dot{\mathsf D}_Q}{\mathsf D_Q}-\mathsf m_* .
+\end{split}
+\end{equation}
+At $d=0$ the last expression is read as the derivative of $\log\frac{1-Q}d$, which equals it for $d>0$ since $d$ does not depend on $k$. The first mean is computed from the second polynomial, exactly by quadrature, with an error of at most $\mathsf e_2'$ for the reason given for \eqref{eq:deficit}. In the second mean no property of polynomials is used: the integrand is enclosed over each whole interval in $\eta$, not only at the nodes. These are the variables \texttt{D1}, \texttt{D2}, \texttt{gaprate}.
+\item \emph{The logarithmic derivative of the factor} (\texttt{Jet}). Let $\mathsf e_0=4kH_nc/S$, with $S$ formed from $P_n$. From \eqref{eq:Feff}, where $H_n$ has the logarithmic derivative $\tau_H-\sigma$,
+\begin{multline*}
+\frac{\dot{\mathsf F}}{\mathsf F}=\tfrac32\tau_H-\tfrac12\sigma-\mathsf b+\mathsf m_*+\mathsf e_0\Bigl(\frac1k+\tau_H-\sigma-\xi\Bigr)-\xi\\
++c\Bigl(\frac{\mathsf H_a}{F_a}+\frac{\mathsf H_b}{F_b}\Bigr)-\pi(1-Q)\cot(\pi(1-Q))\,\partial_k\log(1-Q).
+\end{multline*}
+The term $-\frac12\sigma$ is $\sigma-\frac32\sigma$: the first from $\mathsf D$, the second from $H_n^{3/2}$. The derivative of $\log(d\nu/dt)^{1/2}$ for $P_n$ is $\frac12\mathsf X'/P_n'-\frac34\mathsf X/P_n$ (\texttt{vs}). The angles are $\beta_\theta=\Pb^{-1}\int_0^\eta K\,d\eta$ and $\gamma_\theta=\Pb^{-1}\int_\eta^\pi K\,d\eta$. The integrand of both has the derivative
+\[\partial_k\frac K{\Pb}=\frac{\mathsf X'-P_n'\bigl(\mathsf m_*+c\mathsf H_t/2F_t\bigr)}{\Pb\sqrt{F_t}} .\]
+(The derivative of $\theta$ itself would have a further term from $1/Q$.) It can have either sign. So $\dot\beta_\theta$ and $\dot\gamma_\theta$ on a range of $\eta$ are enclosed by the hull of the partial integrals at the two ends and at every grid point between them, in units of $\pi$, which \texttt{Jet::push} restores.
+\item \emph{The majorant.} With $\tau=2$ and $\mathsf Y=1+2\dot{\mathsf F}/\mathsf F+4\,(\frac12\mathsf X'/P_n'-\frac34\mathsf X/P_n)$ the two factors $\mathsf L+2\tau(\dot{\mathsf L}+\frac{\dot{\mathsf F}}{2\mathsf F}\mathsf L)$ and $\mathsf R+\dots$ of Section~\ref{sec:computation} are $(d\nu/dt)^{1/2}$ times $\mathsf Y\sin\beta_\theta+4\cos\beta_\theta\,\dot\beta_\theta$ and $\mathsf Y\sin\gamma_\theta+4\cos\gamma_\theta\,\dot\gamma_\theta$. On a radial interval the program takes the supremum of these trigonometric expressions and multiplies it by the $L^2(dt)$ norm of $(d\nu/dt)^{1/2}$ on the part of the interval that belongs to the orbit. The latter function is unbounded on the first interval, where the constant \texttt{v0} is used with $\sqrt{\mathsf r\mathsf s}$ as in Appendix~\ref{app:N23}. By the Cauchy--Schwarz inequality the products bound the blocks, for either order of $t,t'$. \texttt{Result::mul} multiplies a vector by the symmetric matrix, counting each diagonal block once for each of the two nonnegative kernels. The final test is the row quotient of the sum of the two symmetric matrices with a positive vector (\texttt{Solve::sweep}). The twelve iterations only choose this vector. The grid in $(\mathsf r,\mathsf s)$ is $272\times176$, with $512$ radial intervals and $64$ nodes.
+\item \emph{Transfer.} The program tests that $e_1,e_2$ at $k_c$ and the range of $H_n$ on the slab lie strictly inside the intervals listed in \texttt{profiles.h}, and \texttt{checks.py} tests this again from the records. The programs for (N5) use this list. The file \texttt{polynomials.h} contains only choices: the rate $\sigma$ and the two polynomials.
+\end{enumerate}
+
+\subsection{(N5)}\label{app:N5}
+Files \texttt{geometry.h}, \texttt{radial.h}, \texttt{finite.h}, \texttt{sweep.cpp}, \texttt{mid.cpp}. The estimates are applied to $g\in\mathcal Z_x$. After \eqref{eq:subtract} the forms are bounded on all of $L^2(\nu)$. \emph{The coordinates $\mathsf r,\mathsf s$ of the last two parts are no longer used.} As in Section~\ref{sec:exclusion}, $s=\sqrt{2a}$ and $v=(b-a)/(1-2a)$, both in $[0,1]$, so that
+\[a=\tfrac12s^2,\qquad 1-2a=1-s^2,\qquad ds\,db=(1-s^2)\,ds\,dv .\]
+\begin{enumerate}
+\item \emph{Common profile} (\texttt{Geometry}). In a group of slabs the middle slab gives the polynomial. For slab $j$ the program chooses a positive binary number $\mathsf s_j$, the rounded quotient of the constant coefficients of the two polynomials, and divides the profile and $H_n$ of that slab by it. The errors are at most the ranges of the difference polynomials, enclosed on $256$ intervals, plus $(e_1+3/256)/\mathsf s_j$ and $(e_2+8/256)/\mathsf s_j$. The total dilation is $\mathsf D=\mathsf s_je^{\sigma(k-k_c)}$. The weight $\Wt$ has degree $\frac32$ in $\mathsf D$, and $\nu$ has degree $-\frac12$. If $\nu=\mathsf D^{-1/2}\nu_n$, then $g=\mathsf D^{1/4}g_n$ carries the fields unitarily to $L^2(\nu_n)$, and $\abs{\av{g,\sigma}_\nu}^2=\mathsf D^{-1/2}\abs{\av{g_n,\sigma}_{\nu_n}}^2$. So for the common measure the \emph{transported form weight} is $\mathsf D$ times the weight formed with the rescaled profile (\texttt{U}). The factor $\Pb^2/H$ in \eqref{eq:rest} is itself of degree one (\texttt{cap}).
+\item \emph{The constant $C_1$} (\texttt{central}, \texttt{corner}). Multiplying the identity for $P''''$ in Section~\ref{sec:computation} by $V'(P)^3$ gives
+\[\bigl(V'(P)^4P'''\bigr)'=V'(P)^3\,\mathcal R,\qquad\mathcal R=-3qP''^2+6(-q')P'^2P''-q''P'^4 ,\]
+and $(V'(P)^4)'=4V'(P)^3qP'$. As $V'(P)$ has the sign of $t-\frac12$, the measure $d(V'(P)^4)$ is positive in the direction away from $t=\frac12$ on either side. So $P'''(t)$ is an average of $\mathcal R/(4qP')$ over the points between $\frac12$ and $t$. The program bounds this quotient for $\abs{t-\frac12}\le\frac1{32}$ in steps of $1/16384$, and bounds $(P''(\frac12+v)-P''(\frac12-v))/(2v)$ directly for larger $v$. The smaller of the two is $c_1$, and $C_1=c_1/(4\Pb)$. This is done for each slab separately, and a group uses the least of the values and $1$.
+\item \emph{The mean of $K$} (\texttt{Orbit::mean}). The true $J_t$ is not a polynomial, and enclosing $K$ at $16$ nodes does not by itself bound its mean. The program encloses the means of two functions of polynomials between which $K$ lies. Let $\mathsf p=\widehat P'$, let $e_1,e_2$ be the errors for the group, and let $\phi=c/S$ with the true $S$. Put
+\[K_\pm=\frac{\mathsf p\pm e_1}{\sqrt{1+\phi(\widehat J\mp\frac12e_2)}} .\]
+As $\abs{P'-\mathsf p}\le e_1$ and $\abs{J_t-\widehat J}\le\frac12e_2$, and as $\mathsf p>e_1$ and $\widehat J>\frac12e_2$ are tested, $K_-\le K\le K_+$ on the whole orbit. At a node the interval computed for $K$ contains $K_-$ and $K_+$. Expand $(\cdot)^{-1/2}$ in $K_+$ to second order about its own value at $\widehat J_{\rm mid}-\frac12e_2$, and in $K_-$ about its value at $\widehat J_{\rm mid}+\frac12e_2$. In both the increment is $\phi(\widehat J-\widehat J_{\rm mid})$, at most $\phi\,\mathsf d_J$ with $\mathsf d_J=\frac{b-a}{12}\sup\abs{\widehat P'''}$. The numerator of degree $10$ times the second-order polynomial, of degree at most $18$, has degree at most $28<32$, so the $16$ nodes integrate it exactly. Let
+\[F_-=1+\phi\Bigl(\max\bigl\{\tfrac12\inf\widehat P'',\,\widehat J_{\rm mid}-\mathsf d_J\bigr\}-\tfrac12e_2\Bigr)\ge1,\qquad\mathsf d=\phi\,\mathsf d_J/F_- .\]
+This is a lower bound of the argument of both roots on the orbit. The third derivative of $(1+\mathsf x)^{-1/2}$ gives the remainder $\frac5{16}F_-^{-1/2}\mathsf d^3\sup(\mathsf p+e_1)\le\frac5{16}\mathsf d^3\sup(\mathsf p+e_1)$. It is charged twice, for the integral and for the sum. So $\av{K_\pm}$, and with them $\av K$, lie in the computed interval. No derivative of the error $P-\widehat P$ is used.
+\item \emph{Lower bound of $Q_b$} (\texttt{Orbit::deriv}). Fix $\mathsf v_\eta=\sin^2(\eta/2)$, so that $t=a+\mathsf v_\eta(b-a)$ moves with $b$. As $S_b=P[a,b,b]=J_b$,
+\[\frac{dF_t}{db}=-\frac{F_bJ_t}S+\frac cS\frac{dJ_t}{db},\]
+and $\Pb Q_b$ is the mean of
+\[\frac{\mathsf v_\eta P''(t)}{\sqrt{F_t}}+\frac K{2F_t}\Bigl(\frac{F_bJ_t}S-\frac cS\,\frac{dJ_t}{db}\Bigr).\]
+The ranges on $16$ intervals of $\eta$ are used. The derivative $dJ_t/db$ contains third derivatives of $P$, for which the fit has no error bound. For the error $\mathsf E=P-\widehat P$ one uses instead the identity
+\begin{equation}\label{eq:thirdfree}
+(b-a)\frac{d}{db}\mathsf E[a,t,b]=\mathsf E[t,b,b]+\mathsf v_\eta\mathsf E[t,t,b]-\mathsf v_\eta\mathsf E[a,t,t]-\mathsf E[a,t,b].
+\end{equation}
+It follows from $\partial_b\mathsf E[a,t,b]=\mathsf E[a,t,b,b]$, $\partial_t\mathsf E[a,t,b]=\mathsf E[a,t,t,b]$ and the recursion $(b-a)\mathsf E[a,t,b,b]=\mathsf E[t,b,b]-\mathsf E[a,t,b]$, $(b-a)\mathsf E[a,t,t,b]=\mathsf E[t,t,b]-\mathsf E[a,t,t]$. Each divided difference on the right is at most $\frac12e_2$ in absolute value, so the error of $dJ_t/db$ is at most $e_2(1+\mathsf v_\eta)/(b-a)$. The polynomial part is differentiated exactly: \texttt{db} holds the derivatives of the coefficients at fixed $t$, and the term with $2\mathsf v_\eta$ adds the motion of $t$.
+\item \emph{Short orbits} (\texttt{small}). If $b-a$ may vanish on the cell or if the bound just described is less than $0.3$, then for $b<0.61$ the program also uses
+\[Q_b\ge\frac{\sqrt H}{\Pb}\,P'(b)\,\frac{\mathsf D_-}{4\Phi^{3/2}},\qquad\Phi\ge-h[z_-,z,z_+],\quad\mathsf D_-\le-q'\ \text{on the orbit},\]
+and keeps the larger value. Indeed $Q=2\sqrt H\,\av{(-h[z_-,z,z_+])^{-1/2}}/\Pb$ by \eqref{eq:Tdd}. The divided difference $-h[z_-,z,z_+]$ is the integral of $q$ over a simplex, and moving $z_+$ at fixed $\mathsf v_\eta$ gives $q'$ the weight whose integral is $(1+\mathsf v_\eta)/6$, with mean $\frac14$ over $\eta$. One may take $\Phi=\frac12q(z_-)$, as $q$ decreases. By $-\mathsf A_z\ge\frac1{10}\mathsf G\mathsf A$ one has $-q'\ge\frac3{20}\mathsf G\mathsf A$, which decreases in $z$, so $\mathsf D_-$ is this quantity at the outer turning point. A cell with no positive lower bound stops the program.
+\item \emph{The function $A(a,b)$.} The quotient in \eqref{eq:Aab} is bounded in the form
+\[b\,s\,\frac{R(t)^{-1}-R(b)^{-1}}{b-t}=\frac s{R(t)}\,\frac{P[t,b]}{P[0,b]}\,\frac{R(b)}{R(b)+R(t)},\qquad\frac s{R(t)}\le\sqrt{\frac2{P[0,a]}} ,\]
+which stays finite at the centre, where the last quotient is replaced by its bound $1$. So $bA$ is bounded: in the first term of \eqref{eq:Aab} the factor $b$ stands beside $1/Q$, in the second beside the lower bound of $Q_b$. Going through the cells of a column from $v=1$ downwards gives the suprema of $A$ and of $bA$ over larger $b$. The product $\Wt\Ab$ is bounded by $\Wt$ times the first, or by $\Wt/b$ times the second; both are valid, since $b\le b'$. Where $b$ can vanish, only the second is used, with $(b-a)/b\le1$ in $\Wt/b$ (\texttt{Mesh}, variables \texttt{amax}, \texttt{bmax}, \texttt{gauge}). The large number stored for $A$ in this case is not used in a bound.
+\item \emph{Phases} (\texttt{Phase}). They are enclosed as in Appendix~\ref{app:N23}, with $32$ intervals in $\eta$ and the errors of the group. The value formed from the polynomials at a midpoint represents $\widehat K$, so $\mathsf E_0$ is charged once here. At the fraction $\mathsf t$ of an interval the chord error is at most $\pi(b-a)\mathsf k_1\mathsf t(1-\mathsf t)/(4\cdot32)$, in units of the mean of $K$ over an interval; the errors of the fit on the two sides are $\mathsf t\mathsf E_0$ and $(1-\mathsf t)\mathsf E_0$ and are contained in the midpoint enclosure. The phase is the left integral divided by the sum of the left and the right one. It increases with the first and decreases with the second, which gives its end points. For the sine a range is split at an integer multiple of $\pi$; a range that is longer gets $[-1,1]$.
+\item \emph{Radial blocks} (\texttt{Radial}, \texttt{Sines::vec}). Each radial interval outside the first receives as reference mass $\mathsf w_i$ an upper bound of its mass for all depths of the group. On such an interval the reference measure may be taken as a constant multiple, at least one, of the exact one, as in Section~\ref{ssec:finite}. The factor $s$ of $da\,db=s\,ds\,db$ is included in the vectors as $\sqrt{s_+}$, with $s_+$ the upper end of the column of the orbit whose harmonic is paired. The same $s_+$ is used for the subtracted reference, even if the reference belongs to another column, since $m$ is free. This only enlarges a positive weight after the subtraction. In a block with $\mathsf W=\sum\mathsf w_i$ let the sine lie in $\mathsf z_i\pm\mathsf b_i$ on interval $i$, and $\bar{\mathsf z}=\sum\mathsf w_i\mathsf z_i/\mathsf W$. The coefficient on the normalised constant is $\sqrt{s_+\mathsf W}\,\bar{\mathsf z}$ up to $\sqrt{s_+/\mathsf W}\sum\mathsf w_i\mathsf b_i$. The norm of the rest is at most the root of $s_+\sum\mathsf w_i(\abs{\mathsf z_i-\bar{\mathsf z}}+\mathsf b_i)^2$, because the projection on constants gives the least distance.
+\item \emph{The inner interval} (\texttt{inside}). For $0\le t\le t_1$, $\abs{\sin j\theta}\le j\theta$, and $\theta\le\varrho_K\eta$, where $\varrho_K$ is $\sup P'$ on $[0,t_1]$ divided by a lower bound of $\av K$; two such bounds are formed, the least value of $K$ and $Q\Pb$. With $\eta=2\arcsin\sqrt{\mathsf v_\eta}\le\pi\sqrt{\mathsf v_\eta}$ and $\mathsf v_\eta\le t/(b-a)$ this gives $\theta^2\le(\pi\varrho_K)^2t/(b-a)$. As $P''>0$ gives $P(t)\ge P'(0)t$, $\int_0^{t_1}t\,d\nu\le\sup P'\sqrt{t_1}/P'(0)^{3/2}$. The product, times $j^2s_+$, bounds the squared norm of the vector on this interval. The function returns $0$ at once if $a\ge t_1$ on the whole cell, however short the orbits are. Only if the cell may meet the inner interval \emph{and} $b-a$ may vanish on it is there no such bound. Then the function returns $-1$ and no division takes place. A reference of this kind is not used, that is, $m=0$. An orbit of this kind enters no matrix: its weight times $\mathsf V\ge s\norm{\sigma_j}^2$ is added to \texttt{discard}. A matched part that has already been charged to \texttt{strip} (item 11) stays there.
+\item \emph{The reference orbit} (\texttt{Finite::run}). All cells with the same interval of $s$ use one reference vector, enclosed over a set of orbits that contains the partner of every orbit of the cells. For matched orbits this set has the same $s$ and the hull of those intervals of $v$ whose range of $Q$ meets the interval of $y$. If the interval of $y$ is given by an interval of $s_0$, the partner of an orbit has the first coordinate $\min(s,s_0)$: a matched orbit has $s\le s_0$ and a partner with the same $s$, and a missed one has $s>s_0$ and the cutoff orbit at $s_0$ as its partner. For $s\in[l,r]$, $s_0\in[l',r']$ this lies in $[\min(l,l'),\min(r,r')]$, which is the interval used. The second coordinate then runs up to $1$ if orbits may miss. The one vector encloses the partners of all orbits of the cells, although these may differ from orbit to orbit. Equality $s=s_0$ concerns a null set. If no cell of a column meets the interval of $y$, then by continuity none of its orbits is matched. The column is then passed over if only matched orbits are to be counted, and the reference is the cutoff orbit alone if orbits may miss. The multiple $m$ in \eqref{eq:subtract} may be any real number. The program chooses it by an ordinary projection, or $0$ if that is cheaper, and the bound is valid for every choice.
+\item \emph{Mixed cells and scalar alternatives.} For missed orbits $y^2/(y+Q)$ is taken at the largest $y$ and the least $Q$, and $(a-a_0)(1-a-a_0)$, which increases in $a$ and decreases in $a_0$, at the least $a$ and the largest $a_0$. The integral $r_1$ in \eqref{eq:miss1} is the sum of the lower bounds of $Q_b$ over the cells beyond (\texttt{near}). Let a cell possibly contain both kinds of orbits. The program computes a lower bound of $1-Q^2/y^2$ (\texttt{den}). If it is positive, then the length in $b$ divided by it bounds the integral over the \emph{whole} cell, and the maximum with the bound for missed orbits is also valid. If it is not positive, which rounding may cause even if $\sup Q<\inf y$, the matched part is first added to a scalar with \eqref{eq:matched} (\texttt{strip}), and the weight of the vector is the bound \eqref{eq:miss1}, \eqref{eq:miss2} for the missed part alone (\texttt{miss}). For missed orbits a direct bound with $\inf y-\sup Q$ is formed too, if this is positive, and the smaller one is taken; if the difference exceeds $0.12$, the direct one is used at once.
+
+For any cell the program may replace the entry in the matrices by a scalar: by the sum of the matched and the missed bound with $s\norm{\sigma_j}^2\le\mathsf V$ (added to \texttt{strip}), or by the weight times $\mathsf V$ (added to \texttt{discard}). In the second case nothing is subtracted and the original vector is meant. Each is an upper bound of the same nonnegative part of the form, so the choice may depend on rounded costs.
+\item \emph{Three matrices} (\texttt{Mat}). \texttt{C}, \texttt{E}, \texttt{R} are the signed sum, the error terms and the rest terms of \eqref{eq:blocks}. The number \texttt{loss} is the sum for the inner interval, where for a subtracted vector the two norms are added before squaring, plus \texttt{strip} and \texttt{discard}. The last two bound parts of the form by multiples of $\norm g^2$ directly, and so they are added to the final bound. In \texttt{sweep.cpp} one matrix \texttt{C} is summed over all cells \emph{and} the harmonics $j\le J$ before the absolute value is taken. In \texttt{mid.cpp} the sum runs over the cells for one harmonic and one parameter cell; the norms for the harmonics are added afterwards.
+\item \emph{The frequency of a cutoff orbit} (\texttt{Finite::target}). Both programs need $Q_t(s_0)$. On the cutoff orbit $2t-1=\mathsf L\mathsf v$ with $\mathsf L=1-s_0^2$, $\mathsf v=-\cos\eta$, and $K=P'$. The odd powers of $\mathsf v$ have mean zero, and $\av{\mathsf v^{2i}}=4^{-i}\binom{2i}i$. If $\mathsf p(\mathsf w)=\sum p_i\mathsf w^i$, then
+\begin{equation}\label{eq:target}
+\Pb\bigl(1-Q_t(s_0)\bigr)=\sum_{i=1}^5p_{2i}\,\frac1{4^i}\binom{2i}i\bigl(1-\mathsf L^{2i}\bigr)+\epsilon,\qquad\abs\epsilon\le\tfrac12e_2s_0^2 .
+\end{equation}
+For the last bound note that $P'-\widehat P'$ has Lipschitz constant $e_2$ in $t$, and that the two values of $t$ differ by $\frac12\abs{\mathsf v}s_0^2$. The value at $s_0=1$ belongs to the \emph{circular} cutoff orbit $a=b=\frac12$. It is the least value of $Q_t$, and it separates frequencies with and without a resonant cutoff orbit.
+\item \emph{Coverage for $1\le x\le6$} (\texttt{sweep.cpp}). For $n\le x\le n+1$, $1\le n\le5$, put $y=n/x\in[n/(n+1),1]$. Values $y\ge Q_t(1)$ are written $y=Q_t(s_0)$ with $s_0\in[0,1]$ cut into equal intervals. Values from a lower bound of $n/(n+1)$ to the upper bound of $Q_t(1)$ are cut into intervals of $y$. Every $x$ belongs to one of the two families. In the second only the frequencies with $y\le Q_t(1)$ are meant, and for these every contributing orbit is matched; that its interval may reach beyond $Q_t(1)$ does no harm. For $j<n$ one has $j/x\le(n-1)/n$, which is tested to be at most $Q_t(1)$, so here too every contributing orbit is matched. If $j/x$ is below the least value of $Q$ on the grid, no orbit contributes. For $j>n$, that is $j\ge n+1\ge x$, the form without subtraction increases with $x$ and is bounded at an end point $x'\ge x$, $x'\le j$. A value of $j/x'$ rounded below $1$ is replaced by $1$, which is exact. At $x'=j$ the bound is the limit from below, finite by \eqref{eq:miss2}. All these forms are added before the norm is taken, and \eqref{eq:rest} is added for $j>J$, $18\le J\le21$.
+\item \emph{Coverage for $6\le x\le X$} (\texttt{mid.cpp}). The end points of the intervals of width $1/128$ include all integers, so each interval lies on one side of $x=j$. If $x\ge j$, the bound for the harmonic $j$ is the \emph{largest} over all parameter cells in $y$ or $s_0$ whose range of $x$ meets the interval; the cells in $s_0$ are left out only if $j/6<Q_t(1)$. If $x\le j$ it is the \emph{smallest} of the available bounds at larger frequencies $\varrho j$, $\varrho=\frac12,\frac34,\frac78,\frac{15}{16},\frac{63}{64},1$. An interval of $x$ on which the harmonic may contribute and has no bound stops the program. The sum over $j\le J$ plus \eqref{eq:rest} is a bound on an interval of $x$ for every $J\le53$ such that $J+1$ exceeds its right end, and the smallest of these is taken for each interval. The values of $X$ are $40$, $42$, $44$ and $46$.
+\item \emph{High frequencies} (\texttt{Mesh::tail}). The program adds \eqref{eq:high1}, \eqref{eq:high2} and \eqref{eq:high3} at $x=X$, the first two at the least $Q$ of a cell, as they decrease in $\mathsf z$. In \eqref{eq:high3}, $(x+1)D_x=2(x+1)/\sqrt{C_1x}$, and $m_1$ is the largest value over all cells that may satisfy $X(Q_t-Q)\le1$. The bound \eqref{eq:high3} decreases, since $\log x$ enters the logarithm with a coefficient that tends to $\frac12$ from below and $x^{-2}$ stands in front.
+\end{enumerate}
+The $\Nlow$ parameter cells and the $\Nmid$ intervals are totals over the $\Ngroups$ groups. The meshes of all runs are listed in \texttt{checks.py}, which tests that every slab occurs once in each family.
+
+\subsection{(N6) to (N9)}\label{app:wide}
+Folder \texttt{wide}. Each program is compiled once for each range of depth, with the constant \texttt{RANGE} equal to $0,\dots,4$ for $[0,1.5]$, $[2.5,3]$, $[3,4]$, $[4,5]$, $[5,6]$. The value $5$ is for \texttt{witness.cpp}. The widths of the slabs are $1/64$, $1/128$, $1/64$, $1/128$, $1/128$; let $\varrho_{\rm s}$ be half the width. The constants named below are in \texttt{range.h}. What is not mentioned here is as in Appendices~\ref{app:elementary}--\ref{app:N5}, with the profiles of the range in question.
+\begin{enumerate}
+\item \emph{Series} (\texttt{SERIES}, \texttt{EXPO}). $B$ is used for arguments up to $3.05$, $3.05$, $4.1$, $5.1$, $6.1$ in the five ranges. From the term of degree $25$ on, consecutive terms have ratio at most that number divided by $27.5$, and the factors $1.125$, $1.125$, $1.2$, $1.25$, $1.3$ on the last term cover the tails. The exponential is used for arguments below $4$, $4$, $7$, $10$, $14$, with ratios at most these numbers divided by $25$ and factors $1.25$, $1.25$, $1.4$, $1.75$, $2.5$. In \texttt{witness.cpp} the series $B$ has degree $64$ and arguments up to $13$, with ratio at most $13/67.5$ and factor $1.25$.
+\item \emph{The profile at the centre of a slab} (\texttt{profile.h}). This is Appendix~\ref{app:profile}, with a step $1/8192$ in $x$. The direct bound of $N''$ is used beyond the distance $6$ from $C$, in range $0$ beyond $3$ and in range $4$ beyond $12$, there on both sides. The loops in $x$ end at \texttt{RADIUS}, and a value $Y<0$ must have been reached before.
+
+In range $4$ the inequality $5q'^2-3qq''>0$ is not used. $P''$ need not be monotone between nodes, and its derivative is bounded instead. With the moments of Appendix~\ref{app:profile}, item 3, $P''=8H(2\mathsf b_0\mathsf u_0-\mathsf a_0\mathsf l_0)/\mathsf a_0^3$, $\mathsf a_0'=-\mathsf u_0$, $\mathsf b_0'=-\mathsf l_0$ and
+\begin{gather*}
+\mathsf u_0'=-\int_0^1\varsigma^2q''\,d\varsigma\in[-\tfrac13\mathsf E_*,0],\qquad\mathsf l_0'=-\int_0^1\varsigma^2(1-\varsigma)q''\,d\varsigma\in[-\tfrac1{12}\mathsf E_*,0],\\
+\frac{dP''}{dz}=\frac{8H}{\mathsf a_0^4}\Bigl((-\mathsf l_0\mathsf u_0+2\mathsf b_0\mathsf u_0'-\mathsf a_0\mathsf l_0')\mathsf a_0+3\mathsf u_0(2\mathsf b_0\mathsf u_0-\mathsf a_0\mathsf l_0)\Bigr).
+\end{gather*}
+Here $\mathsf E_*$ is an upper bound of $q''$ at the leftmost point of all segments from $C$ to the cell; $q''\ge0$ does not increase, by item 2 of Appendix~\ref{app:N1}. The moments are enclosed by the hull of $q$ and of $-q'$ on these segments times $1,\frac12$ and $\frac12,\frac16$. Every point of a cell is within half its width of a node, so half the width times the bound is added on both sides to the hull of the two values at the nodes. Quotients are formed directly at nodes with $\abs{z-C}>1.25$, in range $4$ with $\abs{z-C}>10$.
+\item \emph{The variation in a slab} (\texttt{cover.cpp}, \texttt{Band}). This is Appendix~\ref{app:N4}, items 1, 2, 4 and 5, with $8$ pieces in a slab and steps $1/2048$ in range $0$ and $1/4096$ otherwise. In place of the bounds $3$ and $8$ for $\abs{\partial_kP_n'}$ and $\abs{\partial_kP_n''}$ stand \texttt{CAP1} and \texttt{CAP2}: $5,20$ in ranges $0$ and $1$, then $15,80$, then $50,512$ and $160,2048$. The box in the argument of the first exit has the half-sides $\varrho_{\rm s}\,\texttt{CAP1}$ and $\varrho_{\rm s}\,\texttt{CAP2}$. The strict bounds are tested on it in every piece. The distances from $C$ beyond which the quotients are evaluated directly are \texttt{INSIDE} and \texttt{OUTSIDE}.
+
+In range $0$ a division by $k$ is avoided. With $\mathsf b(s)=B'(s)/B(s)$ and $\mathsf w_*=Y\mathsf b(kY)-\mathsf b(k)$, at fixed $Y$,
+\[\partial_k\mathsf f=\mathsf f\,\mathsf w_*,\qquad\partial_k^2\mathsf f=\mathsf f\,\bigl(\mathsf w_*^2+Y^2\mathsf b'(kY)-\mathsf b'(k)\bigr).\]
+$B'$ and $B''$ are the differentiated series through the term of degree $16$ of $B$, with the factor $[1,1.125]$ on the last (\texttt{logB}). For arguments below $1.6$ the ratio of consecutive terms of $B''$ from there on is at most $\frac{1.6}{19.5}\cdot\frac{17}{15}<\frac19$, and for $B'$ it is smaller. On slab $0$ the parameter runs through $k=0$, where all formulas hold with $B(0)=1$, and the centre of each piece is positive.
+
+The program proves for each slab upper bounds of the errors $e_1,e_2$ at the centre, an enclosure of $H_n$, and upper bounds of the errors $\mathsf e_1',\mathsf e_2'$ of the polynomials for $\partial_kP_n'$ and $\partial_kP_n''$. It tests them against the lists \texttt{profiles0.h} to \texttt{profiles4.h}, and \texttt{wide.py} tests this again from the records. The other programs use the lists. The files \texttt{fits0.h} to \texttt{fits4.h} contain only choices.
+\item \emph{Common profile of a group} (\texttt{Geometry}). As in Appendix~\ref{app:N5}, item 1, but the common polynomial is the mean of the polynomials of the two extreme slabs, divided by their scales. The scale $\mathsf s_j$ is a positive number formed from the even coefficients (\texttt{scale}); any choice is valid. The difference polynomials are enclosed on $1024$ intervals. Inside a slab $P_n'$ changes by at most $\varrho_{\rm s}$ times the smaller of \texttt{CAP1} and $\sup\abs{\mathsf p_k}+\mathsf e_1'$, where $\mathsf p_k$ is the polynomial for $\partial_kP_n'$; $P_n''$ likewise. The scalar factors of the weight are enclosed slab by slab, so that $k$, $H$ and the dilation of the same slab are combined, and then the hull is taken (\texttt{U}). The program tests, for all profiles of the group, $P'>9$, $P'<150$ in ranges $0,1$ and $P'<2000$ in the others, and $P''>0$.
+\item \emph{Orbits} (\texttt{orbits.h}, \texttt{Solve::cell}). There are three changes against Appendix~\ref{app:N23}, items 2 to 4.
+\begin{itemize}
+\item[--] The error of the first term of \eqref{eq:deficit} is at most $\frac12e_2\av{\abs{\mathsf v+1-\mathsf s^2}}\le\frac12e_2$. For $\av{\abs{\mathsf v+\mathsf y}}$ is convex in $\mathsf y\in[0,1]$, and equals $2/\pi$ at $\mathsf y=0$ and $1$ at $\mathsf y=1$.
+\item[--] In the partial integrals the error $\mathsf E_0$ does not appear. By item 3 of Appendix~\ref{app:N5}, $K$ lies between the smooth functions $K_\pm=(\mathsf p\pm e_1)(1+\frac cS(\widehat J\mp\frac12e_2))^{-1/2}$, whose radicands are at least $1$, and the interval computed for $K$ at a midpoint contains both of them there. The bounds \texttt{miderr} and \texttt{chord} hold for $K_+$ and for $K_-$, with $\mathsf g_0+e_1$ in place of $\mathsf g_0$. All weights in the sums and in the interpolation are nonnegative. So the computed intervals contain the partial integrals of $K_-$ and $K_+$, and hence that of $K$.
+\item[--] The scalar $\frac{15}2\mathsf D H_n^{3/2}\Pb\,e^{4kH_n\phi}/B(k)$ increases with $\phi=c/S$. It is tabulated at $\phi=i/131\,072$, as the hull over the slabs of the group (\texttt{gap.cpp}, \texttt{table}). For an enclosure of $\phi$ the lower end uses the entry below and the upper end the entry above. The range of the index is tested.
+\end{itemize}
+The program requires the lower bound of $(\Pb-\av K)/d$ to be positive on every cell of the unit square in $(\mathsf r,\mathsf s)$. The least of these numbers, divided by an upper bound of $\Pb$, is $\kappa_0$ in (N6) and (N7).
+\item \emph{Norms} (\texttt{grouped.h}, \texttt{gap.cpp}). The upper and lower tests are items 6 and 7 of Appendix~\ref{app:N23}, for all depths of the group at once, with $\mathsf q=32$ and $128$ groups of radial intervals. In ranges $1$ to $4$ the row quotient of the nonnegative matrix $\mathsf m$ is a bound of $\norm M$ and must be less than $1$. In range $0$ let $\mathsf l_*$ be the lower bound of $\norm M$ and $\mathsf B$ the upper bound of $\norm M_2^2$. Then $\norm M_2^2-\norm M^2\le\mathsf B-\mathsf l_*^2$. The program tests $\mathsf l_*>1$ and $\mathsf B-\mathsf l_*^2<1$, both on the safe side.
+\item \emph{The continuum} (\texttt{sweep.cpp}, \texttt{mid.cpp}, \texttt{finite.h}, \texttt{radial.h}). These are the programs of Appendix~\ref{app:N5}, with one change. An orbit cell without a vector on the inner interval, of the kind described in item 9 there, is charged to \texttt{discard} with the smaller of two valid scalars: its weight times $\mathsf V$, or, if the cell may contain matched orbits, the sum of the matched and the missed bound of item 11. For each slab $C_1>0$ is tested, and positive lower bounds of $Q$ and $Q_b$ on the whole grid. In \texttt{sweep.cpp} $20\le J\le25$. The groups and meshes are listed in \texttt{wide.py}, with $X=39$ or $40$ in range $0$ and $47\le X\le50$ in range $1$.
+\item \emph{Slower orbits} (\texttt{witness.cpp}). The equation for $\mathsf w$ is integrated at the stated depth. The change over an interval of depths of tiny half-width around it is added as in item 1 of Appendix~\ref{app:N1}, and the result holds on this whole interval. Up to six consecutive grid points are computed by single Taylor steps from the same point at $k=7.25$; otherwise each point is computed from the one before. If $z_l<C<z_r$ are the last node with $h'>0$ and the first with $h'<0$, concavity gives $h(z_l)\le H\le h(z_l)+h'(z_l)(z_r-z_l)$. At a node, $\mathsf v=2t-1=\mp\sqrt{1-h/H}$ and $P'=4H\abs{\mathsf v}/\abs{h'}$. Near $C$ this is intersected with $P'=4\sqrt{H\mathsf b_0}/\mathsf a_0$, where $\mathsf a_0$ and $2\mathsf b_0$ are means of $q$ over the segment from $C$. So both lie in the hull of the values of $q$ at $z_l,z_r$ and at the node, as $q$ is monotone.
+
+$P'$ increases on $[0,1]$ at every depth: $P''=8H\,N'(P)$ and $N'=(V'^2-2Vq)/V'^3$ with $V=H-h$. The numerator vanishes at $C$ and has the derivative $-2Vq'\ge0$, so it has the sign of $V'$. A lower bound of $P'$ at a point is therefore the largest lower bound at a node certainly to the left, and $4H=P'(0)$ if there is none; an upper bound is the least upper bound at a node certainly to the right. By \eqref{eq:Q} the periods of the cutoff orbit $(a,1-a)$ and of the plunge are in the ratio of the means over $\eta\in(0,\pi)$ of $P'\bigl(\frac12(1-(1-2a)\cos\eta)\bigr)$ and $P'\bigl(\frac12(1-\cos\eta)\bigr)$. The integrands increase with $\eta$, and left and right Riemann sums enclose the means. The cosine is computed on $[0,\frac\pi2]$ by its alternating series with an enclosed remainder.
+\item \emph{Coverage} (\texttt{wide.py}). The ranges $[0,1.5]$, $[1.5,2.5]$, $[2.5,3]$, $[3,4]$, $[4,5]$, $[5,6]$ share their end points. Every slab occurs once among the runs of \texttt{cover}. In the five ranges of \texttt{wide.py} every slab also occurs once in the groups of \texttt{gap}. On $[1.5,2.5]$ the count of modes follows instead from the tests at fixed depths and (N4). For (N8) all slabs of range $0$ and the $32$ slabs of range $1$ up to $\kmain$ occur once among the runs of \texttt{sweep} and once among those of \texttt{mid}. The cells and intervals in $x$ are tested as for (N5).
+\end{enumerate}
+
+\subsection{Rounding}\label{app:rounding}
+Let $\mathsf u=2^{-53}$. For a basic operation $\circ$ in double precision with rounding to nearest and gradual underflow, the computed value is $(x\circ y)(1+\delta)+\epsilon$ with $\abs\delta\le\mathsf u$ and $\abs\epsilon\le2^{-1075}$. Here $\epsilon=0$ for sums, differences and square roots, because a sum in the range of underflow is exact. An \emph{interval operation} moves the computed end points outwards by one representable number, and so encloses the exact result, also when it underflows. The two end points of every result are tested to be finite and in order. The following steps are not of this kind.
+\begin{enumerate}
+\item \emph{Free choices}: test vectors, multiples $m$, scale factors, midpoints of intervals, and the comparison of two valid bounds. They need no accuracy, since every choice gives a valid bound. No convergence of an iteration is assumed.
+\item \emph{Table look-ups.} The tables come from interval enclosures at the points of a grid, and the tabulated functions are monotone. A position is multiplied by a power of two, which is exact.
+\begin{itemize}
+\item[--] \texttt{Tables::sinfast} ($65536$ steps): for the lower end the index is rounded down, for the upper end it is rounded down and increased by one. \texttt{Tables::angle}, which inverts $\sin^2$ by bisection, moves both indices outwards by one.
+\item[--] \texttt{sineBound} in \texttt{grouped.h} ($262\,144$ steps): the position itself comes from a linear interpolation in ordinary arithmetic (\texttt{lerp}). Its data lie in $[-1,3]$, which is tested, and it takes fewer than ten operations, so its error is below $10^{-14}$. The result is widened by $10^{-11}$. The upper index is as above, the lower one is decreased by one more.
+\item[--] The tables \texttt{il}, \texttt{iu} for the inversion of $\sin^2$ in \texttt{grouped.h} and \texttt{residual.h} ($524\,288$ steps): the entries already contain one step outwards. The position of a radial point on the orbit is computed in ordinary arithmetic from bounds rounded in the safe direction. Where it is at most $1$ its error is a few $\mathsf u$, and it is widened by $10^{-12}$.
+\end{itemize}
+\item \emph{Storage in single precision} (\texttt{Result::save}, used in (N4)). The number is tested to lie in $[0,10^{15})$, converted, and moved up by one unit of single precision. The stored number is then below $2\cdot10^{15}$. (For a lower bound it would be moved down, unless it is zero.)
+\item \emph{Sums of nonnegative terms.} If each term passes through at most $n$ rounded operations, the sum has a relative error of at most $\gamma_n=n\mathsf u/(1-n\mathsf u)$, apart from underflow. In \texttt{grouped.h}, \texttt{residual.h} and (N4) there are fewer than $10^7$ orbit cells, which is tested. For the largest run, the residual, $2\cdot1728\cdot1152$ additions give less than $4.5\cdot10^{-10}$. The allowance is a factor $1\pm10^{-7}$, and an absolute amount $10^{-100}$ for underflow, which is applied before the division by the entries of a test vector.
+\item \emph{Signed sums} occur only in the matrices \texttt{C} of the block test. For one harmonic there are at most $192\cdot288=55\,296$ cells, and $\gamma_n<6.2\cdot10^{-12}$. In \texttt{sweep.cpp} the matrices of the at most $21$ harmonics are formed separately and then added. With the products, a term still passes through fewer than $60\,000$ operations, and $\gamma_n<6.7\cdot10^{-12}$. By $2\sum w\abs{v_iv_{i'}}\le\sum wv_i^2+\sum wv_{i'}^2$ the error of an entry is at most $\frac12\gamma_n$ times the sum of the two diagonal entries. The program adds $10^{-8}(1+\texttt C_{ii}+\texttt C_{i'i'})$. The coefficients formed in a subtraction receive $10^{-13}(1+\abs v+\abs{mv^*})$, against an error of a few $\mathsf u$ in the same unit.
+\item \emph{Weights and other nonnegative quantities of the block test} are products and sums of nonnegative upper bounds in ordinary arithmetic. Let $w$ be a computed weight and $w_*$ the exact product of its at most five factors. Then $w_*\le(1+\gamma_5)w$ apart from underflow, and the same holds for the nonnegative form $w_*\abs{\av{g,v}}^2$. So this error is compared \emph{before} the signed entries are formed, and it enlarges the whole form by a common factor. The matrices \texttt{E} and \texttt{R}, the scalars and the row quotients have relative errors of the same kind, with $n<1.2\cdot10^6$ and $\gamma_n<1.4\cdot10^{-10}$. The final sum of the norms is multiplied by $1+10^{-7}$ and increased by $10^{-10}$.
+\end{enumerate}
+\emph{Underflow.} It remains to show that the absolute allowances cover the terms $\epsilon$. Such an error matters only through the factors that multiply it later.
+
+\emph{(N4).} The stored entries are below $2\cdot10^{15}$. There are fewer than $10^7$ rows, which is tested, of at most $512$ entries. In \texttt{Result::mul} a partial sum has an error of at most $512\cdot2^{-1075}$ from underflow, whatever the size of the test vector, and is multiplied by one entry. For the two matrices together the error of a row sum is below $4\cdot10^7(512\cdot2\cdot10^{15}+1)\,2^{-1075}<10^{-297}$.
+
+\emph{Norms in groups.} For the profiles used, $10<P'<106$ on $[0,1]$, by the Bernstein coefficients of the fitted polynomials and the tested errors. By the formula for $\nu([t_i,t_{i+1}])$ in Appendix~\ref{app:N23}, the masses of all radial intervals but the first are at least $10^{-7}$, and, as $106/10^{3/2}<3.4$ and $\sqrt{t_i}\approx i/m$,
+\begin{equation}\label{eq:masses}
+\nu([t_i,t_{i+1}])\le\frac{4m}{i(i+1)}\quad(i\ge1),\qquad\sum_{i\ge1}\nu([t_i,t_{i+1}])\le4m .
+\end{equation}
+A bound of a sine taken from the table is at least $5.9\cdot10^{-6}$, or, in a lower test, possibly $0$. So the terms of \texttt{sl}, \texttt{sr}, \texttt{dd} are $0$ or larger than $10^{-30}$, and no underflow occurs in them. The numbers $\mathsf L,\mathsf R$ are below $10^6$, as $\texttt{v0}<1$ and, on the grids of all grouped runs, those for the other depths included, $\bar{\mathsf z}\ge\texttt{avg.a}>0.99/(4\cdot656\cdot448)$, where \texttt{avg.a} is the computed lower end by which the program divides. (The points of a grid increase, so the first cell has the least value, and the few roundings on the way change it by a relative amount far below $0.01$.) In the lower test the divisors \texttt{norm} are tested to exceed $10^{-10}$. Only the last two products with \texttt{mass} can underflow, and the error is then multiplied by at most $10^{16}$. Over $10^7$ cells this stays below $10^{-298}$.
+
+\emph{The residual.} The integrals \texttt{whi} of $\Omega$ over radial intervals are at least $2\cdot10^{-9}$, as $\mathsf p_\Omega>0.13$, and are tested to be below $10^6$. For the upper sums underflow is therefore possible only in products with \texttt{mass}, and the error is multiplied by at most $4096\cdot10^6$. For the lower sums an error of at most $4096\cdot2^{-1075}$ in \texttt{left} is multiplied by \texttt{mass}, which needs a bound. A cell that contributes to \texttt{lower} on the interval $i\ge1$ adds at least $\texttt{mass}\cdot(5.9\cdot10^{-6})^2\cdot2\cdot10^{-9}$ to \texttt{upper} there. Since the bound \eqref{eq:resnum} for the residual is accepted, $\nu(i)\ge10^{-7}$, $\norm g^2<10^3$ and $2\Omega P^{3/2}/P'<10^3$, the final \texttt{upper} is below $10^4$. (This uses the computed upper end of the enclosure only, and not the accuracy of \texttt{lower}.) So $\texttt{mass}<10^{24}$ for every such cell, and the total error is below $10^{-280}$. On the first interval \texttt{lower} is $0$.
+
+\emph{The block test.} First the weights. For the common profile of a group $10<P'<106$ and $0<P''<500$, so $F_t\le1+250/10=26$ and $Q\ge10/(106\sqrt{26})>1/100$. In $w=(\varDelta_s/j^2)\cdot\mathcal W_+\cdot(\text{a bound of an integral})$ the first factor exceeds $1/(192\cdot53^2)>10^{-6}$. The second, $\mathcal W_+$, is an upper bound of the weight $\Wt$ on the cell. Every cell contains a point with $b-a=(1-s^2)v>1/60\,000$. There $\Wt$ is at least $(b-a)Q\,\texttt U/S$, with $\texttt U>1$, $S<106$ and $Q>1/100$, so $\mathcal W_+>10^{-10}$. Hence the first product does not underflow, and an error can arise only in the last one. In \texttt{strip} and \texttt{discard} a product that underflows is multiplied only by factors of at most $1$, as $\mathsf V\le\sqrt{2/P[0,a]}<1$.
+
+Now the matrices. By \eqref{eq:masses} with $m\le336$ the coefficients, their errors and the rest norms are at most $2\sqrt{4m}<100$ before a subtraction. The multiples $m$ in \eqref{eq:subtract} are tested to be below $10^{12}$, so these numbers are below $10^{15}$ afterwards. An underflow in a weight or in a product is multiplied by at most two of them, and the error of an entry is below $10^7\cdot10^{31}\cdot2^{-1075}<10^{-280}$. The weights and inner losses that enter the matrices are tested to be below $10^{12}$, and the final entries of $\abs{\texttt C}+\texttt E$ and of \texttt R to be below $10^9$. Before two inner losses are added, their roots are taken. This turns an error of $10^{-320}$ into one of $10^{-160}$, which after multiplication by $m$, by a loss and by a weight is still below $10^{-100}$. The components of the test vectors are at least $10^{-10}$, so the effect on the row quotients is far below the final allowance $10^{-10}$.
+
+\emph{The programs for the other depths.} The rules are the same, and the sizes are as follows. In the continuum programs $9<P'<150$ and $0<P''<500$ are tested, so $F_t\le1+250/9<29$ and $Q\ge9/(150\sqrt{29})>1/100$. Also tested are $1<\texttt U<2000$, $e_1,e_2<1$ and that the number \texttt{cap} is below $100$. The test for $x\le6$ combines at most $25$ harmonics, with at most $224\cdot328=73\,472$ cells for each. The test for $6\le x\le X$ goes up to $57$ harmonics, with at most $212\cdot328=69\,536$ cells for each. It bounds each harmonic separately and adds the bounds by interval operations, so its signed sums do not run over the harmonics. Hence $\gamma_n<8.5\cdot10^{-12}$ for the signed sums and $n<1.9\cdot10^6$, $\gamma_n<2.2\cdot10^{-10}$, for the nonnegative ones. In the argument on weights, $\varDelta_s/j^2\ge1/(224\cdot57^2)>10^{-6}$, every cell contains a point with $b-a>1/60\,000$, $S<150$, and again $\mathcal W_+>10^{-10}$; and $\mathsf V\le\sqrt{2/9}<1$. In \eqref{eq:masses} the constant $4$ becomes $6$, as $150/27<6$. With $m\le336$ the coefficients before a subtraction are still at most $2\sqrt{6m}<100$. In \texttt{gap.cpp} the grids have at most $656\cdot448$ cells and $1536$ radial intervals. There $P'<150$ in ranges $0,1$ and $P'<2000$, $m\le896$, in the others, so the masses are at least $10^{-7}$ as before, and at most $75m/(i(i+1))$; the numbers $\mathsf L,\mathsf R$ stay below $10^6$. All allowances quoted above are therefore sufficient. In \texttt{witness.cpp} the means are formed with interval operations only.
+
+Each program tests at the start that rounding is to nearest. That the compiler and the processor follow the IEEE standard, with gradual underflow and without excess precision, contraction or reordering, is assumed. The comparisons with Table~\ref{tab:numbers} are made in exact fractions on numbers printed in hexadecimal. Some tests of the coverage and of scale factors use printed decimals; no bound depends on them.
+
+\section{The period and the energy}\label{app:energy}
+\begin{proposition}\label{prop:energy}
+For $k>0$ fix $0\le L\le2k\ell^2H$. On the interval $E_{\min}(L)\le E\le E_0$ in the closure of the set of occupied orbits of King's model of depth $k$, the radial period is strictly increasing in $E$, with values at the end points taken by continuity. Here $E_{\min}(0)=\Phi(0)$, and for $L>0$ the lower end point is the circular orbit. At $L=2k\ell^2H$ the interval is a single point. In the limit $k\to0$ of Remark~\textup{\ref{rem:shallow}} the same holds in the normalised variables, for fixed $0\le l\le H$ and energies from the least value to the cutoff.
+\end{proposition}
+Straub \cite[Observation~8.2.6]{StraubThesis} observed this numerically for $0<k\le7.5$. For six polytropes it is claimed, with computed inequalities, in \cite{Flanagan2026}. The proof below uses no computation beyond the multiplication of polynomials.
+
+\begin{lemma}\label{lem:criterion}
+If $q>0$, $-q'>0$ and $z^4(-q'(z))$ does not decrease on $(0,z_1)$, then for every $L$ and on the interval of energies named in Proposition~\ref{prop:energy} the period is strictly increasing in $E$.
+\end{lemma}
+\begin{proof}
+Put $\mathsf j=-q'$. If $L=2k\ell^2H$ there is nothing to prove. Let first $0<L<2k\ell^2H$ and let $u<v$ be the squared turning radii in units of $\ell^2$. With $w=(1-\vartheta)u+\vartheta v$, \eqref{eq:Tdd} says that up to a constant
+\[T=\int_0^1\mathsf D^{-1/2}\frac{d\vartheta}{\sqrt{\vartheta(1-\vartheta)}},\qquad\mathsf D=-h[u,w,v]=\int_\triangle q(Z)\,d\alpha\,d\gamma,\quad Z=\alpha u+\beta w+\gamma v ,\]
+where $\triangle$ is the simplex $\alpha,\beta,\gamma\ge0$, $\alpha+\beta+\gamma=1$. Let $e$ be the slope of the chord. Then
+\[h'(u)-e=\int_u^v\frac{v-z}{v-u}\,q\,dz\ \ge\ e-h'(v)=\int_u^v\frac{z-u}{v-u}\,q\,dz>0 ,\]
+as $q$ decreases. Fixed $L$ means a fixed intercept of the chord, and the energy increases when $e$ decreases. Per unit decrease of $e$, $u$ moves with velocity $-u/(h'(u)-e)$ and $v$ with velocity $v/(e-h'(v))$. As $T_u,T_v>0$ by Lemma~\ref{lem:period}, it is enough to show $vT_v-uT_u>0$.
+
+Up to a positive constant $vT_v-uT_u$ is the integral with $d\vartheta/\sqrt{\vartheta(1-\vartheta)}$ of
+\[\mathsf D^{-3/2}\int_\triangle\mathsf j(Z)\bigl(v\gamma-u\alpha+(v\vartheta-u(1-\vartheta))\beta\bigr)\,d\alpha\,d\gamma .\]
+Use the coordinates $(\mathsf a,\mathsf b,\mathsf c)=(\alpha u,\beta w,\gamma v)/Z$, which map $\triangle$ onto itself. Then $1/Z=\mathsf a/u+\mathsf b/w+\mathsf c/v$ and $d\alpha\,d\gamma=Z^3(uvw)^{-1}d\mathsf a\,d\mathsf c$, and the expression becomes
+\[\frac{\mathsf D^{-3/2}}{uvw}\int_\triangle Z^4\mathsf j(Z)\Bigl(\mathsf c-\mathsf a+\mathsf b\,\frac{v\vartheta-u(1-\vartheta)}w\Bigr)d\mathsf a\,d\mathsf c .\]
+For the term $\mathsf c-\mathsf a$ combine the points $(\mathsf a,\mathsf b,\mathsf c)$ and $(\mathsf c,\mathsf b,\mathsf a)$. The larger $Z$, and so the weight that is not smaller, belongs to the point with $\mathsf c>\mathsf a$. The integral is nonnegative. For the other term fix $(\mathsf a,\mathsf b,\mathsf c)$ with $\mathsf b>0$ and integrate over $\vartheta$. The factor $\mathsf D^{-3/2}$ increases strictly with $\vartheta$, and $Z$, hence $Z^4\mathsf j(Z)$, does not decrease. What remains is
+\[\frac{v\vartheta-u(1-\vartheta)}{w^2}=(u\partial_u-v\partial_v)\frac1w ,\]
+which changes sign once, from negative to positive. Its integral is $(u\partial_u-v\partial_v)\,\pi(uv)^{-1/2}=0$. Subtracting from the increasing weight its value at the change of sign shows that the integral is positive.
+
+For $L=0$ the inner end is fixed at $0$, the outer end increases with the energy, and $T$ with it. At the ends of the interval $[E_{\min}(L),E_0]$ use the continuity of $T$, which holds since $\mathsf D\ge\frac12\min q>0$.
+\end{proof}
+
+\begin{proof}[Proof of Proposition~\textup{\ref{prop:energy}}]
+By \eqref{eq:q}, $q>0$ and $q'<0$. Write $\mathsf G=\partial_Y\mathsf f$, $\mathsf j_2=\partial_Y^2\mathsf f$ and, for $0<z<z_1$,
+\[r=\frac{3\mathsf A}{\mathsf f},\qquad p=\frac{z\mathsf A\mathsf G}{\mathsf f},\qquad\mathsf d=1-\frac{\mathsf f\,\mathsf j_2}{\mathsf G^2} .\]
+These letters are used in this proof only. From $Y_z=-\frac12\mathsf A$ and $-\mathsf A_z=(3\mathsf A-\mathsf f)/2z$ one finds, with a dot for $d/d\log x=2z\,d/dz$,
+\begin{equation}\label{eq:rp}
+\dot r=(p-3)r+3,\qquad\dot p=p\Bigl(\frac3r-1+\mathsf dp\Bigr),\qquad(r,p)\to(1,0)\ \text{ as }z\to0 ,
+\end{equation}
+and $z^4(-q')$ is nondecreasing where
+\begin{equation}\label{eq:sign}
+\frac{16z}{\mathsf f}\,(-4q'-zq'')=3(r-1)+\Bigl(6+\frac3r\Bigr)p-(1-\mathsf d)p^2\ \ge0 .
+\end{equation}
+
+\emph{The function $\mathsf d$.} Let $s=kY$. From $sB'+\frac52B=\frac52+sB$ one gets for $n=Y\mathsf G/\mathsf f=\frac52+sB'/B$
+\[n=s+\frac5{2B},\qquad\frac{Y^2\mathsf j_2}{\mathsf f}=sn+\frac{15}{4B},\qquad\mathsf d=\frac{5(n-\frac32)}{2Bn^2}>0 .\]
+Since $B(s)=\frac52\int_0^1(1-t)^{3/2}e^{st}dt$, $B'/B$ is a mean of $t$ that increases with $s$ from $\frac27$. So $n\ge\frac52$ increases, and $dn/ds=1-5B'/2B^2\le1$. The logarithmic derivative of $\mathsf d$ is
+\[\frac{3-n}{n(n-\frac32)}\,\frac{dn}{ds}-\frac{B'}B\le\frac15-\frac27<0 .\]
+Hence $\mathsf d$ increases with $z$, and $\mathsf d\le\frac25$, its value at $s=0$. In the limit $k\to0$, $\mathsf d=\frac25$ throughout.
+
+\emph{Three barriers.} Fix a point of the profile. Let $[\mathsf d_-,\mathsf d_+]$ be the first of the intervals $[0,\frac14]$, $[\frac14,\frac13]$, $[\frac13,\frac25]$ that contains the value of $\mathsf d$ there. Then $\mathsf d\le\mathsf d_+$ from the centre up to this point. We claim that $r\ge\mathsf g(p)$ there, where respectively
+\begin{align*}
+\mathsf g&=1+0.2p+0.035p^2+0.006p^3+0.0007p^4,\\
+\mathsf g&=1+0.2p+0.034p^2+0.0056p^3,\\
+\mathsf g&=1+0.2p+0.034p^2+0.0047p^3\ (p\le10),\qquad\mathsf g=11.1\,\bigl(\tfrac{4p+5}{45}\bigr)^{5/2}\ (p\ge10).
+\end{align*}
+The decimals are exact, and in the third case both expressions are $11.1$ at $p=10$. As $\mathsf g'>0$, \eqref{eq:rp} gives $(r-\mathsf g(p))^{\cdot}\ge\mathsf X(r,p)$ with
+\[\mathsf X(r,p)=(p-3)r+3-\mathsf g'(p)\,p\,\Bigl(\frac3r-1+\mathsf d_+p\Bigr).\]
+On the curve $r=\mathsf g(p)$, $p>0$, one has $\mathsf X>0$. For the polynomials, $\mathsf g\,\mathsf X(\mathsf g,p)/p^2$ has the coefficients, in increasing powers of $p$,
+\begin{gather*}
+\tfrac1{40},\ \tfrac3{400},\ \tfrac{197}{40000},\ \tfrac{173}{80000},\ \tfrac{21}{80000},\ \tfrac{509}{2\cdot10^7},\ \tfrac{77}{5\cdot10^7};\\[1ex]
+\tfrac{23}{1500},\ \tfrac3{2500},\ \tfrac{2251}{250000},\ \tfrac{1177}{1250000},\ \tfrac{119}{1875000};\\[1ex]
+0.002,\ 0.0021,\ 0.006164,\ 0.0004474,\ 0,\ -0.000004418 .
+\end{gather*}
+The last list gives a positive value for $0<p\le10$, since $0.0004474>100\cdot0.000004418$. For $p\ge10$ in the third case
+\[(p+\tfrac54)\,\mathsf X(\mathsf g,p)=\mathsf g\,(\tfrac34p-\tfrac{15}4)-\tfrac92p+\tfrac{15}4>0 ,\]
+because with $\mathsf g\ge11.1$ the right side is at least $0.375$ at $p=10$ and its lower bound increases with $p$. Near the centre $\partial_r\mathsf X$ is close to $-3$. So where $r-\mathsf g(p)$ is negative near the centre, it increases with $z$, and it could not tend to $0$ as $z\to0$. Hence $r\ge\mathsf g(p)$ near the centre. Further out a first passage to negative values is impossible, since at a zero of $r-\mathsf g(p)$ both one-sided derivatives are positive.
+
+\emph{The sign.} In \eqref{eq:sign} drop $3p/r$, and use $r\ge\mathsf g(p)$ and $\mathsf d\ge\mathsf d_-$. It is enough that $3(\mathsf g-1)+6p-(1-\mathsf d_-)p^2>0$ for $p>0$. Divided by $p$, the left side is
+\begin{align*}
+&6.6-0.895p+0.018p^2+0.0021p^3 &&\text{in the first case},\\
+&6.6-0.648p+0.0168p^2 &&\text{in the second},\\
+&6.6-(\tfrac23-0.102)p+0.0141p^2 &&\text{in the third, for }p\le10 .
+\end{align*}
+The first is positive for $p\le7$ by its first two terms, and for $p\ge7$ it is at least $6.6-0.895p+0.0327p^2$, which has negative discriminant. So has the second. The third is positive by its first two terms. For $p\ge10$ in the third case put $\mathsf t=\sqrt{(4p+5)/45}\ge1$, $p=(45\mathsf t^2-5)/4$. The expression is $\mathsf Y(\mathsf t)=33.3\,\mathsf t^5-3+6p-\frac23p^2$. For $0\le y\le\frac12$
+\[\mathsf Y(1+y)=\tfrac{709}{30}+\tfrac32y-87y^2-\tfrac92y^3+\tfrac{657}8y^4+\tfrac{333}{10}y^5\ge23-\tfrac{87}4-\tfrac58>0 ,\]
+and for $y\ge0$
+\[\mathsf Y(\tfrac32+y)=\tfrac{15829}{1920}-\tfrac{1197}{32}y+\tfrac{1137}{16}y^2+243y^3+\tfrac{1323}8y^4+\tfrac{333}{10}y^5>8-38y+71y^2>0 .\]
+So $z^4(-q')$ increases on $(0,z_1)$, and Lemma~\ref{lem:criterion} applies.
+\end{proof}
+
+\bibliographystyle{abbrv}
+\bibliography{refs}
+\end{document}

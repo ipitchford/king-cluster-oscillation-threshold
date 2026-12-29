@@ -1,0 +1,46 @@
+name: verify
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+    inputs:
+      full:
+        description: "Make the complete run instead of the quick selection"
+        type: boolean
+        default: false
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 350
+    env:
+      PYTHONDONTWRITEBYTECODE: "1"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.14"
+      - name: Compiler
+        run: |
+          g++-14 --version
+      - name: Digests of every shipped file
+        run: |
+          sha256sum -c --strict --quiet SHA256SUMS
+      - name: No assert statement in any program
+        run: |
+          ! grep -rnE --include='*.py' '^[[:space:]]*assert([[:space:](]|$)' package
+      - name: Run (quick selection; complete on request)
+        run: |
+          set -euo pipefail
+          cd package
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ] && [ "${{ inputs.full }}" = "true" ]; then
+            mode=""
+            want="ALL 768 COMPUTATIONS AND ALL CHECKS SUCCEEDED (fresh run)."
+          else
+            mode="--quick"
+            want="QUICK RUN SUCCEEDED. It does not prove the inequalities of the paper."
+          fi
+          python3 run_all.py $mode --jobs 4 --cxx g++-14 --out "$RUNNER_TEMP/run" | tee "$RUNNER_TEMP/run.log"
+          test "$(tail -n 1 "$RUNNER_TEMP/run.log")" = "$want"

@@ -1,0 +1,72 @@
+{
+ "schemaVersion": "1.0",
+ "release": "king-cluster-oscillation-threshold",
+ "version": "0.1.0-candidate",
+ "doi": "10.5281/zenodo.25741038",
+ "conceptDoi": "10.5281/zenodo.25741037",
+ "authors": [
+  "Anonymous"
+ ],
+ "status": "unrefereed candidate; AI-assisted; computer-assisted proof; not peer reviewed; not formally verified",
+ "setting": "Linearised Vlasov-Poisson equation at King's equilibria f0 = (exp(E0-E)-1)_+ of central depth k = E0-Phi(0) (usually called W0), isolated and without a central mass; spherical perturbations supported on the occupied phase space with finite norm, the integral of |f|^2/F'(E0-E). A is the Antonov operator on odd functions, T0 the largest radial period, Sigma = (2 pi/T0)^2 the lower edge of the squared radial orbital angular frequencies.",
+ "claims": [
+  {
+   "id": "theorem-A-king-models",
+   "paperLocation": "Theorem A",
+   "statement": "For 0 < k <= 2.75 there is a number k* with 2.03 < k* < 2.07 such that: (a) for 0 < k < k* the operator A has exactly one eigenvalue, which is simple and lies in (0, Sigma); for k* <= k <= 2.75 it has none; in both cases the essential spectrum is [Sigma, infinity) and the spectrum there is purely absolutely continuous. (b) Every solution of finite norm is the sum of a stationary solution, an oscillation at the one frequency if k < k*, and a remainder; as |t| tends to infinity the force of the remainder tends to zero strongly in L^2(R^3) and its density tends to zero weakly in L^2(R^3). (c) If (1-delta) Sigma is the eigenvalue, then delta log(1/delta) ~ C0 (k*-k) as k tends to k* from below, with 0 < C0 < infinity; at k = k* the limiting frequency carries no eigenfunction.",
+   "evidence": "computer-assisted: inequalities (N1) to (N8), package/src and package/wide; written proof in Sections 2 to 7"
+  },
+  {
+   "id": "theorem-B-laws-of-merging",
+   "paperLocation": "Theorem B",
+   "statement": "Let F'(u) = u^(p-1) phi(u) with fixed p > 1/2 and phi continuous and positive, let the family satisfy Conditions (R), and let the norm mu of the response operator at the edge satisfy mu(k*) = 1 and mu'(k*) < 0. Near k* there is one simple eigenvalue (1-delta) Sigma in the gap for k < k* and none for k >= k*, the spectrum just above the edge is purely absolutely continuous, and Sigma is an eigenvalue at k* if and only if p > 1. As k tends to k* from below, k*-k is asymptotically proportional to delta^p for p < 1, to delta log(1/delta) for p = 1, and to delta for p > 1.",
+   "evidence": "written proof in Section 5"
+  },
+  {
+   "id": "theorem-C-laws-close-to-king",
+   "paperLocation": "Theorem C",
+   "statement": "There is an open neighbourhood of (1, exp) in R x C^6([0,3]) such that for every (p, phi) in it the models with 1.5 <= k <= 2.5 have exactly one critical depth in (2.03, 2.07) for the eigenvalue in the gap, and Theorem B applies there. No size of the neighbourhood is given.",
+   "evidence": "written proof in Section 9 from (N1) to (N4)"
+  },
+  {
+   "id": "theorem-D-kinetic-energy",
+   "paperLocation": "Theorem D",
+   "statement": "In the situation of Theorem B with p = 1, in particular for King's models, take the first variation of the kinetic energy after a uniform inward velocity kick and its sine coefficient in a window of length Lambda^2/omega at a frequency tuned to the model, Lambda = log(1/|1-mu(k)|). Lambda times this coefficient, at the time that belongs to a fixed scaled time tau > 0, tends to A* > 0 as k tends to k* from below and to A* exp(-tau) from above. At k = k* the coefficient times log(t omega) tends to A* as t tends to infinity.",
+   "evidence": "written proof in Section 10"
+  },
+  {
+   "id": "proposition-deeper-models",
+   "paperLocation": "Proposition 8.1 and Remark 8.2",
+   "statement": "For 2.5 <= k <= 6 the radial orbit at the energy cutoff is the unique slowest orbit and A has no eigenvalue in (0, Sigma]. At k = 7.25, 7.3125, 7.5, 8 and 9 that orbit is not the slowest.",
+   "evidence": "computer-assisted: inequalities (N7) and (N9), package/wide; written proof in Section 8"
+  },
+  {
+   "id": "proposition-period-and-energy",
+   "paperLocation": "Proposition B.1",
+   "statement": "For every k > 0 and at fixed angular momentum, the radial period in King's model is strictly increasing in the energy, on the closed set of orbits up to the cutoff.",
+   "evidence": "written proof in Appendix B; not used elsewhere"
+  }
+ ],
+ "notClaimed": [
+  "Anything about the behaviour of real clusters. Observed clusters are often fitted with larger depths.",
+  "Nonlinear stability or any statement about the nonlinear equations; perturbations that are not spherical; collisions, a central mass or a tidal field.",
+  "A rate of decay at a fixed depth, or decay of the distribution in phase space.",
+  "Absence of eigenvalues above Sigma for k > 2.75; anything for k > 2.75 beyond Propositions 8.1 and B.1 and the five depths of Remark 8.2.",
+  "That every disturbance of a shallow model keeps oscillating: this depends on two coefficients of the disturbance.",
+  "Discovery of the oscillation, of the criterion for it, or of threshold laws of this kind.",
+  "Absolute priority. The paper says that to its knowledge this is the first proof of absence of undamped spherical modes for an isotropic King model without a central mass; the searches had a limited scope.",
+  "Formal verification; correctness of the C++ compiler, the processor and Python is assumed."
+ ],
+ "dependencies": [],
+ "verification": {
+  "command": "cd package && python3 run_all.py --jobs 4",
+  "expectedFinalLine": "ALL 768 COMPUTATIONS AND ALL CHECKS SUCCEEDED (fresh run).",
+  "expectedExitStatus": 0,
+  "approximateTime": "about four and a half hours of processor time",
+  "quickCommand": "python3 run_all.py --quick",
+  "quickFinalLine": "QUICK RUN SUCCEEDED. It does not prove the inequalities of the paper.",
+  "recordsIncluded": false,
+  "producerRuns": "The two parts (169 and 599 computations) were each run in full on macOS and on Linux; there has been no single run of all 768.",
+  "boundary": "The programs prove inequalities. The theorems follow from them by the written arguments, which no program checks."
+ }
+}

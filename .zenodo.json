@@ -1,0 +1,163 @@
+{
+ "title": "When a star cluster stops ringing: a sharp transition in King's models",
+ "upload_type": "publication",
+ "publication_type": "preprint",
+ "description": "<p><strong>Unrefereed research candidate.</strong> When a star cluster stops ringing: a sharp transition in King's models.</p><p><strong>Context.</strong> A star cluster in equilibrium is slightly disturbed. In the idealised equations nothing is dissipated, yet the pull of the disturbance can fade, because the stars swing in and out at different rates and drift out of step. King's models are the standard truncated models of star clusters; up to units they depend on one number, the depth k of the central potential below the energy cutoff (usually called W0). Simulations by Straub (2024) showed persistent pulsations in shallow models and decay in deeper ones, and left the range between them open.</p><p><strong>Results.</strong> For the linearised collisionless (Vlasov-Poisson) equations and spherical perturbations of finite weighted norm, the paper proves that for 0 &lt; k &lt;= 2.75 there is exactly one critical depth k*, and that 2.03 &lt; k* &lt; 2.07. Below k* exactly one undamped oscillation is possible, with a single frequency; whether it is excited depends on the disturbance. From k* up to 2.75 there is none. After the stationary part and the oscillation are removed, the force of the disturbance tends to zero strongly in L2 and its density weakly in L2. As k rises to k* the frequency approaches the lowest radial orbital frequency, and the gap closes with a logarithmic law. A general theorem gives three laws of merging according to the exponent with which the phase-space density vanishes at the cutoff. The transition of the mode below the orbital frequencies persists for laws close to King's, and near the critical depth a coefficient of the kinetic energy is predicted on both sides. For 2.5 &lt;= k &lt;= 6 only oscillations at or below the lowest radial orbital frequency are excluded.</p><p><strong>Method.</strong> Written analysis combined with interval arithmetic: 768 computations prove nine groups of inequalities.</p><p><strong>Scope.</strong> Not claimed: anything about real clusters, the nonlinear equations or disturbances that are not spherical; a rate of decay at a fixed depth; complete results above depth 2.75; discovery of the oscillation or of the criterion that decides it. Four parts of the argument follow unrefereed drafts of Flanagan, which also claim the oscillation for depths up to 1 and estimate numerically that it disappears near depth 2.</p><p><strong>Assurance.</strong> AI-assisted; computer-assisted proof. The computations were run in two parts, each in full on macOS and on Linux; there has been no single run of all 768. Separate programs by the producer confirm what the proofs take from the first eight groups of inequalities and share the written reductions. AI-assisted adversarial reviews checked parts and drafts, and the points they raised were repaired. No human specialist has checked the work. Not peer reviewed; not formally verified.</p><p><strong>Files.</strong> One ZIP file holds the paper with its source, the programs and the documentation. The separate PDF is the paper alone. The records of the runs are not included.</p><p><strong>Author and licence.</strong> Author: Anonymous. Everything in the package, the programs included: CC0-1.0. The fonts embedded in the PDF keep their own licences (licences/FONTS.txt). Cited works keep their own rights.</p>",
+ "creators": [
+  {
+   "name": "Anonymous"
+  }
+ ],
+ "access_right": "open",
+ "license": "cc-zero",
+ "version": "0.1.0-candidate",
+ "publication_date": "2026-12-29",
+ "keywords": [
+  "King models",
+  "star clusters",
+  "stellar dynamics",
+  "Vlasov-Poisson system",
+  "Antonov operator",
+  "collisionless oscillations",
+  "gravitational Landau damping",
+  "phase mixing",
+  "spectral theory",
+  "threshold eigenvalue",
+  "computer-assisted proof",
+  "interval arithmetic"
+ ],
+ "notes": "Everything in the package, the programs included: CC0-1.0. The fonts embedded in the PDF keep their own licences (licences/FONTS.txt). Cited works keep their own rights. Not peer reviewed.",
+ "related_identifiers": [
+  {
+   "identifier": "https://github.com/ipitchford/king-cluster-oscillation-threshold/tree/v0.1.0-candidate",
+   "relation": "isSupplementTo",
+   "scheme": "url"
+  },
+  {
+   "identifier": "https://evidencepress.org/releases/king-cluster-oscillation-threshold/",
+   "relation": "isDocumentedBy",
+   "scheme": "url"
+  },
+  {
+   "identifier": "10.1088/1751-8113/46/22/225501",
+   "relation": "references",
+   "scheme": "doi"
+  },
+  {
+   "identifier": "10.1080/03605302.2014.921928",
+   "relation": "references",
+   "scheme": "doi"
+  },
+  {
+   "identifier": "https://github.com/mfflanag1/nonlinear-3d-damping",
+   "relation": "references",
+   "scheme": "url"
+  },
+  {
+   "identifier": "https://github.com/mfflanag1/gravitational-landau-damping-polytrope",
+   "relation": "references",
+   "scheme": "url"
+  },
+  {
+   "identifier": "https://github.com/mfflanag1/all-degree-mode-stability-vp",
+   "relation": "references",
+   "scheme": "url"
+  },
+  {
+   "identifier": "10.1093/mnras/stv1848",
+   "relation": "references",
+   "scheme": "doi"
+  },
+  {
+   "identifier": "arXiv:2505.14856",
+   "relation": "references",
+   "scheme": "arxiv"
+  },
+  {
+   "identifier": "10.1007/s00205-025-02114-y",
+   "relation": "references",
+   "scheme": "doi"
+  },
+  {
+   "identifier": "10.1007/s00205-021-01734-4",
+   "relation": "references",
+   "scheme": "doi"
+  },
+  {
+   "identifier": "10.1007/s00605-022-01678-1",
+   "relation": "references",
+   "scheme": "doi"
+  },
+  {
+   "identifier": "10.1086/109857",
+   "relation": "references",
+   "scheme": "doi"
+  },
+  {
+   "identifier": "10.1016/0003-4916(80)90338-3",
+   "relation": "references",
+   "scheme": "doi"
+  },
+  {
+   "identifier": "10.1007/978-3-030-75186-9",
+   "relation": "references",
+   "scheme": "doi"
+  },
+  {
+   "identifier": "arXiv:2202.04555",
+   "relation": "references",
+   "scheme": "arxiv"
+  },
+  {
+   "identifier": "10.1093/mnras/233.2.337",
+   "relation": "references",
+   "scheme": "doi"
+  },
+  {
+   "identifier": "10.1063/1.2227260",
+   "relation": "references",
+   "scheme": "doi"
+  },
+  {
+   "identifier": "10.1063/5.0321833",
+   "relation": "references",
+   "scheme": "doi"
+  },
+  {
+   "identifier": "10.1007/BFb0098346",
+   "relation": "references",
+   "scheme": "doi"
+  },
+  {
+   "identifier": "10.1017/S1539299600018311",
+   "relation": "references",
+   "scheme": "doi"
+  },
+  {
+   "identifier": "arXiv:cond-mat/0610811",
+   "relation": "references",
+   "scheme": "arxiv"
+  },
+  {
+   "identifier": "10.1016/j.physd.2024.134351",
+   "relation": "references",
+   "scheme": "doi"
+  },
+  {
+   "identifier": "10.15495/EPub_UBT_00007639",
+   "relation": "references",
+   "scheme": "doi"
+  },
+  {
+   "identifier": "10.1088/1402-4896/ae79b8",
+   "relation": "references",
+   "scheme": "doi"
+  },
+  {
+   "identifier": "10.1086/173665",
+   "relation": "references",
+   "scheme": "doi"
+  }
+ ],
+ "doi": "10.5281/zenodo.25741038"
+}

@@ -1,0 +1,193 @@
+\begin{thebibliography}{10}
+
+\bibitem{Antonov1961}
+V.~A. Antonov.
+\newblock Remarks on the problem of stability in stellar dynamics.
+\newblock {\em Soviet Astronomy}, 4:859--867, 1961.
+
+\bibitem{BarreYamaguchi2013}
+J.~Barr{\'e} and Y.~Y. Yamaguchi.
+\newblock On algebraic damping close to inhomogeneous {V}lasov equilibria in
+  multi-dimensional spaces.
+\newblock {\em Journal of Physics A}, 46:225501, 2013.
+\newblock doi:10.1088/1751-8113/46/22/225501.
+
+\bibitem{EGG2014}
+M.~B. Erdo{\u g}an, M.~Goldberg, and W.~R. Green.
+\newblock Dispersive estimates for four dimensional {S}chr{\"o}dinger and wave
+  equations with obstructions at zero energy.
+\newblock {\em Communications in Partial Differential Equations},
+  39:1936--1964, 2014.
+\newblock doi:10.1080/03605302.2014.921928.
+
+\bibitem{FlanaganRigidity}
+M.~Flanagan.
+\newblock Forward rigidity of regular gravitating stars.
+\newblock Unrefereed draft of 12 December 2026,
+  \url{https://github.com/mfflanag1/nonlinear-3d-damping}, commit ba3e374,
+  2026.
+
+\bibitem{Flanagan2026}
+M.~Flanagan.
+\newblock Linear gravitational {L}andau damping and oscillating modes for
+  isotropic steady states: a computer-assisted proof for the $k=3/2$ polytrope
+  without a central point mass.
+\newblock Unrefereed draft of 6 December 2026,
+  \url{https://github.com/mfflanag1/gravitational-landau-damping-polytrope},
+  commit a529d60, 2026.
+
+\bibitem{FlanaganPointwise}
+M.~Flanagan.
+\newblock Pointwise gravitational {L}andau damping for the isotropic
+  three-halves polytrope.
+\newblock Unrefereed draft, December 2026, same repository and commit as
+  \cite{Flanagan2026}, 2026.
+
+\bibitem{FlanaganRadial}
+M.~Flanagan.
+\newblock Radial exclusion in two compact {L}ane--{E}mden stars: resonances at
+  fixed pericentre.
+\newblock Unrefereed draft of 17 December 2026,
+  \url{https://github.com/mfflanag1/all-degree-mode-stability-vp}, commit
+  cd35ad1, 2026.
+
+\bibitem{FlanaganCrossing}
+M.~Flanagan.
+\newblock A radial gap in the pure {L}ane--{E}mden star.
+\newblock Unrefereed research draft of 18 December 2026,
+  \url{https://github.com/mfflanag1/nonlinear-3d-damping}, commit ba3e374,
+  2026.
+
+\bibitem{GielesZocchi2015}
+M.~Gieles and A.~Zocchi.
+\newblock A family of lowered isothermal models.
+\newblock {\em Monthly Notices of the Royal Astronomical Society},
+  454:576--592, 2015.
+\newblock doi:10.1093/mnras/stv1848.
+
+\bibitem{HRSS2025}
+M.~Had{\v z}i{\'c}, G.~Rein, M.~Schrecker, and C.~Straub.
+\newblock Damping versus oscillations for a gravitational {V}lasov--{P}oisson
+  system.
+\newblock {\em Archive for Rational Mechanics and Analysis}, 249:45, 2025.
+\newblock doi:10.1007/s00205-025-02114-y. Remark 4.8 is in the published
+  version.
+
+\bibitem{HRS2022}
+M.~Had{\v z}i{\'c}, G.~Rein, and C.~Straub.
+\newblock On the existence of linearly oscillating galaxies.
+\newblock {\em Archive for Rational Mechanics and Analysis}, 243:611--696,
+  2022.
+\newblock doi:10.1007/s00205-021-01734-4. Theorem numbers refer to
+  arXiv:2102.11672.
+
+\bibitem{HadzicSchrecker2025}
+M.~Had{\v z}i{\'c} and M.~Schrecker.
+\newblock On quantitative linear gravitational relaxation.
+\newblock arXiv:2505.14856, 2025.
+
+\bibitem{KKP2022}
+S.~Kholmatov, A.~Khalkhuzhaev, and M.~Pardabaev.
+\newblock Expansion of eigenvalues of the perturbed discrete bilaplacian.
+\newblock {\em Monatshefte f{\"u}r Mathematik}, 197:607--633, 2022.
+\newblock doi:10.1007/s00605-022-01678-1.
+
+\bibitem{King1966}
+I.~R. King.
+\newblock The structure of star clusters. {III}. {S}ome simple dynamical
+  models.
+\newblock {\em The Astronomical Journal}, 71:64--75, 1966.
+\newblock doi:10.1086/109857.
+
+\bibitem{KlausSimon1980}
+M.~Klaus and B.~Simon.
+\newblock Coupling constant thresholds in nonrelativistic quantum mechanics.
+  {I}. {S}hort-range two-body case.
+\newblock {\em Annals of Physics}, 130:251--281, 1980.
+\newblock doi:10.1016/0003-4916(80)90338-3.
+
+\bibitem{Kunze2021}
+M.~Kunze.
+\newblock {\em A {B}irman--{S}chwinger Principle in Galactic Dynamics}.
+\newblock Progress in Mathematical Physics. Birkh{\"a}user, 2021.
+\newblock doi:10.1007/978-3-030-75186-9.
+
+\bibitem{KunzeNotes}
+M.~Kunze.
+\newblock A {B}irman--{S}chwinger principle in galactic dynamics.
+\newblock Lecture notes, arXiv:2202.04555, 2022.
+
+\bibitem{LouisGerhard1988}
+P.~D. Louis and O.~E. Gerhard.
+\newblock Can galaxies oscillate? {A} self-consistent model of a non-stationary
+  stellar system.
+\newblock {\em Monthly Notices of the Royal Astronomical Society},
+  233:337--365, 1988.
+\newblock doi:10.1093/mnras/233.2.337.
+
+\bibitem{Mathur1990}
+S.~D. Mathur.
+\newblock Existence of oscillation modes in collisionless gravitating systems.
+\newblock {\em Monthly Notices of the Royal Astronomical Society},
+  243:529--536, 1990.
+
+\bibitem{Miyamoto2006}
+M.~Miyamoto.
+\newblock Zero energy resonance and the logarithmically slow decay of unstable
+  multilevel systems.
+\newblock {\em Journal of Mathematical Physics}, 47, 2006.
+\newblock doi:10.1063/1.2227260, arXiv:quant-ph/0609177.
+
+\bibitem{MRV2026}
+M.~Moreno, P.~Rioseco, and H.~Van Den~Bosch.
+\newblock Spectrum of the linearized {V}lasov--{P}oisson equation around steady
+  states from galactic dynamics.
+\newblock {\em Journal of Mathematical Physics}, 67:091501, 2026.
+\newblock doi:10.1063/5.0321833.
+
+\bibitem{Schaaf1990}
+R.~Schaaf.
+\newblock {\em Global Solution Branches of Two Point Boundary Value Problems},
+  volume 1458 of {\em Lecture Notes in Mathematics}.
+\newblock Springer, 1990.
+\newblock doi:10.1007/BFb0098346.
+
+\bibitem{SellwoodPryor1998}
+J.~A. Sellwood and C.~Pryor.
+\newblock Pulsation modes of spherical stellar systems.
+\newblock {\em Highlights of Astronomy}, 11:638--642, 1998.
+\newblock doi:10.1017/S1539299600018311.
+
+\bibitem{SkrypnykLoktev2006}
+Y.~V. Skrypnyk and V.~M. Loktev.
+\newblock Local density of states subject to finite impurity concentration in
+  graphene.
+\newblock arXiv:cond-mat/0610811, 2006.
+
+\bibitem{Straub2024}
+C.~Straub.
+\newblock Numerical experiments on stationary, oscillating, and damped
+  spherical galaxy models.
+\newblock {\em Physica D}, 470:134351, 2024.
+\newblock doi:10.1016/j.physd.2024.134351. Numbers refer to arXiv:2405.01235.
+
+\bibitem{StraubThesis}
+C.~Straub.
+\newblock {\em Pulsating Galaxies}.
+\newblock PhD thesis, Universit{\"a}t Bayreuth, 2024.
+\newblock doi:10.15495/EPub\_UBT\_00007639.
+
+\bibitem{Weder2026}
+R.~Weder.
+\newblock Galaxy dynamics, gravitational {V}lasov--{P}oisson system, {L}andau
+  damping, and scattering theory.
+\newblock {\em Physica Scripta}, 101:275216, 2026.
+\newblock doi:10.1088/1402-4896/ae79b8.
+
+\bibitem{Weinberg1994}
+M.~D. Weinberg.
+\newblock Weakly damped modes in star clusters and galaxies.
+\newblock {\em The Astrophysical Journal}, 421:481, 1994.
+\newblock doi:10.1086/173665.
+
+\end{thebibliography}

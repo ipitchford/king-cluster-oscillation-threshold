@@ -1,0 +1,246 @@
+{
+ "schemaVersion": "1.0",
+ "note": "Compiled at publication from Section 1.6 of the paper and the searches of 28 and 29 December 2026. The comparison rests on searches of limited scope; it is not a proof of novelty. Limits: zbMATH and MathSciNet were not searched; many hits were judged by title or abstract; Kunze's monograph of 2021 was not read; the volume and pages of Antonov (1961) were not verified; the sources were read in the relevant sections, not from cover to cover.",
+ "contributionMap": [
+  {
+   "claim": "King's models with 0 < k <= 2.75: exactly one critical depth, in (2.03, 2.07), between one undamped spherical frequency and none, with absolutely continuous remaining spectrum and decay of the force",
+   "unit": "statement",
+   "paperLocation": "Theorem A",
+   "searches": [
+    {
+     "date": "2026-12-28",
+     "query": "King model with Vlasov-Poisson and essential spectrum",
+     "corpus": "arXiv listing pages, DataCite, OpenAlex (works citing the main sources, and searches), GitHub repositories and issues, and web searches, 28 and 29 December 2026"
+    },
+    {
+     "date": "2026-12-28",
+     "query": "King model with oscillation, modes or damping",
+     "corpus": "arXiv listing pages, DataCite, OpenAlex (works citing the main sources, and searches), GitHub repositories and issues, and web searches, 28 and 29 December 2026"
+    },
+    {
+     "date": "2026-12-28",
+     "query": "embedded eigenvalues with Vlasov-Poisson",
+     "corpus": "arXiv listing pages, DataCite, OpenAlex (works citing the main sources, and searches), GitHub repositories and issues, and web searches, 28 and 29 December 2026"
+    }
+   ],
+   "closestPriorWork": "Straub (2024): simulations with persistent pulsations at least for 1/2 <= k <= 3/2 and decay at least for 5/2 <= k <= 4, and the question of monotonicity. Flanagan (unrefereed drafts, December 2026): existence of a gap mode for depths up to 1 and in the limit of depth zero, averaged decay on the assumption that there is no eigenvalue, and a numerical estimate that the gap mode disappears near depth 2.",
+   "verdict": "new-in-bounded-search"
+  },
+  {
+   "claim": "Power, logarithmic and linear laws for the merging of the mode with the orbital frequencies, according to the cutoff exponent",
+   "unit": "statement",
+   "paperLocation": "Theorem B",
+   "searches": [
+    {
+     "date": "2026-12-28",
+     "query": "Antonov operator with threshold or edge eigenvalue",
+     "corpus": "arXiv listing pages, DataCite, OpenAlex (works citing the main sources, and searches), GitHub repositories and issues, and web searches, 28 and 29 December 2026"
+    },
+    {
+     "date": "2026-12-28",
+     "query": "coupling constant threshold with logarithm",
+     "corpus": "arXiv listing pages, DataCite, OpenAlex (works citing the main sources, and searches), GitHub repositories and issues, and web searches, 28 and 29 December 2026"
+    }
+   ],
+   "closestPriorWork": "Klaus and Simon (1980) and later work for Schroedinger operators: laws of this kind are known there. Kunze: when the edge itself is an eigenvalue. Hadzic, Rein, Schrecker and Straub (2025): the cutoff exponent decides between damping and oscillation for small shells around a point mass.",
+   "verdict": "partially-known-cited"
+  },
+  {
+   "claim": "Persistence of the single transition for laws close to King's",
+   "unit": "statement",
+   "paperLocation": "Theorem C",
+   "searches": [
+    {
+     "date": "2026-12-28",
+     "query": "lowered isothermal models with oscillation",
+     "corpus": "arXiv listing pages, DataCite, OpenAlex (works citing the main sources, and searches), GitHub repositories and issues, and web searches, 28 and 29 December 2026"
+    }
+   ],
+   "closestPriorWork": "Gieles and Zocchi (2015) define the family of truncations used in practice. No comparable statement was found.",
+   "verdict": "new-in-bounded-search"
+  },
+  {
+   "claim": "Limits of a windowed coefficient of the kinetic energy on both sides of the critical depth",
+   "unit": "statement",
+   "paperLocation": "Theorem D",
+   "searches": [
+    {
+     "date": "2026-12-28",
+     "query": "Vlasov-Poisson kinetic energy with logarithmic decay near threshold",
+     "corpus": "arXiv listing pages, DataCite, OpenAlex (works citing the main sources, and searches), GitHub repositories and issues, and web searches, 28 and 29 December 2026"
+    }
+   ],
+   "closestPriorWork": "Logarithmically slow signals at a threshold are known in other systems (Miyamoto 2006; Erdogan, Goldberg and Green 2014).",
+   "verdict": "partially-known-cited"
+  },
+  {
+   "claim": "The criterion for a mode below the orbital frequencies",
+   "unit": "object",
+   "paperLocation": "Sections 1.6 and 4",
+   "searches": [
+    {
+     "date": "2026-12-28",
+     "query": "Antonov operator",
+     "corpus": "arXiv listing pages, DataCite, OpenAlex (works citing the main sources, and searches), GitHub repositories and issues, and web searches, 28 and 29 December 2026"
+    },
+    {
+     "date": "2026-12-28",
+     "query": "Birman-Schwinger principle in galactic dynamics",
+     "corpus": "arXiv listing pages, DataCite, OpenAlex (works citing the main sources, and searches), GitHub repositories and issues, and web searches, 28 and 29 December 2026"
+    }
+   ],
+   "closestPriorWork": "Antonov (1961); Mathur (1990); Hadzic, Rein and Straub (2022); Kunze (2021, 2022). Not new.",
+   "verdict": "known-cited"
+  },
+  {
+   "claim": "Method: description of the orbits, positivity and subtraction test, comparison at a common inner turning point, route to absolute continuity; computed uniformly in depth and frequency",
+   "unit": "method",
+   "paperLocation": "Sections 3, 6, 7 and 11",
+   "searches": [
+    {
+     "date": "2026-12-28",
+     "query": "radial exclusion or Landau damping for polytropes",
+     "corpus": "arXiv listing pages, DataCite, OpenAlex (works citing the main sources, and searches), GitHub repositories and issues, and web searches, 28 and 29 December 2026"
+    }
+   ],
+   "closestPriorWork": "Four parts follow the unrefereed drafts of Flanagan, as Section 1.6 says. Added: the period maximum for the King models, uniform treatment in depth, orbits that miss the resonance when the energy weight does not vanish at the cutoff, and the count of modes on both sides.",
+   "verdict": "partially-known-cited"
+  }
+ ],
+ "sourcesReadInFull": [
+  {
+   "citation": "C. Straub, Numerical experiments on stationary, oscillating, and damped spherical galaxy models, Physica D 470 (2024)",
+   "usedFor": "simulated transition and the question of monotonicity",
+   "readWhat": "pp. 17-20 and 26-29 of the arXiv version",
+   "date": "2026-12-28",
+   "evidenceLocator": "https://doi.org/10.1016/j.physd.2024.134351"
+  },
+  {
+   "citation": "C. Straub, Pulsating Galaxies, PhD thesis, Bayreuth (2024)",
+   "usedFor": "slowest orbit, criterion at the edge, decay lemma",
+   "readWhat": "pp. 130-135, 209, 227-229, 249-251",
+   "date": "2026-12-28",
+   "evidenceLocator": "https://doi.org/10.15495/EPub_UBT_00007639"
+  },
+  {
+   "citation": "M. Hadzic, G. Rein, C. Straub, On the existence of linearly oscillating galaxies, Arch. Ration. Mech. Anal. 243 (2022)",
+   "usedFor": "criterion and essential spectrum",
+   "readWhat": "pp. 3-9 and 82-92 of the arXiv version",
+   "date": "2026-12-28",
+   "evidenceLocator": "https://doi.org/10.1007/s00205-021-01734-4"
+  },
+  {
+   "citation": "M. Hadzic, G. Rein, M. Schrecker, C. Straub, Damping versus oscillations for a gravitational Vlasov-Poisson system, Arch. Ration. Mech. Anal. 249 (2025)",
+   "usedFor": "role of the cutoff exponent, exclusion of embedded eigenvalues",
+   "readWhat": "pp. 4-9, and Remarks 4.6 to 4.8 of the published version",
+   "date": "2026-12-28",
+   "evidenceLocator": "https://doi.org/10.1007/s00205-025-02114-y"
+  },
+  {
+   "citation": "S. D. Mathur, Existence of oscillation modes in collisionless gravitating systems, MNRAS 243 (1990)",
+   "usedFor": "origin of the criterion",
+   "readWhat": "pp. 529-534, largely",
+   "date": "2026-12-28",
+   "evidenceLocator": "Reference 19 of the paper"
+  },
+  {
+   "citation": "M. Kunze, A Birman-Schwinger principle in galactic dynamics, lecture notes (2022)",
+   "usedFor": "strict form of the criterion",
+   "readWhat": "pp. 23-27 and Sections 9 and 10; the monograph was not read",
+   "date": "2026-12-28",
+   "evidenceLocator": "https://arxiv.org/abs/2202.04555"
+  },
+  {
+   "citation": "M. Moreno, P. Rioseco, H. Van Den Bosch, Spectrum of the linearized Vlasov-Poisson equation around steady states from galactic dynamics, J. Math. Phys. 67 (2026)",
+   "usedFor": "absolutely continuous part and number of modes",
+   "readWhat": "pp. 1-11",
+   "date": "2026-12-28",
+   "evidenceLocator": "https://doi.org/10.1063/5.0321833"
+  },
+  {
+   "citation": "M. Flanagan, unrefereed drafts of December 2026 on polytropes and King models",
+   "usedFor": "parts of the method, existence for depths up to 1, estimate near depth 2",
+   "readWhat": "relevant sections of the drafts cited as references 4 to 8 of the paper",
+   "date": "2026-12-28",
+   "evidenceLocator": "https://github.com/mfflanag1/gravitational-landau-damping-polytrope"
+  }
+ ],
+ "limitationTriage": [
+  {
+   "limitation": "For 2.75 < k <= 6 eigenvalues above the lowest orbital frequency are not excluded.",
+   "closingQuestion": "Can the exclusion be continued to depth 6?",
+   "triedOrSearched": "Sections 1.5, 1.6, 8 and 10 of the paper; the searches listed above",
+   "estimatedCost": "new research",
+   "cheap": false,
+   "decision": "OPEN",
+   "reasonOpen": "The bound used up to 2.75 has not been computed at larger depths.",
+   "whyNotClosedNow": ""
+  },
+  {
+   "limitation": "At five depths from 7.25 to 9 the radial orbit at the cutoff is not the slowest.",
+   "closingQuestion": "What replaces the argument when another orbit is the slowest?",
+   "triedOrSearched": "Sections 1.5, 1.6, 8 and 10 of the paper; the searches listed above",
+   "estimatedCost": "new research",
+   "cheap": false,
+   "decision": "OPEN",
+   "reasonOpen": "The edge of the orbital frequencies then belongs to another kind of orbit.",
+   "whyNotClosedNow": ""
+  },
+  {
+   "limitation": "No rate of decay is proved at a fixed depth.",
+   "closingQuestion": "Does the force decay at a definite rate for k* < k <= 2.75?",
+   "triedOrSearched": "Sections 1.5, 1.6, 8 and 10 of the paper; the searches listed above",
+   "estimatedCost": "new research",
+   "cheap": false,
+   "decision": "OPEN",
+   "reasonOpen": "The proof uses the Riemann-Lebesgue lemma, which gives no rate.",
+   "whyNotClosedNow": ""
+  },
+  {
+   "limitation": "The critical depth is located only between 2.03 and 2.07.",
+   "closingQuestion": "Can it be enclosed closely enough for the test in Theorem D?",
+   "triedOrSearched": "Sections 1.5, 1.6, 8 and 10 of the paper; the searches listed above",
+   "estimatedCost": "new research",
+   "cheap": false,
+   "decision": "OPEN",
+   "reasonOpen": "The present bounds of the norm are too coarse.",
+   "whyNotClosedNow": ""
+  },
+  {
+   "limitation": "Perturbations are spherical and the equations linearised.",
+   "closingQuestion": "What happens for general and for finite disturbances?",
+   "triedOrSearched": "Sections 1.5, 1.6, 8 and 10 of the paper; the searches listed above",
+   "estimatedCost": "new research",
+   "cheap": false,
+   "decision": "OPEN",
+   "reasonOpen": "The reduction to one radial field uses both assumptions.",
+   "whyNotClosedNow": ""
+  },
+  {
+   "limitation": "Theorem C gives no size of the neighbourhood.",
+   "closingQuestion": "How far from the law of King does the single transition persist?",
+   "triedOrSearched": "Sections 1.5, 1.6, 8 and 10 of the paper; the searches listed above",
+   "estimatedCost": "new research",
+   "cheap": false,
+   "decision": "OPEN",
+   "reasonOpen": "The proof uses continuity only.",
+   "whyNotClosedNow": ""
+  }
+ ],
+ "extensionScout": {
+  "by": "Evidence Press (AI-assisted)",
+  "date": "2026-12-28",
+  "proposals": [
+   "exclusion of modes among the orbital frequencies",
+   "a general theorem on the cutoff exponent",
+   "depths outside 1.5 to 2.5",
+   "an observable signal",
+   "depths above 2.75",
+   "a rate of decay"
+  ],
+  "actions": [
+   "the first four were carried out and are parts of Theorems A to D",
+   "the others are not pursued in this release"
+  ]
+ }
+}
