@@ -1,6 +1,6 @@
 {
  "schemaVersion": "1.0",
- "note": "Compiled at publication from Section 1.6 of the paper and the searches of 28 and 29 December 2026. The comparison rests on searches of limited scope; it is not a proof of novelty. Limits: zbMATH and MathSciNet were not searched; many hits were judged by title or abstract; Kunze's monograph of 2021 was not read; the volume and pages of Antonov (1961) were not verified; the sources were read in the relevant sections, not from cover to cover.",
+ "note": "Compiled from Section 1.6 of the paper and the searches of 28 and 29 December 2026. The comparison rests on searches of limited scope; it is not a proof of novelty. Limits: zbMATH and MathSciNet were not searched; many hits were judged by title or abstract; Kunze's monograph of 2021 was not read; the volume and pages of Antonov (1961) were not verified; the sources were read in the relevant sections, not from cover to cover; GitHub code search was unreliable at the time. How to read the entries under searches: \"query\" is the string as it was sent, \"corpus\" the one service that received it, \"filter\" a restriction sent with it, and \"timeUtc\" the start of the call. Each string was matched with a logged call that ran it. The entries are the queries that bear on the claim; look-ups of single papers and queries on side topics are left out. Long lists of results were looked at only in part, and of some web searches only the first results were kept. The entry closestPriorWork names the nearest work known to the author, whether or not one of the queries returned it. The field name sourcesReadInFull is fixed by the file format: no source in that list was read in full, and readWhat says what was read.",
  "contributionMap": [
   {
    "claim": "King's models with 0 < k <= 2.75: exactly one critical depth, in (2.03, 2.07), between one undamped spherical frequency and none, with absolutely continuous remaining spectrum and decay of the force",
@@ -9,18 +9,252 @@
    "searches": [
     {
      "date": "2026-12-28",
-     "query": "King model with Vlasov-Poisson and essential spectrum",
-     "corpus": "arXiv listing pages, DataCite, OpenAlex (works citing the main sources, and searches), GitHub repositories and issues, and web searches, 28 and 29 December 2026"
+     "timeUtc": "17:38",
+     "query": "site:arxiv.org 2026 radial oscillations Antonov Vlasov-Poisson damping gap spectrum threshold isotropic galaxies 3d",
+     "corpus": "web search"
     },
     {
      "date": "2026-12-28",
-     "query": "King model with oscillation, modes or damping",
-     "corpus": "arXiv listing pages, DataCite, OpenAlex (works citing the main sources, and searches), GitHub repositories and issues, and web searches, 28 and 29 December 2026"
+     "timeUtc": "17:38",
+     "query": "\"King models\" \"eigenvalues\" Antonov Vlasov 2026 discrete spectrum polytropic galaxy gap rigorous proof numerical site:arxiv.org OR site:zenodo.org",
+     "corpus": "web search"
     },
     {
      "date": "2026-12-28",
-     "query": "embedded eigenvalues with Vlasov-Poisson",
-     "corpus": "arXiv listing pages, DataCite, OpenAlex (works citing the main sources, and searches), GitHub repositories and issues, and web searches, 28 and 29 December 2026"
+     "timeUtc": "19:16",
+     "query": "\"lowered isothermal\" \"radial modes\" King oscillatory l=0 continuum star clusters gap modes Mathur kappa eigenvalues radial modes",
+     "corpus": "web search"
+    },
+    {
+     "date": "2026-12-28",
+     "timeUtc": "21:48",
+     "query": "King model Vlasov-Poisson",
+     "corpus": "GitHub issues and pull requests"
+    },
+    {
+     "date": "2026-12-28",
+     "timeUtc": "21:50",
+     "query": "(\"Vlasov-Poisson\" OR \"Vlasov–Poisson\") AND (\"King model\" OR \"King models\" OR \"lowered isothermal\" OR \"King sequence\")",
+     "corpus": "DataCite"
+    },
+    {
+     "date": "2026-12-28",
+     "timeUtc": "21:50",
+     "query": "\"principal gap\" AND Vlasov",
+     "corpus": "DataCite"
+    },
+    {
+     "date": "2026-12-28",
+     "timeUtc": "21:50",
+     "query": "\"King models\" AND (oscillation OR \"Landau damping\" OR eigenvalue OR spectrum) AND created:[2024-01-01 TO *]",
+     "corpus": "DataCite"
+    },
+    {
+     "date": "2026-12-28",
+     "timeUtc": "21:50",
+     "query": "client.uid:cern.zenodo AND Vlasov AND gravitational AND (eigenvalue OR damping OR oscillation) AND created:[2026-06-01 TO *]",
+     "corpus": "DataCite"
+    },
+    {
+     "date": "2026-12-28",
+     "timeUtc": "21:54",
+     "query": "King model Vlasov-Poisson linearized oscillation mode principal gap threshold κ eigenvalue disappears essential spectrum proof",
+     "corpus": "web search"
+    },
+    {
+     "date": "2026-12-28",
+     "timeUtc": "21:54",
+     "query": "2026 arXiv spherical Vlasov-Poisson undamped oscillations isotropic polytropes King models existence eigenvalue Antonov operator Hadžić Rein Straub Schrecker Moreno Kunze",
+     "corpus": "web search"
+    },
+    {
+     "date": "2026-12-28",
+     "timeUtc": "21:55",
+     "query": "(galaxy OR galaxies OR \"star clusters\" OR \"stellar systems\") AND (\"essential spectrum\" OR \"continuous spectrum\" OR \"undamped\") AND created:[2025-06-01 TO *]",
+     "corpus": "DataCite"
+    },
+    {
+     "date": "2026-12-28",
+     "timeUtc": "21:55",
+     "query": "\"Vlasov\" AND (polytrope OR polytropes OR galactic OR galaxies) AND created:[2026-06-01 TO *]",
+     "corpus": "DataCite"
+    },
+    {
+     "date": "2026-12-28",
+     "timeUtc": "21:56",
+     "query": "\"King model\" \"Vlasov-Poisson\" \"essential spectrum\"",
+     "corpus": "OpenAlex (full text)"
+    },
+    {
+     "date": "2026-12-28",
+     "timeUtc": "21:56",
+     "query": "\"King models\" \"radial modes\" \"undamped\"",
+     "corpus": "OpenAlex (full text)"
+    },
+    {
+     "date": "2026-12-28",
+     "timeUtc": "21:56",
+     "query": "\"King models\" radial oscillation modes stellar",
+     "corpus": "OpenAlex (title and abstract)"
+    },
+    {
+     "date": "2026-12-28",
+     "timeUtc": "21:56",
+     "query": "oscillation modes collisionless stellar systems spherical radial undamped",
+     "corpus": "OpenAlex (title and abstract)"
+    },
+    {
+     "date": "2026-12-28",
+     "timeUtc": "21:56",
+     "query": "Vlasov-Poisson gravitational eigenvalue",
+     "corpus": "OpenAlex (title and abstract)",
+     "filter": "from_publication_date:2025-01-01"
+    },
+    {
+     "date": "2026-12-28",
+     "timeUtc": "21:56",
+     "query": "Vlasov galaxies oscillation damping steady states",
+     "corpus": "OpenAlex (title and abstract)",
+     "filter": "from_publication_date:2025-06-01"
+    },
+    {
+     "date": "2026-12-28",
+     "timeUtc": "21:56",
+     "query": "Heggie Breen Rozier radial modes King models Landau damping linear response star cluster oscillation \"King\" W0 undamped mode",
+     "corpus": "web search"
+    },
+    {
+     "date": "2026-12-28",
+     "timeUtc": "21:57",
+     "query": "Sellwood Pryor \"Pulsation modes of spherical stellar systems\" King models radial pulsation undamped mode low concentration",
+     "corpus": "web search"
+    },
+    {
+     "date": "2026-12-28",
+     "timeUtc": "21:57",
+     "query": "Vlasov-Poisson King model oscillation damping transition proof 2026 \"King\" galaxies computer-assisted critical concentration undamped radial oscillation theorem arXiv December 2026",
+     "corpus": "web search"
+    },
+    {
+     "date": "2026-12-28",
+     "timeUtc": "21:57",
+     "query": "\"lowered isothermal\" \"Landau damping\" \"King\" radial perturbations modes Gieles Zocchi LIMEPY threshold",
+     "corpus": "web search"
+    },
+    {
+     "date": "2026-12-28",
+     "timeUtc": "21:57",
+     "query": "\"King model\" \"Vlasov\" oscillation eigenvalue extension:md",
+     "corpus": "GitHub code search"
+    },
+    {
+     "date": "2026-12-28",
+     "timeUtc": "21:57",
+     "query": "\"King models\" galaxies oscillation created:>2026-06-01",
+     "corpus": "GitHub issues and pull requests"
+    },
+    {
+     "date": "2026-12-28",
+     "timeUtc": "21:57",
+     "query": "galaxy oscillation Vlasov proof created:>2026-06-01",
+     "corpus": "GitHub repositories"
+    },
+    {
+     "date": "2026-12-28",
+     "timeUtc": "22:19",
+     "query": "\"embedded eigenvalues\" \"Vlasov-Poisson\"",
+     "corpus": "OpenAlex"
+    },
+    {
+     "date": "2026-12-28",
+     "timeUtc": "22:19",
+     "query": "\"Vlasov-Poisson\" AND \"embedded eigenvalues\"",
+     "corpus": "DataCite"
+    },
+    {
+     "date": "2026-12-28",
+     "timeUtc": "22:19",
+     "query": "gravitational AND \"Landau damping\" AND created:[2026-10-01 TO 2026-12-31]",
+     "corpus": "DataCite"
+    },
+    {
+     "date": "2026-12-28",
+     "timeUtc": "22:19",
+     "query": "Vlasov \"embedded eigenvalues\" created:>2026-01-01",
+     "corpus": "GitHub issues and pull requests"
+    },
+    {
+     "date": "2026-12-28",
+     "timeUtc": "22:19",
+     "query": "galaxy \"Landau damping\" Vlasov-Poisson created:>2026-10-01",
+     "corpus": "GitHub issues and pull requests"
+    },
+    {
+     "date": "2026-12-28",
+     "timeUtc": "22:22",
+     "query": "\"Lane-Emden\" AND \"Landau damping\"",
+     "corpus": "DataCite"
+    },
+    {
+     "date": "2026-12-28",
+     "timeUtc": "22:22",
+     "query": "\"star cluster\" AND \"Landau damping\"",
+     "corpus": "DataCite"
+    },
+    {
+     "date": "2026-12-28",
+     "timeUtc": "22:22",
+     "query": "\"lowered isothermal\" \"Vlasov-Poisson\" eigenvalue",
+     "corpus": "GitHub code search"
+    },
+    {
+     "date": "2026-12-28",
+     "timeUtc": "23:46",
+     "query": "titles.title:\"King models\" AND descriptions.description:\"Vlasov\"",
+     "corpus": "DataCite"
+    },
+    {
+     "date": "2026-12-28",
+     "timeUtc": "23:46",
+     "query": "\"gravitational Landau damping\"",
+     "corpus": "DataCite"
+    },
+    {
+     "date": "2026-12-28",
+     "timeUtc": "23:51",
+     "query": "arXiv 2026 linearized gravitational Vlasov-Poisson King model absence of embedded eigenvalues linear Landau damping without central point mass isotropic steady state",
+     "corpus": "web search"
+    },
+    {
+     "date": "2026-12-28",
+     "timeUtc": "23:51",
+     "query": "gravitational Vlasov-Poisson embedded eigenvalues",
+     "corpus": "arXiv search"
+    },
+    {
+     "date": "2026-12-28",
+     "timeUtc": "23:51",
+     "query": "linear Landau damping isotropic steady states Vlasov-Poisson gravitational",
+     "corpus": "arXiv search"
+    },
+    {
+     "date": "2026-12-28",
+     "timeUtc": "23:51",
+     "query": "King model oscillation Vlasov-Poisson",
+     "corpus": "arXiv search"
+    },
+    {
+     "date": "2026-12-29",
+     "timeUtc": "00:20",
+     "query": "gravitational King models oscillation threshold Vlasov depth critical pulsation Landau damping 2026",
+     "corpus": "web search"
+    },
+    {
+     "date": "2026-12-29",
+     "timeUtc": "05:59",
+     "query": "Vlasov AND (\"star cluster\" OR \"star clusters\" OR galaxy OR galaxies)",
+     "corpus": "DataCite",
+     "filter": "created:[2026-12-01 TO *]"
     }
    ],
    "closestPriorWork": "Straub (2024): simulations with persistent pulsations at least for 1/2 <= k <= 3/2 and decay at least for 5/2 <= k <= 4, and the question of monotonicity. Flanagan (unrefereed drafts, December 2026): existence of a gap mode for depths up to 1 and in the limit of depth zero, averaged decay on the assumption that there is no eigenvalue, and a numerical estimate that the gap mode disappears near depth 2.",
@@ -33,13 +267,15 @@
    "searches": [
     {
      "date": "2026-12-28",
-     "query": "Antonov operator with threshold or edge eigenvalue",
-     "corpus": "arXiv listing pages, DataCite, OpenAlex (works citing the main sources, and searches), GitHub repositories and issues, and web searches, 28 and 29 December 2026"
+     "timeUtc": "21:57",
+     "query": "Klaus Simon \"coupling constant thresholds\" four dimensions threshold behavior eigenvalue E(λ) ~ (λ-λ0)/ln logarithm zero energy resonance ν=4",
+     "corpus": "web search"
     },
     {
      "date": "2026-12-28",
-     "query": "coupling constant threshold with logarithm",
-     "corpus": "arXiv listing pages, DataCite, OpenAlex (works citing the main sources, and searches), GitHub repositories and issues, and web searches, 28 and 29 December 2026"
+     "timeUtc": "22:19",
+     "query": "\"Vlasov\" \"threshold resonance\" \"logarithmic\" decay galaxy",
+     "corpus": "OpenAlex"
     }
    ],
    "closestPriorWork": "Klaus and Simon (1980) and later work for Schroedinger operators: laws of this kind are known there. Kunze: when the edge itself is an eigenvalue. Hadzic, Rein, Schrecker and Straub (2025): the cutoff exponent decides between damping and oscillation for small shells around a point mass.",
@@ -52,11 +288,12 @@
    "searches": [
     {
      "date": "2026-12-28",
-     "query": "lowered isothermal models with oscillation",
-     "corpus": "arXiv listing pages, DataCite, OpenAlex (works citing the main sources, and searches), GitHub repositories and issues, and web searches, 28 and 29 December 2026"
+     "timeUtc": "21:57",
+     "query": "\"King\" lowered isothermal general family Michie LIMEPY cutoff index Gieles Zocchi analytic distribution functions g=1",
+     "corpus": "web search"
     }
    ],
-   "closestPriorWork": "Gieles and Zocchi (2015) define the family of truncations used in practice. No comparable statement was found.",
+   "closestPriorWork": "Gieles and Zocchi (2015) define the family of truncations used in practice. Only one search was made for this claim, and no comparable statement was noticed in its results.",
    "verdict": "new-in-bounded-search"
   },
   {
@@ -66,12 +303,58 @@
    "searches": [
     {
      "date": "2026-12-28",
-     "query": "Vlasov-Poisson kinetic energy with logarithmic decay near threshold",
-     "corpus": "arXiv listing pages, DataCite, OpenAlex (works citing the main sources, and searches), GitHub repositories and issues, and web searches, 28 and 29 December 2026"
+     "timeUtc": "22:11",
+     "query": "\"Landau damping\" \"logarithmic\" galaxy Vlasov \"King\" branch points linear perturbations threshold modes logarithmic tail",
+     "corpus": "web search"
+    },
+    {
+     "date": "2026-12-28",
+     "timeUtc": "22:19",
+     "query": "\"stellar systems\" \"Landau damping\" \"inverse logarithm\"",
+     "corpus": "OpenAlex"
+    },
+    {
+     "date": "2026-12-28",
+     "timeUtc": "22:19",
+     "query": "\"King model\" \"radial\" \"Landau damping\" \"kinetic energy\" oscillation",
+     "corpus": "OpenAlex"
     }
    ],
    "closestPriorWork": "Logarithmically slow signals at a threshold are known in other systems (Miyamoto 2006; Erdogan, Goldberg and Green 2014).",
    "verdict": "partially-known-cited"
+  },
+  {
+   "claim": "At fixed angular momentum the radial period increases with the energy; at large depth a nonradial orbit is slower than the radial orbit at the cutoff",
+   "unit": "statement",
+   "paperLocation": "Proposition B.1 and Remark 8.2",
+   "searches": [
+    {
+     "date": "2026-12-28",
+     "timeUtc": "21:50",
+     "query": "(\"Vlasov-Poisson\" OR \"Vlasov–Poisson\") AND (\"King model\" OR \"King models\" OR \"lowered isothermal\" OR \"King sequence\")",
+     "corpus": "DataCite"
+    },
+    {
+     "date": "2026-12-28",
+     "timeUtc": "21:50",
+     "query": "(\"Vlasov-Poisson\" OR \"Vlasov–Poisson\") AND King AND client.uid:cern.zenodo",
+     "corpus": "DataCite"
+    },
+    {
+     "date": "2026-12-28",
+     "timeUtc": "21:55",
+     "query": "titles.title:(King AND (radial OR oscillation OR mode OR galaxies OR galaxy)) AND created:[2026-01-01 TO *]",
+     "corpus": "DataCite"
+    },
+    {
+     "date": "2026-12-29",
+     "timeUtc": "00:28",
+     "query": "King models period function strictly increasing energy fixed angular momentum proof Vlasov Flanagan Straub polytropic radial period monotonicity Hadzic",
+     "corpus": "web search"
+    }
+   ],
+   "closestPriorWork": "Z. He, Energy monotonicity and angular-momentum counterexamples for radial periods in isotropic King models, Zenodo, 3 December 2026, doi:10.5281/zenodo.24793364. DataCite returned this record on 28 December 2026; only its abstract was seen, and the record is no longer available at Zenodo. The abstract states the monotonicity for every depth, and that at depth 10 a nonradial orbit has a longer period than the radial orbit at the cutoff. Straub (2024) observed the monotonicity numerically for depths up to 7.5. Not new as statements. Version 0.1.0-candidate omitted the work of Z. He.",
+   "verdict": "known-cited"
   },
   {
    "claim": "The criterion for a mode below the orbital frequencies",
@@ -80,13 +363,63 @@
    "searches": [
     {
      "date": "2026-12-28",
-     "query": "Antonov operator",
-     "corpus": "arXiv listing pages, DataCite, OpenAlex (works citing the main sources, and searches), GitHub repositories and issues, and web searches, 28 and 29 December 2026"
+     "timeUtc": "21:48",
+     "query": "Antonov operator eigenvalue",
+     "corpus": "GitHub issues and pull requests"
     },
     {
      "date": "2026-12-28",
-     "query": "Birman-Schwinger principle in galactic dynamics",
-     "corpus": "arXiv listing pages, DataCite, OpenAlex (works citing the main sources, and searches), GitHub repositories and issues, and web searches, 28 and 29 December 2026"
+     "timeUtc": "21:48",
+     "query": "Hadzic Rein Straub",
+     "corpus": "GitHub issues and pull requests"
+    },
+    {
+     "date": "2026-12-28",
+     "timeUtc": "21:50",
+     "query": "\"Mathur operator\"",
+     "corpus": "DataCite"
+    },
+    {
+     "date": "2026-12-28",
+     "timeUtc": "21:50",
+     "query": "\"Antonov operator\"",
+     "corpus": "DataCite"
+    },
+    {
+     "date": "2026-12-28",
+     "timeUtc": "21:50",
+     "query": "(gravitational OR galactic OR stellar) AND \"Birman-Schwinger\" AND created:[2024-01-01 TO *]",
+     "corpus": "DataCite"
+    },
+    {
+     "date": "2026-12-28",
+     "timeUtc": "21:56",
+     "query": "\"Mathur\" \"King\" \"oscillation modes\" \"collisionless\"",
+     "corpus": "OpenAlex (full text)"
+    },
+    {
+     "date": "2026-12-28",
+     "timeUtc": "22:19",
+     "query": "\"Antonov operator\"",
+     "corpus": "DataCite"
+    },
+    {
+     "date": "2026-12-28",
+     "timeUtc": "22:22",
+     "query": "\"King model\" \"Birman-Schwinger\"",
+     "corpus": "GitHub code search"
+    },
+    {
+     "date": "2026-12-28",
+     "timeUtc": "23:46",
+     "query": "\"Antonov operator\"",
+     "corpus": "DataCite"
+    },
+    {
+     "date": "2026-12-28",
+     "timeUtc": "23:51",
+     "query": "Kunze \"A Birman-Schwinger Principle in Galactic Dynamics\" Lemma 4.9 Corollary 4.17 eigenvalue bottom of essential spectrum period function pdf",
+     "corpus": "web search"
     }
    ],
    "closestPriorWork": "Antonov (1961); Mathur (1990); Hadzic, Rein and Straub (2022); Kunze (2021, 2022). Not new.",
@@ -99,12 +432,46 @@
    "searches": [
     {
      "date": "2026-12-28",
-     "query": "radial exclusion or Landau damping for polytropes",
-     "corpus": "arXiv listing pages, DataCite, OpenAlex (works citing the main sources, and searches), GitHub repositories and issues, and web searches, 28 and 29 December 2026"
+     "timeUtc": "22:19",
+     "query": "\"Vlasov-Poisson\" \"singular continuous spectrum\"",
+     "corpus": "OpenAlex"
+    },
+    {
+     "date": "2026-12-28",
+     "timeUtc": "22:19",
+     "query": "\"Antonov operator\" \"absolutely continuous\"",
+     "corpus": "OpenAlex"
+    },
+    {
+     "date": "2026-12-28",
+     "timeUtc": "22:19",
+     "query": "\"Vlasov-Poisson\" AND \"singular continuous\"",
+     "corpus": "DataCite"
+    },
+    {
+     "date": "2026-12-28",
+     "timeUtc": "23:01",
+     "query": "\"Vlasov-Poisson\" subtracted Mathur operator King radial harmonics angle resonance embedded eigenvalues exclusion oscillating galaxies",
+     "corpus": "web search"
     }
    ],
    "closestPriorWork": "Four parts follow the unrefereed drafts of Flanagan, as Section 1.6 says. Added: the period maximum for the King models, uniform treatment in depth, orbits that miss the resonance when the energy weight does not vanish at the cutoff, and the count of modes on both sides.",
    "verdict": "partially-known-cited"
+  }
+ ],
+ "correctionOfPreviousVersion": "Version 0.1.0-candidate (doi:10.5281/zenodo.25741038) omitted earlier work that the searches had found. On 28 December 2026 DataCite returned the abstract of Z. He, doi:10.5281/zenodo.24793364, dated 3 December 2026. It states the monotonicity of Proposition B.1 for every depth, and that at depth 10 a nonradial orbit has a longer period than the radial orbit at the cutoff, which bears on Remark 8.2. The paper now cites it in both places. Only the abstract was seen; the record is no longer available at Zenodo. The abstract says nothing about the subjects of Theorems A to D. Version 0.1.0-candidate also contains an incorrect search record. Its file RESEARCH_GATES.json lists ten phrases as search queries and names every service against each of them. Eight of them were not sent to any service; they describe topics. The other two were sent to one or two services, not to all. In this version the file lists as queries only strings that were matched with a logged call that ran them, each with its date, its time and the one service it was sent to. Other searches are described by topic and service, without wording. The result stated beside each search was compared with the logged output. The list named sourcesReadInFull also contains sources read only in part, and the file now says so. Two sentences on the reviews in ASSURANCE.md said less than the reports, and were corrected; the file now also says that no reviewer read the text again after the last six corrections. No theorem, proof or program is changed. Every file in package/ is identical to version 0.1.0-candidate. The text of the paper differs in the version, the DOI, two added passages on the abstract of Z. He and one added reference; later references have new numbers.",
+ "searchesWithoutRecordedWording": [
+  {
+   "date": "2026-12-28",
+   "service": "arXiv listings",
+   "topic": "math.AP, math-ph, math.SP, astro-ph.GA, read at 23:51 UTC",
+   "wording": "none; listings were read and no query was sent"
+  },
+  {
+   "date": "2026-12-29",
+   "service": "arXiv listings",
+   "topic": "math.AP, math-ph, astro-ph.GA, read at 05:53 UTC",
+   "wording": "none; listings were read and no query was sent"
   }
  ],
  "sourcesReadInFull": [
@@ -141,7 +508,7 @@
    "usedFor": "origin of the criterion",
    "readWhat": "pp. 529-534, largely",
    "date": "2026-12-28",
-   "evidenceLocator": "Reference 19 of the paper"
+   "evidenceLocator": "Reference 20 of the paper"
   },
   {
    "citation": "M. Kunze, A Birman-Schwinger principle in galactic dynamics, lecture notes (2022)",
@@ -163,13 +530,20 @@
    "readWhat": "relevant sections of the drafts cited as references 4 to 8 of the paper",
    "date": "2026-12-28",
    "evidenceLocator": "https://github.com/mfflanag1/gravitational-landau-damping-polytrope"
+  },
+  {
+   "citation": "Z. He, Energy monotonicity and angular-momentum counterexamples for radial periods in isotropic King models, Zenodo (3 December 2026)",
+   "usedFor": "credit for Proposition B.1 and Remark 8.2",
+   "readWhat": "abstract only, in the DataCite record; the record is no longer available at Zenodo",
+   "date": "2026-12-28",
+   "evidenceLocator": "https://doi.org/10.5281/zenodo.24793364"
   }
  ],
  "limitationTriage": [
   {
    "limitation": "For 2.75 < k <= 6 eigenvalues above the lowest orbital frequency are not excluded.",
    "closingQuestion": "Can the exclusion be continued to depth 6?",
-   "triedOrSearched": "Sections 1.5, 1.6, 8 and 10 of the paper; the searches listed above",
+   "triedOrSearched": "Sections 1.5, 1.6, 8 and 10 of the paper; no separate search was made",
    "estimatedCost": "new research",
    "cheap": false,
    "decision": "OPEN",
@@ -179,7 +553,7 @@
   {
    "limitation": "At five depths from 7.25 to 9 the radial orbit at the cutoff is not the slowest.",
    "closingQuestion": "What replaces the argument when another orbit is the slowest?",
-   "triedOrSearched": "Sections 1.5, 1.6, 8 and 10 of the paper; the searches listed above",
+   "triedOrSearched": "Sections 1.5, 1.6, 8 and 10 of the paper; no separate search was made",
    "estimatedCost": "new research",
    "cheap": false,
    "decision": "OPEN",
@@ -189,7 +563,7 @@
   {
    "limitation": "No rate of decay is proved at a fixed depth.",
    "closingQuestion": "Does the force decay at a definite rate for k* < k <= 2.75?",
-   "triedOrSearched": "Sections 1.5, 1.6, 8 and 10 of the paper; the searches listed above",
+   "triedOrSearched": "Sections 1.5, 1.6, 8 and 10 of the paper; no separate search was made",
    "estimatedCost": "new research",
    "cheap": false,
    "decision": "OPEN",
@@ -199,7 +573,7 @@
   {
    "limitation": "The critical depth is located only between 2.03 and 2.07.",
    "closingQuestion": "Can it be enclosed closely enough for the test in Theorem D?",
-   "triedOrSearched": "Sections 1.5, 1.6, 8 and 10 of the paper; the searches listed above",
+   "triedOrSearched": "Sections 1.5, 1.6, 8 and 10 of the paper; no separate search was made",
    "estimatedCost": "new research",
    "cheap": false,
    "decision": "OPEN",
@@ -209,7 +583,7 @@
   {
    "limitation": "Perturbations are spherical and the equations linearised.",
    "closingQuestion": "What happens for general and for finite disturbances?",
-   "triedOrSearched": "Sections 1.5, 1.6, 8 and 10 of the paper; the searches listed above",
+   "triedOrSearched": "Sections 1.5, 1.6, 8 and 10 of the paper; no separate search was made",
    "estimatedCost": "new research",
    "cheap": false,
    "decision": "OPEN",
@@ -219,7 +593,7 @@
   {
    "limitation": "Theorem C gives no size of the neighbourhood.",
    "closingQuestion": "How far from the law of King does the single transition persist?",
-   "triedOrSearched": "Sections 1.5, 1.6, 8 and 10 of the paper; the searches listed above",
+   "triedOrSearched": "Sections 1.5, 1.6, 8 and 10 of the paper; no separate search was made",
    "estimatedCost": "new research",
    "cheap": false,
    "decision": "OPEN",

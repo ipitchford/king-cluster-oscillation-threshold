@@ -11,13 +11,14 @@ Antonov operator on odd functions, `T0` the largest radial period, `Sigma = (2 p
 - Theorem C: for `(p, phi)` near `(1, exp)` and `1.5 <= k <= 2.5`: exactly one critical depth in `(2.03, 2.07)` for the mode in the gap. No size of the neighbourhood.
 - Theorem D: for `p = 1`, a windowed sine coefficient of the kinetic energy after a uniform inward kick, times a logarithm, tends to `A*` from below and `A* exp(-tau)` from above; a joint limit in depth and time.
 - Proposition 8.1: for `2.5 <= k <= 6` no eigenvalue in `(0, Sigma]`. For `k > 2.75` eigenvalues above `Sigma` are not excluded. At `k = 7.25, 7.3125, 7.5, 8, 9` the radial orbit at the cutoff is not the slowest orbit.
+- Proposition B.1: at fixed angular momentum the radial period increases with the energy, at every depth. Earlier statement: abstract of Z. He, doi:10.5281/zenodo.24793364, which also states that at depth 10 a nonradial orbit has a longer period than the radial orbit at the cutoff.
 
 Not claimed: any statement about real clusters; nonlinear stability; perturbations that are not spherical; a rate of decay at a fixed depth; complete results above depth 2.75; discovery of the oscillation or of the criterion.
 
 Assurance: AI-assisted; computer-assisted proof; AI-assisted adversarial review; no human specialist. Not peer reviewed; not formally verified. Details:
 [ASSURANCE.md](ASSURANCE.md).
 
-Version 0.1.0-candidate, doi:[10.5281/zenodo.25741038](https://doi.org/10.5281/zenodo.25741038) (all versions: doi:[10.5281/zenodo.25741037](https://doi.org/10.5281/zenodo.25741037)); repository
+Version 0.1.1-candidate (adds an omitted reference and corrects the search record of 0.1.0-candidate; theorems, proofs and programs unchanged), doi:[10.5281/zenodo.25756859](https://doi.org/10.5281/zenodo.25756859) (all versions: doi:[10.5281/zenodo.25741037](https://doi.org/10.5281/zenodo.25741037)); repository
 https://github.com/ipitchford/king-cluster-oscillation-threshold; author: Anonymous (Evidence Press).
 
 Start with [README.md](README.md), then [ASSURANCE.md](ASSURANCE.md) and [CLAIMS.json](CLAIMS.json). Appendix A of the paper says, function by function, what each computed test has to prove.

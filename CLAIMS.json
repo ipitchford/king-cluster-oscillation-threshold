@@ -1,8 +1,8 @@
 {
  "schemaVersion": "1.0",
  "release": "king-cluster-oscillation-threshold",
- "version": "0.1.0-candidate",
- "doi": "10.5281/zenodo.25741038",
+ "version": "0.1.1-candidate",
+ "doi": "10.5281/zenodo.25756859",
  "conceptDoi": "10.5281/zenodo.25741037",
  "authors": [
   "Anonymous"
@@ -37,13 +37,13 @@
   {
    "id": "proposition-deeper-models",
    "paperLocation": "Proposition 8.1 and Remark 8.2",
-   "statement": "For 2.5 <= k <= 6 the radial orbit at the energy cutoff is the unique slowest orbit and A has no eigenvalue in (0, Sigma]. At k = 7.25, 7.3125, 7.5, 8 and 9 that orbit is not the slowest.",
+   "statement": "For 2.5 <= k <= 6 the radial orbit at the energy cutoff is the unique slowest orbit and A has no eigenvalue in (0, Sigma]. At k = 7.25, 7.3125, 7.5, 8 and 9 that orbit is not the slowest. The abstract of Z. He, doi:10.5281/zenodo.24793364 (3 December 2026), states that at depth 10 a nonradial orbit has a longer period than the radial orbit at the cutoff.",
    "evidence": "computer-assisted: inequalities (N7) and (N9), package/wide; written proof in Section 8"
   },
   {
    "id": "proposition-period-and-energy",
    "paperLocation": "Proposition B.1",
-   "statement": "For every k > 0 and at fixed angular momentum, the radial period in King's model is strictly increasing in the energy, on the closed set of orbits up to the cutoff.",
+   "statement": "For every k > 0 and at fixed angular momentum, the radial period in King's model is strictly increasing in the energy, on the closed set of orbits up to the cutoff. The abstract of Z. He, doi:10.5281/zenodo.24793364 (3 December 2026), states the same monotonicity for every depth.",
    "evidence": "written proof in Appendix B; not used elsewhere"
   }
  ],

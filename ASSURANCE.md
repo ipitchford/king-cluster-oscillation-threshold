@@ -33,20 +33,21 @@ ordinary floating-point values.
 
 The reviews were AI-assisted and adversarial. They are internal checks, not peer review. No human specialist has read the paper or the programs.
 
-1. **Parts.** Separate checks covered the parts of the argument, and later the extension from depths between 1.5 and 2.5 to the whole range. None found a broken step.
+1. **Parts.** Separate checks covered the parts of the argument, and later the extension from depths between 1.5 and 2.5 to the whole range. None found an error that overturns a result. They asked for repairs: a uniformity statement in a supporting estimate was too strong, and the program that checked the records did not enforce all the stated margins.
 2. **First draft.** A review of the whole paper found that one comparison of matrices was printed the wrong way round in the text (the programs had it right), that an argument on the overlap of the frequency bands was missing, and that
    the condition on the cutoff allowed a jump. It also asked for changes in the proof on the kinetic energy.
 3. **Second and third drafts.** The next review found no counterexample, but five of the sixteen earlier points were only partly repaired and the appendix on the computed tests was insufficient. After further repair
-   the third review accepted the proof. It found that the checker of stored records accepted one kind of damaged record; the checker was changed.
+   the third review accepted the parts of the proof that it examined, given the computed inequalities. It found that the checker of stored records accepted several kinds of damaged or inconsistent records; the checker was changed.
 4. **Last review.** A reviewer read the whole of the fifth draft, which covers the full range of depths, and reran 11 of the 768 computations. It asked for six small corrections, among them the exact domain of
-   Proposition B.1. All were applied by the producer.
+   Proposition B.1. All were applied by the producer. The text was not read again by a reviewer after these corrections. Version 0.1.1-candidate adds two passages that credit earlier work; they were not reviewed.
 
 ## Prior art
 
 Searches on 28 and 29 December 2026 covered arXiv listings, DataCite, OpenAlex, GitHub and the web. They found no earlier proof that an isotropic King model without a central mass has no undamped spherical modes, and
-no earlier location of the critical depth by proof. The oscillation, its criterion and the numerical picture of the transition are earlier work, and so are four parts of the argument; Section 1.6 of the paper gives the credit. Limits: zbMATH
-and MathSciNet were not searched; many hits were judged by title or abstract; Kunze's monograph was not read; the volume and pages of Antonov's paper of 1961 were not verified. A search of limited scope is not proof
-of absence. See `RESEARCH_GATES.json`.
+no earlier location of the critical depth by proof. The oscillation, its criterion and the numerical picture of the transition are earlier work, and so are four parts of the argument; Section 1.6 of the paper gives the credit.
+Proposition B.1 is not new as a statement: the abstract of Z. He, doi:[10.5281/zenodo.24793364](https://doi.org/10.5281/zenodo.24793364), states it for every depth, and states that at depth 10 a nonradial orbit has a longer period than the radial orbit at the cutoff (compare Remark 8.2). Only the abstract was seen, in the DataCite record; the record is no longer available at Zenodo. Limits: zbMATH
+and MathSciNet were not searched; many hits were judged by title or abstract; Kunze's monograph was not read; the volume and pages of Antonov's paper of 1961 were not verified; GitHub code search was unreliable at the time. A search of limited scope is not proof
+of absence. `RESEARCH_GATES.json` lists the queries that bear on the claims, with date and service, and says how far the main sources were read. The search record of version 0.1.0-candidate was incorrect; `PROVENANCE.md` says how.
 
 A separate December 2026 deposit (Maeda, [doi:10.5281/zenodo.25568063](https://doi.org/10.5281/zenodo.25568063)) concerns a different question: at which central depth relativistic clusters, King models among them, lose linear stability in the Einstein-Vlasov system. It is not cited in the paper.
 
